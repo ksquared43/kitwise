@@ -8,17 +8,18 @@ It keeps working without a connection once it has loaded, and it can be installe
 
 ## What it does
 
-- Picks a top overall and a top value camera for the way you shoot and what you want to spend
-- Compares up to five cameras row by row, with the best figure in each row marked
-- Filters the lineup by brand, type, price and most specs
-- Asks fifteen questions and sets everything up from the answers
+- Ranks every camera for the way you shoot and what you want to spend, by score or by value for money
+- Rates autofocus from published reviews and tests, not only from the spec sheet
+- Scores each lens mount and prices the lenses you would need, so a budget can cover the whole kit
+- Compares up to five cameras section by section, with the best figure in each row marked
+- Asks twenty-two questions and sets everything up from the answers
 - Shares a comparison as a link
 
 ## Files
 
 - `index.html` is the whole app: markup, styles, script and typeface in one file
-- `data.json` holds the specs and prices. The app loads a newer copy by itself when one is published
+- `data.json` holds the specs, ratings, lens tables and prices. The app loads a newer copy by itself when one is published
 - `sw.js`, `manifest.webmanifest` and `icons/` make it installable and usable offline
 - `licenses.txt` is the licence for the Source Serif 4 typeface
 
-Prices are US camera-only prices. "How it works" at the bottom of the app explains the scores and where the figures come from.
+Prices are US prices. A figure the app marks "est." was never published for that camera and is borrowed from its closest relative. "How it works" at the bottom of the app explains the scores and where the figures come from.
