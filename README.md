@@ -21,5 +21,6 @@ It keeps working without a connection once it has loaded, and it can be installe
 - `data.json` holds the specs, ratings, lens tables and prices. The app loads a newer copy by itself when one is published
 - `sw.js`, `manifest.webmanifest` and `icons/` make it installable and usable offline
 - `licenses.txt` is the licence for the Source Serif 4 typeface
+- `tools/prices.py` keeps the prices in `data.json` current; `tools/prices-state.json` is its notebook
 
 Prices are US prices. A figure the app marks "est." was never published for that camera and is borrowed from its closest relative. "How it works" at the bottom of the app explains the scores and where the figures come from.
