@@ -45,7 +45,7 @@ def load():
 def dump(o):
     """data.json keeps one camera, one price and one lens system per line, so a price run shows up as a short difference."""
     j = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
-    parts = ['{"v":%d,"asOf":%s,"lensAsOf":%s,' % (o['v'], j(o['asOf']), j(o['lensAsOf']))]
+    parts = ['{"v":%d,"asOf":%s,%s"lensAsOf":%s,' % (o['v'], j(o['asOf']), ('"older":%s,' % j(o['older'])) if o.get('older') else '', j(o['lensAsOf']))]
     parts.append('"fields":' + j(o['fields']) + ',\n"rows":[\n')
     parts.append(',\n'.join(j(r) for r in o['rows']))
     parts.append('\n],\n"est":{\n' + ',\n'.join(j(k) + ':' + j(v) for k, v in sorted(o['est'].items())) + '\n},\n')
@@ -195,7 +195,6 @@ def apply(path, date, dry):
                 continue
             if cols[4].upper() == 'NONE':       # the right page, with no copies on sale today: the last range stands
                 m['slug'] = slug; m.pop('tried', None)
-                state['checked'].setdefault(cid, {})['u'] = date
                 none.append(label)
                 continue
             lo, hi = (money(cols[4]), money(cols[5])) if len(cols) > 5 else (None, None)
@@ -240,17 +239,18 @@ def apply(path, date, dry):
             else:
                 done.append('%s: new %s -> %d' % (label, old, amount))
                 price['n'] = amount
-    # the date shown in the app is one that at least nine prices in ten were checked on or after
-    dates = []
+    # The app shows the day of the latest check that read at least half the prices, and says how many prices
+    # that check could not read and how far back those go. A price never read from a page goes back to `base`.
+    base = state.setdefault('base', d['asOf'])
+    stamps = []
     for cid, p in d['prices'].items():
         c = state['checked'].get(cid, {})
-        if p.get('n'):
-            dates.append(c.get('n', d['asOf']))
-        if p.get('u') and state['mpb'].get(cid, {}).get('slug'):
-            dates.append(c.get('u', d['asOf']))
-    dates.sort()
-    as_of = max(d['asOf'], dates[len(dates) // 10]) if dates else d['asOf']
-    changed = bool(done) or as_of != d['asOf']
+        stamps += [c.get(k, base) for k in ('n', 'u') if p.get(k)]
+    as_of, older = d['asOf'], d.get('older')
+    if date >= d['asOf'] and sum(1 for s in stamps if s == date) * 2 >= len(stamps):
+        rest = [s for s in stamps if s < date]
+        as_of, older = date, ([len(rest), min(rest)] if rest else None)
+    changed = bool(done) or as_of != d['asOf'] or older != d.get('older')
     print('%d prices changed, %d confirmed unchanged, %d left for review, %d pages missing.' % (len(done), same, len(review), len(missing)))
     for title, items in (('Changed', done), ('For review, nothing changed', review), ('Missing', missing), ('On MPB with none on sale today', none)):
         if items:
@@ -258,12 +258,17 @@ def apply(path, date, dry):
             for line in items:
                 print('  ' + line)
     print('\nDate shown in the app: %s%s' % (as_of, '' if as_of == d['asOf'] else ' (was %s)' % d['asOf']))
+    if older:
+        print('%d of %d prices could not be read then and go back to %s.' % (older[0], len(stamps), older[1]))
     if dry:
         print('Dry run: nothing written.')
         return
     json.dump(state, open(STATE, 'w', encoding='utf-8'), indent=1, sort_keys=True)
     if changed:
         d['asOf'] = as_of
+        d.pop('older', None)
+        if older:
+            d['older'] = older
         d['v'] = max(d['v'] + 1, int(date.replace('-', '')) * 100 + 1)
         text = dump(d)
         assert json.loads(text) == d
