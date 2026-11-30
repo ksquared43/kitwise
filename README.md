@@ -1,8 +1,8 @@
-# Proofsheet
+# Kitwise
 
-Compare cameras side by side: specs, scores and prices for Sony, Nikon, Canon, Fujifilm and Panasonic bodies.
+Compare cameras side by side, body and lenses together: scores, kits and prices for Sony, Nikon, Canon, Fujifilm and Panasonic.
 
-**Open it:** https://ksquared43.github.io/proofsheet/
+**Open it:** https://ksquared43.github.io/kitwise/
 
 It keeps working without a connection once it has loaded, and it can be installed to a phone's home screen from the browser menu.
 
@@ -10,7 +10,7 @@ It keeps working without a connection once it has loaded, and it can be installe
 
 - Ranks every camera for the way you shoot and what you want to spend, by score or by value for money
 - Rates autofocus from published reviews and tests, not only from the spec sheet
-- Scores each lens mount and prices the lenses you would need, so a budget can cover the whole kit
+- Scores each lens mount and prices and weighs the lenses you would need, superzooms included, so a budget can cover the whole kit
 - Compares up to five cameras section by section, with the best figure in each row marked
 - Asks twenty-two questions and sets everything up from the answers
 - Shares a comparison as a link

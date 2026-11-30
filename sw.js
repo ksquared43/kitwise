@@ -1,7 +1,7 @@
-/* Proofsheet offline support.
+/* Kitwise offline support.
    The page itself is answered from the cache and refreshed in the background, so the app opens at once and
    picks up a new version on the following start. data.json is fetched fresh whenever the network allows. */
-const CACHE = 'proofsheet-2';
+const CACHE = 'kitwise-1';
 const SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'data.json'];
 
 self.addEventListener('install', (event) => {

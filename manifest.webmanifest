@@ -1,7 +1,7 @@
 {
-  "name": "Proofsheet",
-  "short_name": "Proofsheet",
-  "description": "Compare cameras side by side: specs, scores and current US prices.",
+  "name": "Kitwise",
+  "short_name": "Kitwise",
+  "description": "Compare cameras and lens systems side by side: scores, kits and current US prices.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
