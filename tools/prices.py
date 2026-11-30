@@ -11,7 +11,8 @@ read from them, checks it, and updates data.json.
     python3 tools/prices.py apply readings.tsv [--date 2026-12-06] [--dry-run]
         readings.tsv holds one line per page looked at:
             used <TAB> id <TAB> slug <TAB> product name shown on the page <TAB> low <TAB> high
-            used <TAB> id <TAB> slug <TAB> MISSING
+            used <TAB> id <TAB> slug <TAB> product name shown on the page <TAB> NONE      (the page exists, nothing on sale)
+            used <TAB> id <TAB> slug <TAB> MISSING                                        (no such page)
             new  <TAB> id <TAB> title of the body-only listing <TAB> price
             new  <TAB> id <TAB> MISSING
 
@@ -156,7 +157,7 @@ def money(text):
 
 def apply(path, date, dry):
     d, cams, state = load()
-    done, review, missing, same = [], [], [], 0
+    done, review, missing, none, same = [], [], [], [], 0
     for raw in open(path, encoding='utf-8'):
         cols = [c.strip() for c in raw.rstrip('\n').split('\t')]
         if len(cols) < 3 or cols[0] not in ('new', 'used') or cols[1] not in cams:
@@ -169,17 +170,22 @@ def apply(path, date, dry):
         label = '%s %s' % (cam['brand'], cam['name'])
         if kind == 'used':
             slug, m = cols[2], state['mpb'].setdefault(cid, {})
-            if len(cols) < 6 or cols[3].upper() == 'MISSING':
+            if len(cols) < 5 or cols[3].upper() == 'MISSING':
                 if m.get('slug') == slug:
                     missing.append(label + ': its MPB page did not open')
                 else:
                     m.setdefault('tried', []).append(slug) if slug not in m.get('tried', []) else None
                 continue
-            lo, hi = money(cols[4]), money(cols[5])
             if model_key(cols[3], cam['brand']) not in keys:
                 review.append('%s: the page is for "%s"' % (label, cols[3]))
                 m.setdefault('tried', []).append(slug) if slug not in m.get('tried', []) else None
                 continue
+            if cols[4].upper() == 'NONE':       # the right page, with no copies on sale today: the last range stands
+                m['slug'] = slug; m.pop('tried', None)
+                state['checked'].setdefault(cid, {})['u'] = date
+                none.append(label)
+                continue
+            lo, hi = (money(cols[4]), money(cols[5])) if len(cols) > 5 else (None, None)
             if not lo or not hi or lo > hi:
                 review.append('%s: unreadable used prices "%s" to "%s"' % (label, cols[4], cols[5]))
                 continue
@@ -233,7 +239,7 @@ def apply(path, date, dry):
     as_of = max(d['asOf'], dates[len(dates) // 10]) if dates else d['asOf']
     changed = bool(done) or as_of != d['asOf']
     print('%d prices changed, %d confirmed unchanged, %d left for review, %d pages missing.' % (len(done), same, len(review), len(missing)))
-    for title, items in (('Changed', done), ('For review, nothing changed', review), ('Missing', missing)):
+    for title, items in (('Changed', done), ('For review, nothing changed', review), ('Missing', missing), ('On MPB with none on sale today', none)):
         if items:
             print('\n%s:' % title)
             for line in items:
