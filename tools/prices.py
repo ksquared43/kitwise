@@ -28,8 +28,9 @@ USED_PER_RUN = 220        # MPB pages looked at in one run; every camera comes r
 NEW_TRIES = 25            # models with no MPB page on file that still get a guess once most pages are known
 MAX_USED_MOVE = 0.40      # a used midpoint may move this far between checks
 MAX_NEW_MOVE = 0.25       # so may a new price; sales rarely go deeper
-NOISE = {'alpha', 'cyber', 'shot', 'cybershot', 'dsc', 'dc', 'dmc', 'ilce', 'eos', 'lumix', 'powershot', 'coolpix', 'mark', 'digital', 'camera'}
-NOT_A_BODY = re.compile(r'bundle|\bkit\b|open[ -]?box|\bused\b|refurb|renewed|gimbal|essentials|accessor|\bcage\b|\bwith\b.*\b(lens|mm)\b', re.I)
+NOISE = {'alpha', 'cyber', 'shot', 'cybershot', 'dsc', 'dc', 'dmc', 'ilce', 'slt', 'dslr', 'eos', 'lumix', 'powershot', 'coolpix', 'mark', 'digital', 'camera'}
+# a special-firmware edition or a grey import is priced differently from the ordinary camera
+NOT_A_BODY = re.compile(r'bundle|\bkit\b|open[ -]?box|\bused\b|refurb|renewed|gimbal|essentials|accessor|\bcage\b|firmware|\bjapan\b|international|\bwith\b.*\b(lens|mm)\b', re.I)
 
 
 def load():
@@ -100,14 +101,20 @@ def candidates(cam):
         n = n.strip()
         forms = [n]
         if brand == 'Sony':
-            if re.match(r'a\d', n):
+            if re.match(r'a\d', n):             # most are 'Alpha A7 IV'; a few are plainly 'A1'
                 forms = ['Alpha ' + n[0].upper() + n[1:], n]
+            elif re.match(r'A\d\d\b', n):       # 'Alpha SLT-A58'
+                forms = ['Alpha SLT-' + n, 'Alpha ' + n, n]
+            elif re.match(r'A\d', n):           # 'Alpha A700'
+                forms = ['Alpha ' + n, 'Alpha DSLR-' + n, n]
+            elif re.match(r'NEX', n):           # 'Alpha NEX-6'
+                forms = ['Alpha ' + n, n]
             elif re.match(r'RX', n):
-                forms = ['Cyber-shot DSC-' + n, 'Cyber-shot ' + n, n]
+                forms = ['Cyber-shot ' + n, n, 'Cyber-shot DSC-' + n]
             elif re.match(r'(ZV|FX)', n):
                 forms = [n, 'Alpha ' + n]
         elif brand == 'Canon':
-            forms = [n, n.replace(' Mark ', ' ')]
+            forms = [n, n.replace(' Mark ', ' '), n.replace('1D X', '1DX').replace('1D C', '1DC')]
         elif brand == 'Nikon':
             forms = [n, re.sub(r'^Z(f|fc|5|6|7|8|9|30|50)\b', lambda m: 'Z ' + m.group(1), n)]
         elif brand == 'Fujifilm':
@@ -158,6 +165,12 @@ def money(text):
 def apply(path, date, dry):
     d, cams, state = load()
     done, review, missing, none, same = [], [], [], [], 0
+    # when most MPB pages fail at once the site is unreachable, and that says nothing about any one page guess
+    used = [r.rstrip('\n').split('\t') for r in open(path, encoding='utf-8') if r.startswith('used\t')]
+    failed = [r for r in used if len(r) < 5 or r[3].strip().upper() == 'MISSING']
+    down = len(used) >= 20 and len(failed) * 2 > len(used)
+    if down:
+        review.append('MPB looks unreachable (%d of %d pages did not open): no page guess was written off' % (len(failed), len(used)))
     for raw in open(path, encoding='utf-8'):
         cols = [c.strip() for c in raw.rstrip('\n').split('\t')]
         if len(cols) < 3 or cols[0] not in ('new', 'used') or cols[1] not in cams:
@@ -173,8 +186,8 @@ def apply(path, date, dry):
             if len(cols) < 5 or cols[3].upper() == 'MISSING':
                 if m.get('slug') == slug:
                     missing.append(label + ': its MPB page did not open')
-                else:
-                    m.setdefault('tried', []).append(slug) if slug not in m.get('tried', []) else None
+                elif not down and slug not in m.get('tried', []):
+                    m.setdefault('tried', []).append(slug)
                 continue
             if model_key(cols[3], cam['brand']) not in keys:
                 review.append('%s: the page is for "%s"' % (label, cols[3]))
