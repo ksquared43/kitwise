@@ -26,6 +26,8 @@ DATA = os.path.join(HERE, '..', 'data.json')
 STATE = os.path.join(HERE, 'prices-state.json')
 USED_PER_RUN = 220        # MPB pages looked at in one run; every camera comes round about every two weeks
 NEW_TRIES = 25            # models with no MPB page on file that still get a guess once most pages are known
+RETRY_DAYS = 42           # when every guess for a model has failed, start over after this long: MPB may list it by then
+WINDOW = 7                # a price read within a week of the latest check counts as current
 MAX_USED_MOVE = 0.40      # a used midpoint may move this far between checks
 MAX_NEW_MOVE = 0.25       # so may a new price; sales rarely go deeper
 NOISE = {'alpha', 'cyber', 'shot', 'cybershot', 'dsc', 'dc', 'dmc', 'ilce', 'slt', 'dslr', 'eos', 'lumix', 'powershot', 'coolpix', 'mark', 'digital', 'camera'}
@@ -45,7 +47,8 @@ def load():
 def dump(o):
     """data.json keeps one camera, one price and one lens system per line, so a price run shows up as a short difference."""
     j = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
-    parts = ['{"v":%d,"asOf":%s,%s"lensAsOf":%s,' % (o['v'], j(o['asOf']), ('"older":%s,' % j(o['older'])) if o.get('older') else '', j(o['lensAsOf']))]
+    parts = ['{"v":%d,"asOf":%s,%s%s"lensAsOf":%s,' % (o['v'], j(o['asOf']), ('"to":%s,' % j(o['to'])) if o.get('to') else '',
+                                                    ('"older":%s,' % j(o['older'])) if o.get('older') else '', j(o['lensAsOf']))]
     parts.append('"fields":' + j(o['fields']) + ',\n"rows":[\n')
     parts.append(',\n'.join(j(r) for r in o['rows']))
     parts.append('\n],\n"est":{\n' + ',\n'.join(j(k) + ':' + j(v) for k, v in sorted(o['est'].items())) + '\n},\n')
@@ -97,7 +100,8 @@ def slugify(text):
 def candidates(cam):
     """Likely addresses of a model's page on MPB, best guess first."""
     brand, out = cam['brand'], []
-    for n in names(cam):
+    alt = names(cam)
+    for n in alt[1:] + alt[:1]:             # the plain US name first, then the name in brackets, then both together
         n = n.strip()
         forms = [n]
         if brand == 'Sony':
@@ -109,19 +113,24 @@ def candidates(cam):
                 forms = ['Alpha ' + n, 'Alpha DSLR-' + n, n]
             elif re.match(r'NEX', n):           # 'Alpha NEX-6'
                 forms = ['Alpha ' + n, n]
-            elif re.match(r'RX', n):
-                forms = ['Cyber-shot ' + n, n, 'Cyber-shot DSC-' + n]
+            elif re.match(r'RX', n):            # mostly 'Cyber-shot RX100 Mark IV', a few plainly 'RX10 V'
+                mark = re.sub(r'\s+(II|III|IV|VA|VI|VII|V)$', r' Mark \1', n)
+                forms = ['Cyber-shot ' + mark, 'Cyber-shot ' + n, n, 'Cyber-shot DSC-' + n]
             elif re.match(r'(ZV|FX)', n):
                 forms = [n, 'Alpha ' + n]
         elif brand == 'Canon':
+            if not re.match(r'(EOS|PowerShot)', n):
+                n = 'EOS ' + n
             forms = [n, n.replace(' Mark ', ' '), n.replace('1D X', '1DX').replace('1D C', '1DC')]
         elif brand == 'Nikon':
             forms = [n, re.sub(r'^Z(f|fc|5|6|7|8|9|30|50)\b', lambda m: 'Z ' + m.group(1), n)]
-        elif brand == 'Fujifilm':
-            forms = [n, re.sub(r'^GFX\s*', 'GFX ', n), re.sub(r'^GFX\s+', 'GFX', n)]
+        elif brand == 'Fujifilm':               # mostly 'GFX 100S' and 'X-Pro 3', but 'GFX100RF'; 'X100V' but 'X100 VI'
+            forms = [re.sub(r'^GFX\s*', 'GFX ', n), re.sub(r'^X-Pro\s*(\d)', r'X-Pro \1', n), n,
+                     re.sub(r'^X100(\w+)$', r'X100 \1', n), re.sub(r'^GFX\s+', 'GFX', n)]
         elif brand == 'Panasonic':
-            bare = re.sub(r'^Lumix\s+', '', n)
-            forms = ['Lumix ' + bare, 'Lumix DC-' + bare, 'Lumix DMC-' + bare]
+            bare = re.sub(r'^Lumix\s+', '', n)      # 'Lumix S5 II', 'Lumix DC-GH5', and before 2017 'Lumix DMC-GH4'
+            pre = ['', 'DC-', 'DMC-'] if re.match(r'S\d', bare) else ['DC-', 'DMC-', ''] if (cam.get('year') or 0) >= 2017 else ['DMC-', 'DC-', '']
+            forms = ['Lumix ' + p + bare for p in pre]
         for form in forms:
             s = slugify(brand + ' ' + form)
             if s not in out:
@@ -144,6 +153,8 @@ def plan():
             known.append((state['checked'].get(cid, {}).get('u', ''), cid, m['slug']))
         elif not m.get('gone'):
             left = [s for s in candidates(cam) if s not in m.get('tried', [])]
+            if not left and m.get('last') and (datetime.date.today() - datetime.date.fromisoformat(m['last'])).days >= RETRY_DAYS:
+                left = candidates(cam)      # a model too new for MPB, or one it has since added
             if left:
                 unknown.append((cid, left[0]))
     known.sort()
@@ -186,15 +197,18 @@ def apply(path, date, dry):
             if len(cols) < 5 or cols[3].upper() == 'MISSING':
                 if m.get('slug') == slug:
                     missing.append(label + ': its MPB page did not open')
-                elif not down and slug not in m.get('tried', []):
+                elif not down:
+                    if slug in m.get('tried', []):      # a second round of guesses has begun
+                        m['tried'] = []
                     m.setdefault('tried', []).append(slug)
+                    m['last'] = date
                 continue
             if model_key(cols[3], cam['brand']) not in keys:
                 review.append('%s: the page is for "%s"' % (label, cols[3]))
                 m.setdefault('tried', []).append(slug) if slug not in m.get('tried', []) else None
                 continue
             if cols[4].upper() == 'NONE':       # the right page, with no copies on sale today: the last range stands
-                m['slug'] = slug; m.pop('tried', None)
+                m['slug'] = slug; m.pop('tried', None); m.pop('last', None)
                 none.append(label)
                 continue
             lo, hi = (money(cols[4]), money(cols[5])) if len(cols) > 5 else (None, None)
@@ -207,7 +221,7 @@ def apply(path, date, dry):
                 review.append('%s: used %d to %d is a long way from %d to %d, left as it was' % (label, lo, hi, old[0], old[1]))
                 m['slug'] = slug
                 continue
-            m['slug'] = slug; m.pop('tried', None)
+            m['slug'] = slug; m.pop('tried', None); m.pop('last', None)
             state['checked'].setdefault(cid, {})['u'] = date
             if old == [lo, hi]:
                 same += 1
@@ -239,34 +253,44 @@ def apply(path, date, dry):
             else:
                 done.append('%s: new %s -> %d' % (label, old, amount))
                 price['n'] = amount
-    # The app shows the day of the latest check that read at least half the prices, and says how many prices
-    # that check could not read and how far back those go. A price never read from a page goes back to `base`.
+    # The app gives the span of days in which the current prices were read: `asOf` is the first of those days and
+    # `to` the last, so an older copy of the app, which knows only `asOf`, still gives a date no later than the truth.
+    # A price counts as current when it was read within WINDOW days of this run; `older` counts the rest and says
+    # how far back they go. A price never read from a page goes back to `base`. The span moves only when this run
+    # read at least a tenth of the prices and at least half of them are current.
     base = state.setdefault('base', d['asOf'])
     stamps = []
     for cid, p in d['prices'].items():
         c = state['checked'].get(cid, {})
         stamps += [c.get(k, base) for k in ('n', 'u') if p.get(k)]
-    as_of, older = d['asOf'], d.get('older')
-    if date >= d['asOf'] and sum(1 for s in stamps if s == date) * 2 >= len(stamps):
-        rest = [s for s in stamps if s < date]
-        as_of, older = date, ([len(rest), min(rest)] if rest else None)
-    changed = bool(done) or as_of != d['asOf'] or older != d.get('older')
+    as_of, to, older = d['asOf'], d.get('to'), d.get('older')
+    cut = (datetime.date.fromisoformat(date) - datetime.timedelta(days=WINDOW)).isoformat()
+    recent = [s for s in stamps if cut <= s <= date]
+    if date >= (to or as_of) and sum(1 for s in stamps if s == date) * 10 >= len(stamps) and len(recent) * 2 >= len(stamps):
+        rest = [s for s in stamps if s < cut]
+        as_of = min(recent)
+        to = date if date > as_of else None
+        older = [len(rest), min(rest)] if rest else None
+    changed = bool(done) or as_of != d['asOf'] or to != d.get('to') or older != d.get('older')
     print('%d prices changed, %d confirmed unchanged, %d left for review, %d pages missing.' % (len(done), same, len(review), len(missing)))
     for title, items in (('Changed', done), ('For review, nothing changed', review), ('Missing', missing), ('On MPB with none on sale today', none)):
         if items:
             print('\n%s:' % title)
             for line in items:
                 print('  ' + line)
-    print('\nDate shown in the app: %s%s' % (as_of, '' if as_of == d['asOf'] else ' (was %s)' % d['asOf']))
+    span = lambda a, b: a + (' to ' + b if b else '')
+    print('\nDates shown in the app: %s%s' % (span(as_of, to), '' if (as_of, to) == (d['asOf'], d.get('to')) else ' (was %s)' % span(d['asOf'], d.get('to'))))
     if older:
-        print('%d of %d prices could not be read then and go back to %s.' % (older[0], len(stamps), older[1]))
+        print('%d of %d prices were last read before then and go back to %s.' % (older[0], len(stamps), older[1]))
     if dry:
         print('Dry run: nothing written.')
         return
     json.dump(state, open(STATE, 'w', encoding='utf-8'), indent=1, sort_keys=True)
     if changed:
         d['asOf'] = as_of
-        d.pop('older', None)
+        d.pop('to', None); d.pop('older', None)
+        if to:
+            d['to'] = to
         if older:
             d['older'] = older
         d['v'] = max(d['v'] + 1, int(date.replace('-', '')) * 100 + 1)
