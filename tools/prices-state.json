@@ -2,11 +2,11 @@
  "base": "2026-11-23",
  "checked": {
   "a1": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "a1m2": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "a230": {
@@ -61,7 +61,7 @@
    "u": "2026-11-30"
   },
   "a6400": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "a65": {
@@ -74,7 +74,7 @@
    "u": "2026-11-30"
   },
   "a6700": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "a7": {
@@ -90,26 +90,26 @@
    "u": "2026-11-30"
   },
   "a7c2": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "a7cr": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "a7m2": {
    "u": "2026-11-30"
   },
   "a7m3": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "a7m4": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "a7m5": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "a7r": {
@@ -131,11 +131,11 @@
    "u": "2026-11-30"
   },
   "a7r5": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "a7r6": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "a7s": {
@@ -163,7 +163,7 @@
    "u": "2026-11-30"
   },
   "a9m3": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "c_1d2": {
@@ -193,6 +193,18 @@
   "c_1dx3": {
    "u": "2026-11-30"
   },
+  "c_20d": {
+   "u": "2026-12-02"
+  },
+  "c_30d": {
+   "u": "2026-12-02"
+  },
+  "c_40d": {
+   "u": "2026-12-02"
+  },
+  "c_50d": {
+   "u": "2026-12-02"
+  },
   "c_5d": {
    "u": "2026-11-30"
   },
@@ -211,11 +223,17 @@
   "c_5dsr": {
    "u": "2026-11-30"
   },
+  "c_60d": {
+   "u": "2026-12-02"
+  },
   "c_6d": {
    "u": "2026-11-30"
   },
   "c_6d2": {
    "u": "2026-11-30"
+  },
+  "c_70d": {
+   "u": "2026-12-02"
   },
   "c_77d": {
    "u": "2026-11-30"
@@ -233,8 +251,41 @@
    "u": "2026-11-30"
   },
   "c_c50": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
+  },
+  "c_d60": {
+   "u": "2026-12-02"
+  },
+  "c_g1x2": {
+   "u": "2026-12-02"
+  },
+  "c_g1x3": {
+   "u": "2026-12-02"
+  },
+  "c_g3x": {
+   "u": "2026-12-02"
+  },
+  "c_g5x": {
+   "u": "2026-12-02"
+  },
+  "c_g5x2": {
+   "u": "2026-12-02"
+  },
+  "c_g7x": {
+   "u": "2026-12-02"
+  },
+  "c_g7x2": {
+   "u": "2026-12-02"
+  },
+  "c_g7x3": {
+   "u": "2026-12-02"
+  },
+  "c_g9x": {
+   "u": "2026-12-02"
+  },
+  "c_g9x2": {
+   "u": "2026-12-02"
   },
   "c_m": {
    "u": "2026-11-30"
@@ -270,7 +321,7 @@
    "u": "2026-11-30"
   },
   "c_r1": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "c_r10": {
@@ -292,22 +343,22 @@
    "u": "2026-11-30"
   },
   "c_r5c": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "c_r5m2": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "c_r6": {
    "u": "2026-11-30"
   },
   "c_r6m2": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "c_r6m3": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "c_r7": {
@@ -317,30 +368,225 @@
    "u": "2026-11-30"
   },
   "c_r8m2": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "c_rp": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
+  "c_sl1": {
+   "u": "2026-12-02"
+  },
+  "c_sl2": {
+   "u": "2026-12-02"
+  },
+  "c_sl3": {
+   "u": "2026-12-02"
+  },
+  "c_t100": {
+   "u": "2026-12-02"
+  },
+  "c_t1i": {
+   "u": "2026-12-02"
+  },
+  "c_t2i": {
+   "u": "2026-12-02"
+  },
+  "c_t3i": {
+   "u": "2026-12-02"
+  },
+  "c_t4i": {
+   "u": "2026-12-02"
+  },
+  "c_t5": {
+   "u": "2026-12-02"
+  },
+  "c_t5i": {
+   "u": "2026-12-02"
+  },
+  "c_t6": {
+   "u": "2026-12-02"
+  },
+  "c_t6i": {
+   "u": "2026-12-02"
+  },
+  "c_t6s": {
+   "u": "2026-12-02"
+  },
+  "c_t7": {
+   "u": "2026-12-02"
+  },
+  "c_t7i": {
+   "u": "2026-12-02"
+  },
+  "c_t8i": {
+   "u": "2026-12-02"
+  },
   "c_v1": {
-   "n": "2026-11-30"
+   "n": "2026-12-02",
+   "u": "2026-12-02"
+  },
+  "c_xti": {
+   "u": "2026-12-02"
+  },
+  "f_gfx100m2": {
+   "u": "2026-12-02"
+  },
+  "f_gfx100rf": {
+   "u": "2026-12-02"
+  },
+  "f_gfx100s": {
+   "u": "2026-12-02"
   },
   "f_gfx100s2": {
-   "n": "2026-11-30"
+   "n": "2026-12-02",
+   "u": "2026-12-02"
+  },
+  "f_gfx50r": {
+   "u": "2026-12-02"
+  },
+  "f_gfx50s": {
+   "u": "2026-12-02"
+  },
+  "f_gfx50s2": {
+   "u": "2026-12-02"
+  },
+  "f_s5pro": {
+   "u": "2026-12-02"
+  },
+  "f_x100": {
+   "u": "2026-12-02"
+  },
+  "f_x100f": {
+   "u": "2026-12-02"
+  },
+  "f_x100s": {
+   "u": "2026-12-02"
+  },
+  "f_x100v": {
+   "u": "2026-12-02"
+  },
+  "f_x100vi": {
+   "u": "2026-12-02"
+  },
+  "f_x70": {
+   "u": "2026-12-02"
+  },
+  "f_xa10": {
+   "u": "2026-12-02"
+  },
+  "f_xa2": {
+   "u": "2026-12-02"
+  },
+  "f_xa3": {
+   "u": "2026-12-02"
+  },
+  "f_xa5": {
+   "u": "2026-12-02"
+  },
+  "f_xa7": {
+   "u": "2026-12-02"
+  },
+  "f_xe1": {
+   "u": "2026-12-02"
+  },
+  "f_xe2": {
+   "u": "2026-12-02"
+  },
+  "f_xe2s": {
+   "u": "2026-12-02"
+  },
+  "f_xe3": {
+   "u": "2026-12-02"
+  },
+  "f_xe4": {
+   "u": "2026-12-02"
   },
   "f_xe5": {
-   "n": "2026-11-30"
+   "n": "2026-12-02",
+   "u": "2026-12-02"
+  },
+  "f_xf10": {
+   "u": "2026-12-02"
+  },
+  "f_xh1": {
+   "u": "2026-12-02"
+  },
+  "f_xh2": {
+   "u": "2026-12-02"
   },
   "f_xh2s": {
-   "n": "2026-11-30"
+   "n": "2026-12-02",
+   "u": "2026-12-02"
+  },
+  "f_xhalf": {
+   "u": "2026-12-02"
+  },
+  "f_xm1": {
+   "u": "2026-12-02"
+  },
+  "f_xm5": {
+   "u": "2026-12-02"
+  },
+  "f_xpro1": {
+   "u": "2026-12-02"
+  },
+  "f_xpro2": {
+   "u": "2026-12-02"
+  },
+  "f_xpro3": {
+   "u": "2026-12-02"
+  },
+  "f_xs10": {
+   "u": "2026-12-02"
   },
   "f_xs20": {
-   "n": "2026-11-30"
+   "n": "2026-12-02",
+   "u": "2026-12-02"
+  },
+  "f_xt1": {
+   "u": "2026-12-02"
+  },
+  "f_xt10": {
+   "u": "2026-12-02"
+  },
+  "f_xt100": {
+   "u": "2026-12-02"
+  },
+  "f_xt2": {
+   "u": "2026-12-02"
+  },
+  "f_xt20": {
+   "u": "2026-12-02"
+  },
+  "f_xt200": {
+   "u": "2026-12-02"
+  },
+  "f_xt3": {
+   "u": "2026-12-02"
+  },
+  "f_xt30": {
+   "u": "2026-12-02"
+  },
+  "f_xt30m2": {
+   "u": "2026-12-02"
+  },
+  "f_xt30m3": {
+   "u": "2026-12-02"
+  },
+  "f_xt4": {
+   "u": "2026-12-02"
+  },
+  "f_xt5": {
+   "u": "2026-12-02"
   },
   "f_xt50": {
-   "n": "2026-11-30"
+   "n": "2026-12-02",
+   "u": "2026-12-02"
+  },
+  "f_xt6": {
+   "n": "2026-12-02"
   },
   "fx2": {
    "u": "2026-11-30"
@@ -460,11 +706,11 @@
    "u": "2026-11-30"
   },
   "n_d7500": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "n_d780": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "n_d80": {
@@ -480,7 +726,7 @@
    "u": "2026-11-30"
   },
   "n_d850": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "n_d90": {
@@ -508,7 +754,7 @@
    "u": "2026-11-30"
   },
   "n_p1100": {
-   "n": "2026-11-30"
+   "n": "2026-12-02"
   },
   "n_s1": {
    "u": "2026-11-30"
@@ -520,7 +766,7 @@
    "u": "2026-11-30"
   },
   "n_z30": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "n_z5": {
@@ -534,17 +780,17 @@
    "u": "2026-11-30"
   },
   "n_z5m2": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "n_z5m2c": {
-   "n": "2026-11-30"
+   "n": "2026-12-02"
   },
   "n_z6": {
    "u": "2026-11-30"
   },
   "n_z6m2": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "n_z6m3": {
@@ -555,26 +801,26 @@
    "u": "2026-11-30"
   },
   "n_z7m2": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "n_z8": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "n_z9": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "n_zf": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "n_zfc": {
    "u": "2026-11-30"
   },
   "n_zr": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "nex3": {
@@ -607,20 +853,149 @@
   "nexf3": {
    "u": "2026-11-30"
   },
+  "p_fz1000": {
+   "u": "2026-12-02"
+  },
+  "p_fz2500": {
+   "u": "2026-12-02"
+  },
+  "p_g100": {
+   "u": "2026-12-02"
+  },
+  "p_g100d": {
+   "u": "2026-12-02"
+  },
+  "p_g2": {
+   "u": "2026-12-02"
+  },
+  "p_g3": {
+   "u": "2026-12-02"
+  },
+  "p_g6": {
+   "u": "2026-12-02"
+  },
+  "p_g7": {
+   "u": "2026-12-02"
+  },
+  "p_g85": {
+   "u": "2026-12-02"
+  },
+  "p_g9": {
+   "u": "2026-12-02"
+  },
+  "p_g95": {
+   "u": "2026-12-02"
+  },
+  "p_g97": {
+   "u": "2026-12-02"
+  },
+  "p_g9m2": {
+   "u": "2026-12-02"
+  },
+  "p_gf1": {
+   "u": "2026-12-02"
+  },
+  "p_gf3": {
+   "u": "2026-12-02"
+  },
+  "p_gf7": {
+   "u": "2026-12-02"
+  },
+  "p_gh1": {
+   "u": "2026-12-02"
+  },
+  "p_gh2": {
+   "u": "2026-12-02"
+  },
+  "p_gh3": {
+   "u": "2026-12-02"
+  },
+  "p_gh4": {
+   "u": "2026-12-02"
+  },
+  "p_gh5": {
+   "u": "2026-12-02"
+  },
+  "p_gh6": {
+   "u": "2026-12-02"
+  },
+  "p_gh7": {
+   "u": "2026-12-02"
+  },
+  "p_gm1": {
+   "u": "2026-12-02"
+  },
+  "p_gm5": {
+   "u": "2026-12-02"
+  },
+  "p_gx1": {
+   "u": "2026-12-02"
+  },
+  "p_gx7": {
+   "u": "2026-12-02"
+  },
+  "p_gx8": {
+   "u": "2026-12-02"
+  },
+  "p_gx85": {
+   "u": "2026-12-02"
+  },
+  "p_gx850": {
+   "u": "2026-12-02"
+  },
+  "p_gx9": {
+   "u": "2026-12-02"
+  },
   "p_l10": {
    "n": "2026-11-30"
   },
+  "p_lx10": {
+   "u": "2026-12-02"
+  },
+  "p_lx100": {
+   "u": "2026-12-02"
+  },
+  "p_s1": {
+   "u": "2026-12-02"
+  },
+  "p_s1h": {
+   "u": "2026-12-02"
+  },
   "p_s1m2": {
-   "n": "2026-11-30"
+   "n": "2026-12-02",
+   "u": "2026-12-02"
+  },
+  "p_s1r": {
+   "u": "2026-12-02"
   },
   "p_s1rm2": {
-   "n": "2026-11-30"
+   "n": "2026-12-02",
+   "u": "2026-12-02"
+  },
+  "p_s5": {
+   "u": "2026-12-02"
+  },
+  "p_s5m2": {
+   "u": "2026-12-02"
   },
   "p_s5m2x": {
-   "n": "2026-11-30"
+   "n": "2026-12-02",
+   "u": "2026-12-02"
+  },
+  "p_s9": {
+   "u": "2026-12-02"
+  },
+  "p_zs100": {
+   "u": "2026-12-02"
+  },
+  "p_zs200": {
+   "u": "2026-12-02"
   },
   "p_zs300": {
-   "n": "2026-11-30"
+   "n": "2026-12-02"
+  },
+  "rx1": {
+   "u": "2026-12-02"
   },
   "rx10": {
    "u": "2026-11-30"
@@ -631,18 +1006,43 @@
   "rx100m2": {
    "u": "2026-11-30"
   },
+  "rx100m3": {
+   "u": "2026-12-02"
+  },
+  "rx100m4": {
+   "u": "2026-12-02"
+  },
+  "rx100m5": {
+   "u": "2026-12-02"
+  },
+  "rx100m5a": {
+   "u": "2026-12-02"
+  },
+  "rx100m6": {
+   "u": "2026-12-02"
+  },
   "rx100m7": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
+  "rx10m2": {
+   "u": "2026-12-02"
+  },
+  "rx10m3": {
+   "u": "2026-12-02"
+  },
+  "rx10m4": {
+   "u": "2026-12-02"
+  },
   "rx10m5": {
-   "n": "2026-11-30"
+   "n": "2026-12-02",
+   "u": "2026-12-02"
   },
   "rx1r": {
    "u": "2026-11-30"
   },
   "rx1rm3": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   },
   "zv1": {
@@ -661,7 +1061,7 @@
    "u": "2026-11-30"
   },
   "zve10m2": {
-   "n": "2026-11-30",
+   "n": "2026-12-02",
    "u": "2026-11-30"
   }
  },
@@ -841,6 +1241,7 @@
    "slug": "canon-eos-1d-mark-iv"
   },
   "c_1dc": {
+   "last": "2026-11-30",
    "tried": [
     "canon-eos-1d-c",
     "canon-eos-1dc"
@@ -864,6 +1265,18 @@
   "c_1dx3": {
    "slug": "canon-eos-1dx-mark-iii"
   },
+  "c_20d": {
+   "slug": "canon-eos-20d"
+  },
+  "c_30d": {
+   "slug": "canon-eos-30d"
+  },
+  "c_40d": {
+   "slug": "canon-eos-40d"
+  },
+  "c_50d": {
+   "slug": "canon-eos-50d"
+  },
   "c_5d": {
    "slug": "canon-eos-5d"
   },
@@ -882,11 +1295,17 @@
   "c_5dsr": {
    "slug": "canon-eos-5ds-r"
   },
+  "c_60d": {
+   "slug": "canon-eos-60d"
+  },
   "c_6d": {
    "slug": "canon-eos-6d"
   },
   "c_6d2": {
    "slug": "canon-eos-6d-mark-ii"
+  },
+  "c_70d": {
+   "slug": "canon-eos-70d"
   },
   "c_77d": {
    "slug": "canon-eos-77d"
@@ -905,6 +1324,45 @@
   },
   "c_c50": {
    "slug": "canon-eos-c50"
+  },
+  "c_d60": {
+   "slug": "canon-eos-d60"
+  },
+  "c_g1x": {
+   "last": "2026-12-02",
+   "tried": [
+    "canon-powershot-g1-x"
+   ]
+  },
+  "c_g1x2": {
+   "slug": "canon-powershot-g1-x-ii"
+  },
+  "c_g1x3": {
+   "slug": "canon-powershot-g1-x-iii"
+  },
+  "c_g3x": {
+   "slug": "canon-powershot-g3-x"
+  },
+  "c_g5x": {
+   "slug": "canon-powershot-g5-x"
+  },
+  "c_g5x2": {
+   "slug": "canon-powershot-g5-x-ii"
+  },
+  "c_g7x": {
+   "slug": "canon-powershot-g7-x"
+  },
+  "c_g7x2": {
+   "slug": "canon-powershot-g7-x-ii"
+  },
+  "c_g7x3": {
+   "slug": "canon-powershot-g7-x-iii"
+  },
+  "c_g9x": {
+   "slug": "canon-powershot-g9-x"
+  },
+  "c_g9x2": {
+   "slug": "canon-powershot-g9-x-ii"
   },
   "c_m": {
    "slug": "canon-eos-m"
@@ -990,10 +1448,222 @@
   "c_rp": {
    "slug": "canon-eos-rp"
   },
+  "c_sl1": {
+   "slug": "canon-eos-rebel-sl1"
+  },
+  "c_sl2": {
+   "slug": "canon-eos-rebel-sl2"
+  },
+  "c_sl3": {
+   "slug": "canon-eos-rebel-sl3"
+  },
+  "c_t100": {
+   "slug": "canon-eos-rebel-t100"
+  },
+  "c_t1i": {
+   "slug": "canon-eos-rebel-t1i"
+  },
+  "c_t2i": {
+   "slug": "canon-eos-rebel-t2i"
+  },
+  "c_t3i": {
+   "slug": "canon-eos-rebel-t3i"
+  },
+  "c_t4i": {
+   "slug": "canon-eos-rebel-t4i"
+  },
+  "c_t5": {
+   "slug": "canon-eos-rebel-t5"
+  },
+  "c_t5i": {
+   "slug": "canon-eos-rebel-t5i"
+  },
+  "c_t6": {
+   "slug": "canon-eos-rebel-t6"
+  },
+  "c_t6i": {
+   "slug": "canon-eos-rebel-t6i"
+  },
+  "c_t6s": {
+   "slug": "canon-eos-rebel-t6s"
+  },
+  "c_t7": {
+   "slug": "canon-eos-2000d"
+  },
+  "c_t7i": {
+   "slug": "canon-eos-rebel-t7i"
+  },
+  "c_t8i": {
+   "slug": "canon-eos-rebel-t8i"
+  },
+  "c_v1": {
+   "slug": "canon-powershot-v1"
+  },
+  "c_xti": {
+   "slug": "canon-eos-rebel-xti"
+  },
+  "f_gfx100m2": {
+   "slug": "fujifilm-gfx-100-ii"
+  },
+  "f_gfx100rf": {
+   "slug": "fujifilm-gfx100rf"
+  },
+  "f_gfx100s": {
+   "slug": "fujifilm-gfx-100s"
+  },
+  "f_gfx100s2": {
+   "slug": "fujifilm-gfx-100s-ii"
+  },
+  "f_gfx50r": {
+   "slug": "fujifilm-gfx-50r"
+  },
+  "f_gfx50s": {
+   "slug": "fujifilm-gfx-50s"
+  },
+  "f_gfx50s2": {
+   "slug": "fujifilm-gfx-50s-ii"
+  },
+  "f_s5pro": {
+   "slug": "fujifilm-finepix-s5-pro"
+  },
+  "f_x100": {
+   "slug": "fujifilm-x100"
+  },
+  "f_x100f": {
+   "slug": "fujifilm-x100f"
+  },
+  "f_x100s": {
+   "slug": "fujifilm-x100s"
+  },
+  "f_x100t": {
+   "last": "2026-12-02",
+   "tried": [
+    "fujifilm-x100t",
+    "fujifilm-x100-t"
+   ]
+  },
+  "f_x100v": {
+   "slug": "fujifilm-x100v"
+  },
+  "f_x100vi": {
+   "slug": "fujifilm-x100-vi"
+  },
+  "f_x70": {
+   "slug": "fujifilm-x70"
+  },
+  "f_xa10": {
+   "slug": "fujifilm-x-a10"
+  },
+  "f_xa2": {
+   "slug": "fujifilm-x-a2"
+  },
+  "f_xa3": {
+   "slug": "fujifilm-x-a3"
+  },
+  "f_xa5": {
+   "slug": "fujifilm-x-a5"
+  },
+  "f_xa7": {
+   "slug": "fujifilm-x-a7"
+  },
+  "f_xe1": {
+   "slug": "fujifilm-x-e1"
+  },
+  "f_xe2": {
+   "slug": "fujifilm-x-e2"
+  },
+  "f_xe2s": {
+   "slug": "fujifilm-x-e2s"
+  },
+  "f_xe3": {
+   "slug": "fujifilm-x-e3"
+  },
+  "f_xe4": {
+   "slug": "fujifilm-x-e4"
+  },
+  "f_xe5": {
+   "slug": "fujifilm-x-e5"
+  },
+  "f_xf10": {
+   "slug": "fujifilm-xf10"
+  },
+  "f_xh1": {
+   "slug": "fujifilm-x-h1"
+  },
+  "f_xh2": {
+   "slug": "fujifilm-x-h2"
+  },
+  "f_xh2s": {
+   "slug": "fujifilm-x-h2s"
+  },
+  "f_xhalf": {
+   "slug": "fujifilm-x-half"
+  },
+  "f_xm1": {
+   "slug": "fujifilm-x-m1"
+  },
+  "f_xm5": {
+   "slug": "fujifilm-x-m5"
+  },
+  "f_xpro1": {
+   "slug": "fujifilm-x-pro-1"
+  },
+  "f_xpro2": {
+   "slug": "fujifilm-x-pro-2"
+  },
+  "f_xpro3": {
+   "slug": "fujifilm-x-pro-3"
+  },
+  "f_xs10": {
+   "slug": "fujifilm-x-s10"
+  },
+  "f_xs20": {
+   "slug": "fujifilm-x-s20"
+  },
+  "f_xt1": {
+   "slug": "fujifilm-x-t1"
+  },
+  "f_xt10": {
+   "slug": "fujifilm-x-t10"
+  },
+  "f_xt100": {
+   "slug": "fujifilm-x-t100"
+  },
+  "f_xt2": {
+   "slug": "fujifilm-x-t2"
+  },
+  "f_xt20": {
+   "slug": "fujifilm-x-t20"
+  },
+  "f_xt200": {
+   "slug": "fujifilm-x-t200"
+  },
+  "f_xt3": {
+   "slug": "fujifilm-x-t3"
+  },
+  "f_xt30": {
+   "slug": "fujifilm-x-t30"
+  },
+  "f_xt30m2": {
+   "slug": "fujifilm-x-t30-ii"
+  },
+  "f_xt30m3": {
+   "slug": "fujifilm-x-t30-iii"
+  },
+  "f_xt4": {
+   "slug": "fujifilm-x-t4"
+  },
+  "f_xt5": {
+   "slug": "fujifilm-x-t5"
+  },
+  "f_xt50": {
+   "slug": "fujifilm-x-t50"
+  },
   "fx2": {
    "slug": "sony-fx2"
   },
   "fx3": {
+   "last": "2026-11-30",
    "tried": [
     "sony-fx3",
     "sony-alpha-fx3"
@@ -1066,6 +1736,7 @@
    "slug": "nikon-d4s"
   },
   "n_d5": {
+   "last": "2026-11-30",
    "tried": [
     "nikon-d5"
    ]
@@ -1203,6 +1874,7 @@
    "slug": "nikon-z5-ii"
   },
   "n_z5m2c": {
+   "last": "2026-11-30",
    "tried": [
     "nikon-z5iic"
    ]
@@ -1267,15 +1939,181 @@
   "nexf3": {
    "slug": "sony-alpha-nex-f3"
   },
-  "p_s5m2": {
+  "p_fz1000": {
+   "slug": "panasonic-lumix-dmc-fz1000"
+  },
+  "p_fz1000m2": {
+   "last": "2026-12-02",
    "tried": [
-    "panasonic-lumix-dc-s5-ii"
+    "panasonic-lumix-dc-fz1000-ii"
+   ]
+  },
+  "p_fz2500": {
+   "slug": "panasonic-lumix-dmc-fz2500"
+  },
+  "p_g100": {
+   "slug": "panasonic-lumix-dc-g100"
+  },
+  "p_g100d": {
+   "slug": "panasonic-lumix-dc-g100d"
+  },
+  "p_g2": {
+   "slug": "panasonic-lumix-dmc-g2"
+  },
+  "p_g3": {
+   "slug": "panasonic-lumix-dmc-g3"
+  },
+  "p_g6": {
+   "slug": "panasonic-lumix-dmc-g6"
+  },
+  "p_g7": {
+   "slug": "panasonic-lumix-dmc-g7"
+  },
+  "p_g85": {
+   "slug": "panasonic-lumix-dmc-g85"
+  },
+  "p_g9": {
+   "slug": "panasonic-lumix-dc-g9"
+  },
+  "p_g95": {
+   "slug": "panasonic-lumix-dc-g95"
+  },
+  "p_g97": {
+   "slug": "panasonic-lumix-dc-g97"
+  },
+  "p_g9m2": {
+   "slug": "panasonic-lumix-dc-g9-ii"
+  },
+  "p_gf1": {
+   "slug": "panasonic-lumix-dmc-gf1"
+  },
+  "p_gf2": {
+   "slug": "panasonic-lumix-dmc-gf2"
+  },
+  "p_gf3": {
+   "slug": "panasonic-lumix-dmc-gf3"
+  },
+  "p_gf7": {
+   "slug": "panasonic-lumix-dmc-gf7"
+  },
+  "p_gh1": {
+   "slug": "panasonic-lumix-dmc-gh1"
+  },
+  "p_gh2": {
+   "slug": "panasonic-lumix-dmc-gh2"
+  },
+  "p_gh3": {
+   "slug": "panasonic-lumix-dmc-gh3"
+  },
+  "p_gh4": {
+   "slug": "panasonic-lumix-dmc-gh4"
+  },
+  "p_gh5": {
+   "slug": "panasonic-lumix-dc-gh5"
+  },
+  "p_gh5m2": {
+   "last": "2026-12-02",
+   "tried": [
+    "panasonic-lumix-dc-gh5-ii",
+    "panasonic-lumix-gh5-ii"
+   ]
+  },
+  "p_gh5s": {
+   "last": "2026-12-02",
+   "tried": [
+    "panasonic-lumix-dc-gh5s",
+    "panasonic-lumix-gh5s"
+   ]
+  },
+  "p_gh6": {
+   "slug": "panasonic-lumix-dc-gh6"
+  },
+  "p_gh7": {
+   "slug": "panasonic-lumix-dc-gh7"
+  },
+  "p_gm1": {
+   "slug": "panasonic-lumix-dmc-gm1"
+  },
+  "p_gm5": {
+   "slug": "panasonic-lumix-dmc-gm5"
+  },
+  "p_gx1": {
+   "slug": "panasonic-lumix-dmc-gx1"
+  },
+  "p_gx7": {
+   "slug": "panasonic-lumix-dmc-gx7"
+  },
+  "p_gx8": {
+   "slug": "panasonic-lumix-dmc-gx8"
+  },
+  "p_gx85": {
+   "slug": "panasonic-lumix-dmc-gx85"
+  },
+  "p_gx850": {
+   "slug": "panasonic-lumix-dc-gx850"
+  },
+  "p_gx9": {
+   "slug": "panasonic-lumix-dc-gx9"
+  },
+  "p_lx10": {
+   "slug": "panasonic-lumix-dmc-lx10"
+  },
+  "p_lx100": {
+   "slug": "panasonic-lumix-dmc-lx100"
+  },
+  "p_lx100m2": {
+   "last": "2026-12-02",
+   "tried": [
+    "panasonic-lumix-dc-lx100-ii"
+   ]
+  },
+  "p_s1": {
+   "slug": "panasonic-lumix-dc-s1"
+  },
+  "p_s1h": {
+   "slug": "panasonic-lumix-dc-s1h"
+  },
+  "p_s1m2": {
+   "slug": "panasonic-lumix-s1-ii"
+  },
+  "p_s1m2e": {
+   "last": "2026-12-02",
+   "tried": [
+    "panasonic-lumix-s1-iie"
+   ]
+  },
+  "p_s1r": {
+   "slug": "panasonic-lumix-dc-s1r"
+  },
+  "p_s1rm2": {
+   "slug": "panasonic-lumix-s1r-ii"
+  },
+  "p_s5": {
+   "slug": "panasonic-lumix-dc-s5"
+  },
+  "p_s5m2": {
+   "slug": "panasonic-lumix-s5-ii"
+  },
+  "p_s5m2x": {
+   "slug": "panasonic-lumix-s5-iix"
+  },
+  "p_s9": {
+   "slug": "panasonic-lumix-dc-s9"
+  },
+  "p_zs100": {
+   "slug": "panasonic-lumix-dmc-zs100"
+  },
+  "p_zs200": {
+   "slug": "panasonic-lumix-dc-zs200"
+  },
+  "p_zs300": {
+   "last": "2026-12-02",
+   "tried": [
+    "panasonic-lumix-dc-zs300"
    ]
   },
   "rx1": {
-   "tried": [
-    "sony-cyber-shot-rx1"
-   ]
+   "slug": "sony-rx1"
   },
   "rx10": {
    "slug": "sony-cyber-shot-rx10"
@@ -1287,63 +2125,45 @@
    "slug": "sony-cyber-shot-rx100-ii"
   },
   "rx100m3": {
-   "tried": [
-    "sony-cyber-shot-rx100-iii",
-    "sony-cyber-shot-dsc-rx100-iii"
-   ]
+   "slug": "sony-cyber-shot-rx100-mark-iii"
   },
   "rx100m4": {
-   "tried": [
-    "sony-cyber-shot-rx100-iv"
-   ]
+   "slug": "sony-cyber-shot-rx100-mark-iv"
   },
   "rx100m5": {
-   "tried": [
-    "sony-cyber-shot-rx100-v"
-   ]
+   "slug": "sony-cyber-shot-rx100-mark-v"
   },
   "rx100m5a": {
-   "tried": [
-    "sony-cyber-shot-rx100-va"
-   ]
+   "slug": "sony-cyber-shot-rx100-mark-va"
   },
   "rx100m6": {
-   "tried": [
-    "sony-cyber-shot-rx100-vi",
-    "sony-rx100-vi"
-   ]
+   "slug": "sony-cyber-shot-rx100-mark-vi"
   },
   "rx100m7": {
    "slug": "sony-cyber-shot-rx100-vii"
   },
   "rx10m2": {
-   "tried": [
-    "sony-cyber-shot-rx10-ii"
-   ]
+   "slug": "sony-cyber-shot-rx10-mark-ii"
   },
   "rx10m3": {
-   "tried": [
-    "sony-cyber-shot-rx10-iii"
-   ]
+   "slug": "sony-cyber-shot-rx10-mark-iii"
   },
   "rx10m4": {
-   "tried": [
-    "sony-cyber-shot-rx10-iv",
-    "sony-cyber-shot-dsc-rx10-iv",
-    "sony-rx10-iv"
-   ]
+   "slug": "sony-cyber-shot-rx10-mark-iv"
   },
   "rx10m5": {
-   "tried": [
-    "sony-cyber-shot-rx10-v"
-   ]
+   "slug": "sony-rx10-v"
   },
   "rx1r": {
    "slug": "sony-cyber-shot-rx1r"
   },
   "rx1rm2": {
+   "last": "2026-12-02",
    "tried": [
-    "sony-cyber-shot-rx1r-ii"
+    "sony-cyber-shot-rx1r-ii",
+    "sony-rx1r-ii",
+    "sony-cyber-shot-rx1r-mark-ii",
+    "sony-cyber-shot-dsc-rx1r-ii"
    ]
   },
   "rx1rm3": {
