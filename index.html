@@ -369,6 +369,46 @@ tr.group td .bar{height:4px;margin-top:5px}
 .chip{display:inline-block;font-size:12.5px;line-height:1.35;padding:1px 7px;border-radius:999px;background:var(--green-soft);color:var(--green-ink)}
 td .sub.trend.down{color:var(--green-ink)}
 td .sub.links a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+/* camera page */
+dialog#cam{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--paper)}
+dialog#cam[open]{display:flex;flex-direction:column}
+.camwrap{overflow:auto;padding:6px 18px 40px;min-height:0;flex:1}
+.camwrap section{max-width:860px;margin:0 auto;padding:16px 0;border-bottom:1px solid var(--line)}
+.camwrap section:last-child{border-bottom:0}
+.camwrap h3{font-size:18px;margin:0 0 10px}
+.camwrap .acts{display:flex;flex-wrap:wrap;gap:8px}
+.camwrap .kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 14px;margin:0}
+.camwrap .kv dt{color:var(--muted)}
+.camwrap .kv dd{margin:0}
+.camwrap .big{font-size:28px;font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.camwrap .stats{display:flex;flex-wrap:wrap;gap:10px 28px}
+.camwrap .stats div{display:flex;flex-direction:column}
+.camwrap .stats span{color:var(--muted);font-size:14px}
+.secbars{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3em;gap:6px 10px;align-items:center}
+.secbars .track{position:relative;height:10px;border-radius:5px;background:var(--line)}
+.secbars .fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--green-ink)}
+.secbars .med{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.55}
+.secbars .n{text-align:right;font-variant-numeric:tabular-nums}
+.camwrap ul.plain{margin:0;padding-left:18px}
+.camwrap ul.plain li{margin:3px 0}
+.spark{display:block;width:100%;max-width:520px;height:auto}
+.spark .ln{fill:none;stroke-width:2}
+.spark .ln.n{stroke:var(--green-ink)}
+.spark .ln.u{stroke:var(--gold-bright);stroke-dasharray:5 4}
+.spark text{font-size:11px;fill:var(--muted)}
+.kitpick{display:grid;gap:10px}
+.kitpick fieldset{border:0;margin:0;padding:0}
+.kitpick legend{font-weight:600;margin-bottom:4px}
+.upg{display:grid;gap:8px}
+.upg button.link{text-align:left}
+.match{position:relative}
+.mdet{position:absolute;right:10px;bottom:4px;font-size:13.5px;padding:5px 6px;min-height:28px;background:none;border:0;color:var(--green-ink);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.mrow{padding-bottom:26px}
+.match.top .mrow{padding-bottom:28px}
+.tag.watch{color:var(--green-ink)}
+.camwrap a{color:var(--green-ink);text-underline-offset:2px}
+.thdet{display:block;font-size:13.5px;padding:2px 0 0}
 </style>
 </head>
 <body>
@@ -484,6 +524,8 @@ td .sub.links a{color:inherit;text-decoration:underline;text-underline-offset:2p
           <div><b>Sorting.</b><p>Sort by puts the matches in another order: best value, lowest price, lightest, newest, best in one section such as autofocus or video, or best on one spec such as battery life. A section is scored the way the balanced style scores it, whichever style you have chosen, and ties go to the better match overall.</p></div>
           <div><b>Strengths.</b><p>A label such as Best autofocus under $1,000 means no listed camera in that price band scores higher in that section. Bands are under $1,000, $1,000 to $2,000, $2,000 to $3,500, and over $3,500, on the prices you chose. Each card shows the strength that counts most in your style.</p></div>
           <div><b>Price history.</b><p>Every price change is kept. The comparison shows how a price has moved over the last 60 days, and Price drop marks a camera at its lowest price in that time, at least 5% below its high. Store links open the listing the price came from: Focus Camera or Pictureline for new prices, MPB for used.</p></div>
+          <div><b>Camera pages.</b><p>Details opens a page for one camera: its score and place on your settings, its prices with links and history, each section against the middle of the lineup, where it stands out and falls behind, every spec, and searches for reviews. Build a kit adds any of its system's lenses to the body price.</p></div>
+          <div><b>Your camera and your watch list.</b><p>On a camera's page, I own this camera makes it yours: cards then say how many points each camera scores above or below it, and Sort by gains Best upgrade, which orders the cameras scoring at least 3 points more by points gained per $1,000 after selling yours (taken as 70% of the low end of its used price, about what trade-in shops pay). Watch price keeps the price you saw; the card then shows how far it has moved, and Sort by gains Your watch list. Both stay in this browser only.</p></div>
           <div><b>Autofocus in use.</b><p>Spec sheets do not show how well a camera keeps a moving subject sharp, so each autofocus system has a rating out of 10 for stills and for video. The ratings rest on DPReview's reviews and 2026 buying guides and on Mirrorless Comparison's birds-in-flight keeper rates, with older systems rated from the reviews of their time. Cameras that share a system share a rating.</p></div>
           <div><b>Lenses.</b><p>Each lens mount is rated for how many lenses it has, whether other makers can sell autofocus lenses for it, and whether it is still being developed. Each system also lists the cheapest suitable autofocus lens for six needs. Reach is in full-frame terms, which is why a smaller sensor gets to 500mm with a shorter, cheaper lens. A superzoom is one lens that starts at 29mm or wider and reaches 400mm or more, again in full-frame terms. New prices are from US dealers and used prices are the midpoint of MPB's US range. Lenses for DSLR and discontinued mounts are priced used.</p></div>
           <div><b>Counting lenses.</b><p>Tick Count the lenses I need and the price of each camera becomes the body plus those lenses. The budget and the value ranking then work on that total, and a camera with no lens for a need drops out of the matches. Weight with lenses adds the weight of the same lenses to the body; until you count lenses it is the body with its everyday zoom.</p></div>
@@ -507,6 +549,14 @@ td .sub.links a{color:inherit;text-decoration:underline;text-underline-offset:2p
   <div class="quizbar"><h2 id="howto-title">Install Kitwise</h2></div>
   <div class="quizbody" id="howto-body"></div>
   <div class="quizfoot"><button type="button" class="fill" id="howto-close">Done</button></div>
+</dialog>
+<dialog id="cam" aria-labelledby="cam-title">
+  <div class="sheetbar">
+    <div><h2 id="cam-title"></h2><p class="fine" id="cam-sub"></p></div>
+    <span class="grow"></span>
+    <button type="button" class="fill" id="cam-close">Close</button>
+  </div>
+  <div class="camwrap" id="cam-body"></div>
 </dialog>
 <dialog id="sheet" aria-labelledby="sheet-title">
   <div class="sheetbar">
@@ -1112,6 +1162,21 @@ function storeLinks(c){
   if(p.u&&p.m&&/^[a-z0-9-]+$/.test(p.m))out.push({kind:'used',store:'MPB',url:'https://www.mpb.com/en-us/product/'+p.m});
   return out;
 }
+/* Upgrading from a camera you own: what yours might fetch, and which cameras give the most score per dollar spent
+   after selling it. Resale is taken as 70% of the low end of its used price, about what trade-in shops pay. */
+var RESALE_SHARE=0.7,UPGRADE_MIN_GAIN=3;
+function resaleOf(id){var p=PRICES.items[id]||{};return p.u&&p.u[0]?Math.round(p.u[0]*RESALE_SHARE/10)*10:null;}
+function upgradesFrom(rk,mine){
+  var me=rk.per[mine];if(!me)return [];
+  var back=resaleOf(mine)||0,out=[];
+  rk.overall.forEach(function(id){
+    var q=rk.per[id];if(id===mine||!(q.price.amt>0))return;
+    var gain=q.score-me.score;if(gain<UPGRADE_MIN_GAIN)return;
+    var net=Math.max(0,q.price.amt-back);
+    out.push({id:id,gain:gain,net:net,back:back,per:net>0?gain/net*1000:Infinity});
+  });
+  return out.sort(function(a,b){return b.per-a.per||b.gain-a.gain;});
+}
 /* What a camera's score usually costs: the median price of the other priced cameras that score within 2 points of it
    (widening a point at a time, to 6, until there are at least 4 of them). null when too few cameras are near it. */
 function usualPrice(score,id,pts){
@@ -1208,7 +1273,7 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
   KIT_ONLY:KIT_ONLY,STILL_NEW:STILL_NEW,BRANDS:BRANDS,KINDS:KINDS,SIZES:SIZES,MUST:MUST,OWN:OWN,BY:BY,CAMS:CAMS,PRICES:PRICES,LENS:LENS,NEEDS:NEEDS,
   GROUPS:GROUPS,SCORED:SCORED,ROW_BY:ROW_BY,PCT:PCT,pctOf:pctOf,T:T,isEst:isEst,rowEst:rowEst,PRESETS:PRESETS,PRESET_BY:PRESET_BY,weightOf:weightOf,presetOff:presetOff,
   lensFor:lensFor,kitNeeds:kitNeeds,bodyPrice:bodyPrice,otherPrice:otherPrice,priceFor:priceFor,passes:passes,emptyFilter:emptyFilter,filterCount:filterCount,
-  scoreAll:scoreAll,rank:rank,priceTrend:priceTrend,valueScore:valueScore,storeLinks:storeLinks,SORT_ROWS:SORT_ROWS,bandWords:bandWords,BANDS:BANDS,minScoreVal:minScoreVal,MINSCORE_DEFAULT:MINSCORE_DEFAULT,MINSCORE_MAX:MINSCORE_MAX,MINSCORE_STEP:MINSCORE_STEP,STANDARD:STANDARD,STYLE_MOVED:STYLE_MOVED,makeCustom:makeCustom,sliderVal:sliderVal,sliderWord:sliderWord,SLIDER_MAX:SLIDER_MAX,SLIDER_STEP:SLIDER_STEP,usualPrice:usualPrice,sortedIds:sortedIds,SORTS:SORTS,SORT_SECS:SORT_SECS,SORT_BY:SORT_BY,bestOf:bestOf,kindOf:kindOf,sizeOf:sizeOf,SEC_IDS:SEC_IDS,secWeight:secWeight,styleMix:styleMix,kitWeight:kitWeight,kitPct:kitPct,NEED_NAME:NEED_NAME};
+  scoreAll:scoreAll,rank:rank,resaleOf:resaleOf,upgradesFrom:upgradesFrom,RESALE_SHARE:RESALE_SHARE,priceTrend:priceTrend,valueScore:valueScore,storeLinks:storeLinks,SORT_ROWS:SORT_ROWS,bandWords:bandWords,BANDS:BANDS,minScoreVal:minScoreVal,MINSCORE_DEFAULT:MINSCORE_DEFAULT,MINSCORE_MAX:MINSCORE_MAX,MINSCORE_STEP:MINSCORE_STEP,STANDARD:STANDARD,STYLE_MOVED:STYLE_MOVED,makeCustom:makeCustom,sliderVal:sliderVal,sliderWord:sliderWord,SLIDER_MAX:SLIDER_MAX,SLIDER_STEP:SLIDER_STEP,usualPrice:usualPrice,sortedIds:sortedIds,SORTS:SORTS,SORT_SECS:SORT_SECS,SORT_BY:SORT_BY,bestOf:bestOf,kindOf:kindOf,sizeOf:sizeOf,SEC_IDS:SEC_IDS,secWeight:secWeight,styleMix:styleMix,kitWeight:kitWeight,kitPct:kitPct,NEED_NAME:NEED_NAME};
 </script>
 
 <script>(function(){
@@ -1217,7 +1282,7 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
   var DEFAULT_SEL=['a7m5','n_z6m3','c_r6m3','f_xt5','p_s5m2'],MAX_SEL=5;
   function fresh(){
     return {sel:DEFAULT_SEL.filter(function(id){return BY[id];}),sort:'overall',basis:'new',preset:'balanced',off:{},max:0,
-      kit:{on:false,std:true,wide:false,reach:'none',prime:false,sup:false},f:emptyFilter(),open:{},diff:false,custom:false,more:0,refine:false,sec:null};
+      kit:{on:false,std:true,wide:false,reach:'none',prime:false,sup:false},f:emptyFilter(),open:{},diff:false,custom:false,more:0,refine:false,sec:null,mine:'',watch:{}};
   }
   var state=fresh(),note='',flash='';
   function pickKeys(src,allowed){var o={};if(src&&typeof src==='object')allowed.forEach(function(k){if(src[k])o[k]=1;});return o;}
@@ -1225,7 +1290,7 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
     var saved=JSON.parse(localStorage.getItem(KEY)||'null');
     if(saved&&Array.isArray(saved.sel)){
       state.sel=saved.sel.filter(function(id,i,a){return BY[id]&&a.indexOf(id)===i;}).slice(0,MAX_SEL);
-      if(SORT_BY[saved.sort])state.sort=saved.sort;
+      if(SORT_BY[saved.sort]||saved.sort==='upgrade'||saved.sort==='watch')state.sort=saved.sort;
       if(saved.basis==='used'||saved.basis==='any')state.basis=saved.basis;
       if(saved.max>0&&saved.max<1e7)state.max=Math.round(saved.max);
       if(saved.kit&&typeof saved.kit==='object')state.kit={on:!!saved.kit.on,std:!!saved.kit.std,wide:!!saved.kit.wide,prime:!!saved.kit.prime,sup:!!saved.kit.sup,reach:saved.kit.reach==='tele'||saved.kit.reach==='long'?saved.kit.reach:'none'};
@@ -1235,6 +1300,9 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
         since:SINCE.indexOf(sf.since)>0?sf.since:0,mp:MPMIN.indexOf(sf.mp)>0?sf.mp:0,wt:WTMAX.indexOf(sf.wt)>0?sf.wt:0,own:OWN_BY[sf.own]?sf.own:'',minScore:sf.minScore==null?MINSCORE_DEFAULT:minScoreVal(sf.minScore)};
       state.open=pickKeys(saved.open,GROUPS.map(function(g){return g.id;}));
       state.diff=!!saved.diff;state.custom=!!saved.custom;state.refine=!!saved.refine;
+      if(BY[saved.mine])state.mine=saved.mine;
+      if(saved.watch&&typeof saved.watch==='object')Object.keys(saved.watch).forEach(function(id){var w=saved.watch[id];
+        if(BY[id]&&w&&typeof w==='object'&&/^\d{4}-\d\d-\d\d$/.test(String(w.day)))state.watch[id]={n:Number(w.n)||0,u:Number(w.u)||0,day:w.day};});
       var sp=saved.preset;
       if(sp==='custom'&&saved.sec&&typeof saved.sec==='object'){makeCustom(PRESET_BY[saved.base]?saved.base:'balanced',saved.sec);state.preset='custom';}
       else if(PRESET_BY[sp]&&sp!=='custom')state.preset=sp;
@@ -1263,7 +1331,8 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
   /* a model name such as X-T5 must not break at its hyphen: a word joiner after it keeps the two halves together */
   var WJ=String.fromCharCode(8288);
   function nb(s){return s.replace(/-/g,'-'+WJ);}
-  function topTag(key){return key==='overall'?'Top overall':key==='value'?'Top value':key==='price'?'Lowest price':key==='light'?'Lightest':key==='new'?'Newest':key.indexOf('row:')===0?'Best':'Top for '+SORT_BY[key].toLowerCase();}
+  function signedPts(v){var n=Math.round(v);return (n>0?'+':n<0?'\u2212':'')+Math.abs(n);}
+  function topTag(key){return key==='upgrade'?'Best upgrade':key==='watch'?'Watching':key==='overall'?'Top overall':key==='value'?'Top value':key==='price'?'Lowest price':key==='light'?'Lightest':key==='new'?'Newest':key.indexOf('row:')===0?'Best':'Top for '+SORT_BY[key].toLowerCase();}
   var SECNAME={};GROUPS.forEach(function(g){SECNAME[g.id]=g.name;});
   function shortDate(day){var d=new Date(day+'T12:00:00Z');return d.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});}
   function trendWords(t){if(!t||!t.change)return '';return (t.change<0?'Down ':'Up ')+money(Math.abs(t.change))+' since '+shortDate(t.since);}
@@ -1391,13 +1460,27 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
   }
 
   /* ---------- best matches ---------- */
+  function sortName(key){return key==='upgrade'?'best upgrade':key==='watch'?'your watch list':(SORT_BY[key]||'').toLowerCase();}
+  function listIds(rk,key){
+    if(key==='upgrade')return state.mine&&BY[state.mine]?upgradesFrom(rk,state.mine).map(function(u){return u.id;}):rk.overall;
+    if(key==='watch'){var w=Object.keys(state.watch).filter(function(id){return BY[id];});return w.sort(function(a,b){return rk.per[b].score-rk.per[a].score;});}
+    return sortedIds(rk,key);
+  }
+  function watchNote(id){
+    var w=state.watch[id],p=PRICES.items[id]||{};if(!w)return '';
+    var now=state.basis==='used'?(p.u?p.u[0]:0):(p.n||0),was=state.basis==='used'?w.u:w.n;
+    if(!now||!was||now===was)return 'Watching';
+    return 'Watching: '+(now<was?'down ':'up ')+money(Math.abs(now-was));
+  }
   function renderMatches(rk){
-    var key=state.sort,ids=sortedIds(rk,key),n=5+state.more*10,host=document.getElementById('matches'),sec=key.indexOf('sec:')===0?key.slice(4):null,
+    var key=state.sort,ids=listIds(rk,key),n=5+state.more*10,host=document.getElementById('matches'),sec=key.indexOf('sec:')===0?key.slice(4):null,
       row=key.indexOf('row:')===0?ROW_BY[key.slice(4)]:null;
     host.textContent='';
     ids.slice(0,n).forEach(function(id,i){
       var c=BY[id],q=rk.per[id],on=state.sel.indexOf(id)>=0;
       var name=el('span',{class:'mname'},el('span',{class:'mn',text:nb(c.full)}),i===0?el('span',{class:'tag gold',text:topTag(key)}):null,
+        state.watch[id]?el('span',{class:'tag watch',text:watchNote(id)}):null,
+        state.mine===id?el('span',{class:'tag green',text:'Yours'}):null,
         q.trend&&q.trend.drop?el('span',{class:'tag green',title:'The lowest price in the history on file, '+money(q.trend.high-q.trend.now)+' below its high',text:'Price drop'}):null);
       var chips=q.chips.slice().sort(function(a,b){return secWeight(state.preset,b[0])-secWeight(state.preset,a[0]);}).slice(0,1).map(function(ch){return el('span',{class:'chip',text:'Best '+SECNAME[ch[0]].toLowerCase()+' '+bandWords(ch[1])});});
       var figs=el('span',{class:'mfig'},
@@ -1407,16 +1490,18 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
         sec?el('span',{class:'mval'},el('b',{text:q.sec&&q.sec[sec]!=null?q.sec[sec].toFixed(0):'–'}),' '+SORT_BY[key].toLowerCase()):
         key==='light'?el('span',{class:'mval'},el('b',{text:num(c.weight)+' g'})):
         row?el('span',{class:'mval'},el('b',{text:row.text(c)})):
-        key==='value'&&q.vscore!=null?el('span',{class:'mval'},el('b',{text:String(q.vscore)}),' value'):null);
+        key==='value'&&q.vscore!=null?el('span',{class:'mval'},el('b',{text:String(q.vscore)}),' value'):
+        state.mine&&state.mine!==id&&rk.per[state.mine]?el('span',{class:'mval'},el('b',{text:signedPts(q.score-rk.per[state.mine].score)}),' vs yours'):null);
       host.appendChild(el('li',{class:'match'+(i===0?' top':'')+(on?' on':'')},
         el('button',{type:'button',class:'mrow','data-fk':'m-'+id,'aria-pressed':String(on),title:on?'Take out of the comparison':'Add to the comparison',
           onclick:function(){if(on)dropCam(id);else if(addCam(id)==='full')flash=fullNote(c);render();}},
           el('span',{class:'rk',text:String(i+1)}),
           el('span',{class:'mid'},name,el('span',{class:'msub',text:kindName(c)+' · '+FMT[c.fmt][1]+' · '+c.year}),chips.length?el('span',{class:'mchips'},chips):null),
           figs,
-          el('span',{class:'madd',text:on?'Comparing':'Compare'}))));
+          el('span',{class:'madd',text:on?'Comparing':'Compare'})),
+        el('button',{type:'button',class:'mdet','data-fk':'d-'+id,'aria-label':'Details for '+c.full,onclick:function(){openCam(id);}},'Details')));
     });
-    if(!ids.length)host.appendChild(el('li',{class:'match none',text:rk.matched?'Nothing fits the budget. Raise it, choose Either, or count fewer lenses.':(state.f.minScore?'No cameras match. Lower the minimum score or loosen a filter.':'No cameras match. Loosen a filter.')}));
+    if(!ids.length)host.appendChild(el('li',{class:'match none',text:key==='upgrade'?'No camera on this list scores at least '+UPGRADE_MIN_GAIN+' points more than yours.':key==='watch'?'You are not watching any camera yet. Open a camera\u2019s details and choose Watch price.':rk.matched?'Nothing fits the budget. Raise it, choose Either, or count fewer lenses.':(state.f.minScore?'No cameras match. Lower the minimum score or loosen a filter.':'No cameras match. Loosen a filter.')}));
     var more=document.getElementById('more');
     more.hidden=ids.length<=n;more.textContent='Show '+Math.max(1,Math.min(10,ids.length-n))+' more';
     document.getElementById('top5').disabled=!ids.length;
@@ -1460,6 +1545,7 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
       if(c.id===topV)tags.appendChild(el('span',{class:'tag green',text:'Best value here'}));
       if(q.over)tags.appendChild(el('span',{class:'tag warn',text:'Over budget'}));
       if(tags.childNodes.length)th.appendChild(tags);
+      th.appendChild(el('button',{type:'button',class:'link thdet','data-fk':'thdet-'+c.id,'aria-label':'Details for the '+c.full,onclick:function(){openCam(c.id);}},'Details'));
       hr.appendChild(th);
     });
     t.appendChild(el('thead',null,hr));
@@ -1549,7 +1635,8 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
     renderPresets();syncFilters();renderMatches(rk);renderTable(rk);
     [['basis-new',state.basis==='new'],['basis-used',state.basis==='used'],['basis-any',state.basis==='any'],].forEach(function(b){
       document.getElementById(b[0]).setAttribute('aria-pressed',String(b[1]));});
-    document.getElementById('sort').value=state.sort;
+    syncSortMenu();document.getElementById('sort').value=state.sort;
+    if(camOpen)fillCam(camOpen);
     var mi=document.getElementById('max');
     if(document.activeElement!==mi)mi.value=state.max>0?String(state.max):'';
     document.getElementById('kit-on').checked=state.kit.on;
@@ -1593,7 +1680,7 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
     var og2=el('optgroup',{label:'Best on one spec'});
     SORT_ROWS.forEach(function(o){og2.appendChild(el('option',{value:o[0],text:o[1]}));});
     s.appendChild(og2);
-    s.addEventListener('change',function(e){state.sort=SORT_BY[e.target.value]?e.target.value:'overall';state.more=0;save();render();});
+    s.addEventListener('change',function(e){state.sort=SORT_BY[e.target.value]||e.target.value==='upgrade'||e.target.value==='watch'?e.target.value:'overall';state.more=0;save();render();});
   })();
   document.getElementById('max').addEventListener('change',function(e){var v=Math.round(Number(e.target.value));state.max=v>0&&v<1e7?v:0;state.more=0;save();renderSoon();});
   document.getElementById('kit-on').addEventListener('change',function(e){state.kit.on=e.target.checked;state.more=0;save();render();});
@@ -1603,7 +1690,7 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
   document.getElementById('kit-reach').addEventListener('change',function(e){state.kit.reach=e.target.value;state.more=0;save();render();});
   document.getElementById('more').addEventListener('click',function(){state.more++;render();});
   document.getElementById('top5').addEventListener('click',function(){
-    var rk=rank(ctx());state.sel=sortedIds(rk,state.sort).slice(0,MAX_SEL);save();render();
+    var rk=rank(ctx());state.sel=listIds(rk,state.sort).slice(0,MAX_SEL);save();render();
     var h=document.getElementById('h-compare');if(h&&h.scrollIntoView)h.scrollIntoView({block:'start'});
   });
   document.getElementById('filters-clear').addEventListener('click',function(){state.f=emptyFilter();state.more=0;save();render();});
@@ -1623,10 +1710,190 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
     save();render();
   });
 
+  /* ---------- the two personal orders in Sort by: upgrades from your camera, and your watch list ---------- */
+  function syncSortMenu(){
+    var s=document.getElementById('sort'),nw=Object.keys(state.watch).filter(function(id){return BY[id];}).length;
+    [['upgrade',state.mine&&BY[state.mine]?'Best upgrade from your '+BY[state.mine].full:''],['watch',nw?'Your watch list ('+nw+')':'']].forEach(function(o){
+      var opt=s.querySelector('option[value="'+o[0]+'"]');
+      if(o[1]){if(!opt){opt=el('option',{value:o[0]});s.insertBefore(opt,s.querySelector('optgroup'));}opt.textContent=o[1];}
+      else if(opt)opt.remove();
+    });
+    if(!s.querySelector('option[value="'+state.sort+'"]'))state.sort='overall';
+  }
+
+  /* ---------- a page for one camera: prices and their history, why it ranks where it does, upgrades, a kit, every spec ---------- */
+  var camOpen=null,camDlg=document.getElementById('cam'),kitPick={},camNote='';
+  function openCam(id){
+    if(!BY[id])return;
+    camOpen=id;kitPick={};fillCam(id);
+    if(!camDlg.open){if(camDlg.showModal)camDlg.showModal();else camDlg.setAttribute('open','');}
+    document.getElementById('cam-body').scrollTop=0;
+  }
+  function closeCam(){camOpen=null;if(camDlg.open){if(camDlg.close)camDlg.close();else camDlg.removeAttribute('open');}}
+  document.getElementById('cam-close').addEventListener('click',closeCam);
+  camDlg.addEventListener('close',function(){camOpen=null;});
+  function sec(title,id){var x=el('section',{id:id||null});if(title)x.appendChild(el('h3',{text:title}));return x;}
+  function median(a){a=a.filter(function(v){return v!=null;}).sort(function(x,y){return x-y;});return a.length?a[Math.floor(a.length/2)]:null;}
+  function spark(id){
+    var h=HISTORY[id];if(!h||h.length<1)return null;
+    var pts=h.map(function(e){return {t:Date.parse(e[0]+'T12:00:00Z'),day:e[0],n:e[1]||0,u:e[2]||0};});
+    var last=pts[pts.length-1];pts.push({t:Math.max(last.t+864e5,Date.parse((DATA.to||DATA.asOf)+'T12:00:00Z')),day:'',n:last.n,u:last.u});
+    var vals=[];pts.forEach(function(p){if(p.n)vals.push(p.n);if(p.u)vals.push(p.u);});
+    if(!vals.length)return null;
+    var W=520,H=130,L=8,R=8,T=14,B=22,t0=pts[0].t,t1=pts[pts.length-1].t,lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals);
+    if(hi-lo<hi*0.04){var pad=hi*0.02+10;lo-=pad;hi+=pad;}
+    var X=function(t){return L+(t1>t0?(t-t0)/(t1-t0):0.5)*(W-L-R);},Y=function(v){return T+(hi-v)/(hi-lo)*(H-T-B);};
+    var NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('class','spark');svg.setAttribute('role','img');
+    function line(k,cls){
+      var d='',prev=null;
+      pts.forEach(function(p){if(!p[k]){prev=null;return;}var x=X(p.t).toFixed(1),y=Y(p[k]).toFixed(1);
+        d+=prev?' H'+x+' V'+y:'M'+x+' '+y;prev=p;});
+      if(!d)return;
+      var path=document.createElementNS(NS,'path');path.setAttribute('d',d);path.setAttribute('class','ln '+cls);svg.appendChild(path);
+    }
+    line('n','n');line('u','u');
+    function txt(x,y,t,anchor){var e=document.createElementNS(NS,'text');e.setAttribute('x',x);e.setAttribute('y',y);if(anchor)e.setAttribute('text-anchor',anchor);e.textContent=t;svg.appendChild(e);}
+    txt(L,H-6,shortDate(pts[0].day));txt(W-R,H-6,'now','end');txt(W-R,11,money(hi),'end');
+    var lab=[];if(pts.some(function(p){return p.n;}))lab.push('new (solid line)');if(pts.some(function(p){return p.u;}))lab.push('used, low end (dashed line)');
+    svg.setAttribute('aria-label','Price since '+shortDate(pts[0].day)+': '+lab.join(' and ')+', between '+money(lo)+' and '+money(hi));
+    return svg;
+  }
+  function fillCam(id){
+    var c=BY[id],rk=rank(ctx()),q=rk.per[id],body=document.getElementById('cam-body'),style=(PRESET_BY[state.preset]||PRESETS[0]).name;
+    document.getElementById('cam-title').textContent=c.full;
+    document.getElementById('cam-sub').textContent=kindName(c)+' · '+FMT[c.fmt][1]+' · '+c.year+(c.mount?' · '+c.mount:(c.lens?' · '+c.lens:''));
+    body.textContent='';
+    /* at a glance */
+    var top=sec(null,'cam-top'),pos=rk.overall.indexOf(id),on=state.sel.indexOf(id)>=0;
+    var stats=el('div',{class:'stats'},
+      el('div',null,el('b',{class:'big',text:q.score.toFixed(0)}),el('span',{text:'score, '+style+' style'})),
+      pos>=0?el('div',null,el('b',{class:'big',text:ordinal(pos+1)}),el('span',{text:'of '+rk.overall.length+' listed'})):el('div',null,el('b',{class:'big',text:'–'}),el('span',{text:'not among the listed cameras'})),
+      q.vscore!=null?el('div',null,el('b',{class:'big',text:String(q.vscore)}),el('span',{text:'value score'})):null,
+      el('div',null,el('b',{class:'big',text:priceWord(c,q.price)}),el('span',{text:q.price.amt>0?(q.price.body.kind==='used'?'used, middle of the range':'new'):'no price on this basis'})));
+    top.appendChild(stats);
+    var ow=otherWord(c,q.price,true);if(ow)top.appendChild(el('p',{class:'fine',text:'Also '+ow+'.'}));
+    var links=storeLinks(c);
+    if(links.length)top.appendChild(el('p',null,'Buy: ',links.map(function(L,i){return [i?' · ':'',el('a',{href:L.url,target:'_blank',rel:'noopener',text:L.store+' ('+L.kind+')'})];})));
+    var watching=!!state.watch[id];
+    top.appendChild(el('div',{class:'acts'},
+      el('button',{type:'button',class:on?'fill':'ghost','data-fk':'cam-compare','aria-pressed':String(on),onclick:function(){if(on)dropCam(id);else if(addCam(id)==='full'){camNote=fullNote(c);}save();render();}},on?'In the comparison':'Add to the comparison'),
+      el('button',{type:'button',class:watching?'fill':'ghost','data-fk':'cam-watch','aria-pressed':String(watching),onclick:function(){
+        if(watching)delete state.watch[id];else{var p=PRICES.items[id]||{};state.watch[id]={n:p.n||0,u:p.u?p.u[0]:0,day:new Date().toISOString().slice(0,10)};}
+        save();render();}},watching?'Watching the price':'Watch price'),
+      el('button',{type:'button',class:state.mine===id?'fill':'ghost','data-fk':'cam-mine','aria-pressed':String(state.mine===id),onclick:function(){
+        state.mine=state.mine===id?'':id;if(!state.mine&&state.sort==='upgrade')state.sort='overall';save();render();}},state.mine===id?'This is my camera':'I own this camera')));
+    if(camNote){top.appendChild(el('p',{class:'fine stale',role:'status',text:camNote}));camNote='';}
+    if(watching){var wn=watchNote(id);top.appendChild(el('p',{class:'fine',text:wn==='Watching'?'Watching since '+shortDate(state.watch[id].day)+'; no change yet. The match list marks it when the price moves.':wn.replace('Watching: ','Since you started watching on '+shortDate(state.watch[id].day)+', the price is ')+'.'}));}
+    body.appendChild(top);
+    /* strengths */
+    if(q.chips.length){
+      var st=sec('Strengths');
+      st.appendChild(el('div',{class:'mchips'},q.chips.map(function(ch){return el('span',{class:'chip',text:'Best '+SECNAME[ch[0]].toLowerCase()+' '+bandWords(ch[1])});})));
+      body.appendChild(st);
+    }
+    /* price history */
+    var ph=sec('Price history'),sv=spark(id);
+    if(sv){
+      ph.appendChild(sv);
+      var t=q.trend,h=HISTORY[id],lows=[];
+      if(t&&t.change)ph.appendChild(el('p',null,trendWords(t)+(t.drop?', the lowest price on file.':'.')));
+      ['new','used'].forEach(function(b){var best=null;(h||[]).forEach(function(e){var a=histAmt(e,b);if(a&&(!best||a<best.amt))best={amt:a,day:e[0]};});if(best)lows.push('lowest '+b+(b==='used'?' (low end)':'')+' '+money(best.amt)+' on '+shortDate(best.day));});
+      if(lows.length)ph.appendChild(el('p',{class:'fine',text:'Since '+shortDate(h[0][0])+': '+lows.join('; ')+'.'}));
+    }else ph.appendChild(el('p',{class:'fine',text:'No price history on file yet.'}));
+    body.appendChild(ph);
+    /* why it ranks here */
+    var why=sec('Why it ranks here');
+    why.appendChild(el('p',{class:'fine',text:'Each section scored 0 to 100 against the whole lineup, with the '+style+' style’s weights. The line marks the middle camera.'}));
+    var bars=el('div',{class:'secbars'});
+    SEC_IDS.forEach(function(g){
+      var v=q.groups[g],w=secWeight(state.preset,g);if(v==null)return;
+      var med=median(CAMS.map(function(x){return rk.per[x.id].groups[g];}));
+      bars.appendChild(el('span',{text:SECNAME[g]+(w!==1?(w?' ×'+w:' (not counted)'):'')}));
+      var tr=el('span',{class:'track'},el('span',{class:'fill',style:'width:'+Math.max(1,v).toFixed(1)+'%'}),med!=null?el('span',{class:'med',style:'left:'+med.toFixed(1)+'%'}):null);
+      bars.appendChild(tr);bars.appendChild(el('span',{class:'n',text:v.toFixed(0)}));
+    });
+    why.appendChild(bars);
+    var P=pctOf(state.basis),good=[],weak=[];
+    rk.counted.forEach(function(r){
+      if(r.byKit)return;var p=P[r.k]&&P[r.k][id];if(p==null)return;
+      var w=(rk.weights[r.k]||0)*(rk.groupWeights[GROUP_OF[r.k]]||0);if(!w)return;
+      if(p>=0.85)good.push([p*w,r]);else if(p<=0.2)weak.push([(1-p)*w,r]);
+    });
+    good.sort(function(a,b){return b[0]-a[0];});weak.sort(function(a,b){return b[0]-a[0];});
+    function rowList(title,arr){if(!arr.length)return;why.appendChild(el('p',{class:'fine',text:title}));why.appendChild(el('ul',{class:'plain'},arr.slice(0,5).map(function(x){return el('li',null,x[1].label+': ',el('b',{text:T(x[1],c,state.basis,state.kit)}));})));}
+    rowList('Where it stands out (top 15% of the lineup):',good);
+    rowList('Where it falls behind (bottom 20%):',weak);
+    body.appendChild(why);
+    /* versus your camera, or upgrades from it */
+    if(state.mine&&BY[state.mine]){
+      var mine=BY[state.mine],mq=rk.per[state.mine],vs=sec(state.mine===id?'Upgrades from this camera':'Versus your '+mine.full);
+      var back=resaleOf(state.mine);
+      if(state.mine===id){
+        var ups=upgradesFrom(rk,id).slice(0,6);
+        vs.appendChild(el('p',{class:'fine',text:(back?'Selling it might bring about '+money(back)+' (70% of the low end of its used price, about what trade-in shops pay). ':'No used price on file, so nothing is taken off for selling it. ')+'Ranked by points gained per $1,000 spent after that.'}));
+        if(!ups.length)vs.appendChild(el('p',{text:'No listed camera scores at least '+UPGRADE_MIN_GAIN+' points more.'}));
+        else vs.appendChild(el('div',{class:'upg'},ups.map(function(u){var x=BY[u.id];
+          return el('button',{type:'button',class:'link',onclick:function(){openCam(u.id);}},x.full+': '+signedPts(u.gain)+' points for '+money(u.net)+(back?' after selling yours':'')+' ('+priceWord(x,rk.per[u.id].price)+' '+rk.per[u.id].price.body.kind+')');})));
+        vs.appendChild(el('div',{class:'acts'},el('button',{type:'button',class:'ghost',onclick:function(){state.sort='upgrade';state.more=0;save();closeCam();render();}},'List every upgrade')));
+      }else{
+        var d=q.score-mq.score,net=q.price.amt>0?Math.max(0,q.price.amt-(back||0)):null;
+        vs.appendChild(el('p',null,el('b',{text:signedPts(d)+' points'}),net!=null?' for '+money(net)+(back?' after selling yours for about '+money(back):'')+'.':'.'));
+        var diffs=SEC_IDS.map(function(g){var a=q.groups[g],b=mq.groups[g];return a==null||b==null?null:[g,a-b];}).filter(function(x){return x&&Math.abs(x[1])>=3;}).sort(function(a,b){return Math.abs(b[1])-Math.abs(a[1]);});
+        if(diffs.length)vs.appendChild(el('ul',{class:'plain'},diffs.map(function(x){return el('li',{text:SECNAME[x[0]]+': '+signedPts(x[1])});})));
+        else vs.appendChild(el('p',{class:'fine',text:'No section differs by 3 points or more.'}));
+      }
+      body.appendChild(vs);
+    }
+    /* kit builder */
+    if(c.sys!=='fixed'&&LENS[c.sys]){
+      var kb=sec('Build a kit'),sysL=LENS[c.sys],picks=el('div',{class:'kitpick'}),tot=el('p',{'data-kit-total':id});
+      kb.appendChild(el('p',{class:'fine',text:sysL.n+' lenses. Pick any you want with the body; the total updates.'}));
+      NEEDS.forEach(function(nd){
+        var opts=(sysL[nd[0]]||[]);if(!opts.length)return;
+        var fs=el('fieldset',null,el('legend',{text:nd[1]}));
+        opts.forEach(function(o,i){
+          var key=nd[0]+':'+i,label=o[0]+' — '+[o[1]!=null?money(o[1])+' new':'',o[2]!=null?money(o[2])+' used'+(o[3]?' (est.)':''):''].filter(Boolean).join(', ');
+          fs.appendChild(el('label',{class:'chk'},el('input',{type:'checkbox','data-fk':'kit-'+key,checked:!!kitPick[key],onchange:function(e){if(e.target.checked)kitPick[key]=1;else delete kitPick[key];kitTotal(c,tot);}}),label));
+        });
+        picks.appendChild(fs);
+      });
+      kb.appendChild(picks);kb.appendChild(tot);kitTotal(c,tot);
+      body.appendChild(kb);
+    }
+    /* every spec */
+    var sp=sec('Every spec');
+    GROUPS.forEach(function(g){
+      var rows=g.rows.filter(function(r){return !r.byKit;});if(!rows.length)return;
+      sp.appendChild(el('p',{class:'fine',style:'margin:12px 0 4px;font-weight:600',text:g.name}));
+      var dl=el('dl',{class:'kv'});
+      rows.forEach(function(r){var tx=T(r,c,state.basis,state.kit);dl.appendChild(el('dt',{text:r.label}));
+        dl.appendChild(el('dd',null,tx,rowEst(r,c,state.basis,state.kit)?el('span',{class:'tag est',text:'est.',title:estFrom(c,r.k)?'Estimated from the '+estFrom(c,r.k):'An estimate'}):null));});
+      sp.appendChild(dl);
+    });
+    sp.appendChild(el('p',{class:'fine'},el('a',{href:'https://github.com/ksquared43/kitwise/issues/new?title='+encodeURIComponent('Spec check: '+c.full)+'&body='+encodeURIComponent('Which spec looks wrong, what it should be, and where that figure comes from:\n\n'),target:'_blank',rel:'noopener',text:'Report a wrong spec'}),' (opens a form on GitHub).'));
+    body.appendChild(sp);
+    /* reviews */
+    var rv=sec('Reviews');
+    rv.appendChild(el('p',null,[['DPReview','https://www.dpreview.com/search?query='],['PetaPixel','https://petapixel.com/?s='],['YouTube','https://www.youtube.com/results?search_query=']].map(function(x,i){
+      return [i?' · ':'',el('a',{href:x[1]+encodeURIComponent(c.full+(x[0]==='YouTube'?' review':'')),target:'_blank',rel:'noopener',text:x[0]})];})));
+    rv.appendChild(el('p',{class:'fine',text:'Searches for this camera on each site.'}));
+    body.appendChild(rv);
+  }
+  function kitTotal(c,host){
+    var sysL=LENS[c.sys],p=PRICES.items[c.id]||{},n=p.n||0,u=p.u?Math.round((p.u[0]+p.u[1])/2):0,ln=0,lu=0,count=0,ok=true;
+    Object.keys(kitPick).forEach(function(k){var a=k.split(':'),o=sysL[a[0]][Number(a[1])];count++;
+      ln+=o[1]!=null?o[1]:(o[2]||0);lu+=o[2]!=null?o[2]:(o[1]||0);if(o[1]==null||o[2]==null)ok=false;});
+    var parts=[];
+    if(n)parts.push(money(n+ln)+' with a new body');
+    if(u)parts.push(money(u+lu)+' with a used body');
+    host.textContent=count?'Body and '+count+' lens'+(count>1?'es':'')+': '+(parts.join('; ')||'no body price on file')+(ok?'.':'. Lenses with only one price count at that price.'):'Pick lenses to see the total.';
+  }
+
   /* ---------- every match as one sortable sheet ---------- */
   var sheet={cols:[],rows:[],sort:0,dir:1,title:''};
   function sheetBuild(){
-    var rk=rank(ctx()),per=rk.per,ids=sortedIds(rk,state.sort),b=state.basis;
+    var rk=rank(ctx()),per=rk.per,ids=listIds(rk,state.sort),b=state.basis;
     var cols=[{h:'#',g:'',num:1,val:function(c,i){return i+1;},text:function(c,i){return String(i+1);},dir:-1},
       {h:'Camera',g:'',text:function(c){return c.full;}},
       {h:'Score',g:'Result',num:1,dir:1,val:function(c){return per[c.id].score;},text:function(c){return String(Math.round(per[c.id].score));}},
@@ -1643,7 +1910,7 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
       cols.push({h:r.label,g:gr.name,num:0,dir:r.dir||0,off:!!state.off[r.k],val:r.dir?function(c){return r.val(c,b,state.kit);}:null,text:function(c){return T(r,c,b,state.kit)+(rowEst(r,c,b,state.kit)?' (est.)':'');}});
     });});
     sheet.cols=cols;sheet.rows=ids.map(function(id,i){return {c:BY[id],i:i};});sheet.sort=0;sheet.dir=1;
-    sheet.title=(ids.length===CAMS.length?'All '+ids.length+' cameras':ids.length+' matching cameras')+', by '+SORT_BY[state.sort].toLowerCase();
+    sheet.title=(ids.length===CAMS.length?'All '+ids.length+' cameras':ids.length+' matching cameras')+', by '+sortName(state.sort);
     document.getElementById('sheet-title').textContent=sheet.title;
     document.getElementById('sheet-sub').textContent=((PRESET_BY[state.preset]||{}).name||'')+' · buying '+BASIS_WORD[state.basis]+(state.max>0?' · up to '+money(state.max):'')+(state.kit.on?' · lenses counted':'')+'. Click a column to sort.';
     sheetRender();
@@ -1730,6 +1997,10 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
   var HASHID={};CAMS.forEach(function(c){HASHID[c.id.replace('_','')]=c.id;});
   function fromHash(){
     var h=(location.hash||'').slice(1).toLowerCase(),ids=[];
+    if(/^see-[a-z0-9]+$/.test(h)&&HASHID[h.slice(4)]){
+      var see=HASHID[h.slice(4)];try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+      setTimeout(function(){openCam(see);},0);return false;
+    }
     if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(h))return false;
     h.split('-').forEach(function(k){var id=HASHID[k];if(id&&ids.indexOf(id)<0&&ids.length<MAX_SEL)ids.push(id);});
     if(!ids.length)return false;
