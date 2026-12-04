@@ -19,6 +19,7 @@ read from them, checks it, and updates data.json.
             new2 <TAB> id <TAB> title of the body-only listing <TAB> price      (Pictureline; used only when Focus has none)
             new2 <TAB> id <TAB> MISSING
 
+            used_uk / used_eu <TAB> id <TAB> slug <TAB> name shown <TAB> low <TAB> high   (MPB UK in pounds, MPB EU in euros; NONE or MISSING)
             used2 <TAB> id <TAB> address <TAB> name shown <TAB> low <TAB> high   (Adorama used page; NONE or MISSING as for MPB)
             new3  <TAB> id <TAB> exact title <TAB> price       (Adorama product page, Pentax; or MISSING when it is not on sale new)
             lused <TAB> lens key <TAB> slug <TAB> name shown on the page <TAB> low <TAB> high    (MPB; NONE or MISSING as for cameras)
@@ -42,7 +43,8 @@ WINDOW = 7                # a price read within a week of the latest check count
 MAX_USED_MOVE = 0.40      # a used midpoint may move this far between checks
 MAX_NEW_MOVE = 0.25       # so may a new price; sales rarely go deeper
 NEW_LOOKS = 6             # cameras with no new price looked for at Focus each run, oldest look first
-LENS_PER_RUN = 20         # lens pages of each kind (MPB used, Focus new) looked at in one run, oldest first
+LENS_PER_RUN = 20
+INTL_PER_RUN = 15         # cameras looked up at MPB UK and at MPB EU in one run each: every camera about every 25 days         # lens pages of each kind (MPB used, Focus new) looked at in one run, oldest first
 NOISE = {'alpha', 'cyber', 'shot', 'cybershot', 'dsc', 'dc', 'dmc', 'ilce', 'slt', 'dslr', 'eos', 'lumix', 'powershot', 'coolpix', 'mark', 'digital', 'camera'}
 # a special-firmware edition or a grey import is priced differently from the ordinary camera
 NOT_A_BODY = re.compile(r'bundle|\bkit\b|open[ -]?box|\bused\b|refurb|renewed|gimbal|essentials|accessor|\bcage\b|firmware|\bjapan\b|international|monochrom|\bedition\b|\bhdf\b|\bwith\b.*\b(lens|mm)\b', re.I)
@@ -69,7 +71,11 @@ def dump(o):
     parts.append('\n],\n"est":{\n' + ',\n'.join(j(k) + ':' + j(v) for k, v in sorted(o['est'].items())) + '\n},\n')
     parts.append('"prices":{\n' + ',\n'.join(j(k) + ':' + j(v) for k, v in o['prices'].items()) + '\n},\n')
     parts.append('"stillNew":' + j(o['stillNew']) + ',\n"kitOnly":' + j(o['kitOnly']) + ',\n')
-    parts.append('"lens":{\n' + ',\n'.join(j(k) + ':' + j(v) for k, v in o['lens'].items()) + '\n}}\n')
+    parts.append('"lens":{\n' + ',\n'.join(j(k) + ':' + j(v) for k, v in o['lens'].items()) + '\n}')
+    if o.get('intl'):       # UK and EU used prices: one region per block, one camera per line
+        parts.append(',\n"intl":{\n' + ',\n'.join('%s:{"asOf":%s,"to":%s,"u":{\n%s\n}}' % (j(r), j(v.get('asOf')), j(v.get('to')),
+                     ',\n'.join(j(k) + ':' + j(x) for k, x in sorted(v['u'].items()))) for r, v in sorted(o['intl'].items())) + '\n}')
+    parts.append('}\n')
     return ''.join(parts)
 
 
@@ -199,6 +205,11 @@ def plan():
     picks = [(cid, slug) for cid, slug in unknown[:max(NEW_TRIES, USED_PER_RUN - len(known))]] + [(cid, slug) for _, cid, slug in known]
     for cid, slug in picks[:USED_PER_RUN]:
         lines.append(('used', cid, 'https://www.mpb.com/en-us/product/' + slug, '%s %s' % (cams[cid]['brand'], cams[cid]['name'])))
+    for region, loc in (('uk', 'en-uk'), ('eu', 'en-eu')):     # MPB's UK and EU shops, a few cameras a day each
+        due = sorted((state['checked'].get(cid, {}).get(region, ''), cid) for cid in cams if state['mpb'].get(cid, {}).get('slug'))
+        for _, cid in due[:INTL_PER_RUN]:
+            lines.append(('used_' + region, cid, 'https://www.mpb.com/%s/product/%s' % (loc, state['mpb'][cid]['slug']),
+                          '%s %s, used, in %s' % (cams[cid]['brand'], cams[cid]['name'], 'pounds' if region == 'uk' else 'euros')))
     lens = state.get('lens', {})
     for kind, field in (('lused', 'slug'), ('lnew', 'q')):
         due = sorted((v.get('checked', {}).get(kind, ''), key) for key, v in lens.items() if v.get(field))
@@ -213,13 +224,39 @@ def plan():
         print('\t'.join(line))
     sys.stderr.write('%d pages: %d new, %d new from the second store, %d from Adorama, %d used, %d lens used, %d lens new; %d models have a confirmed MPB page, %d still need one\n'
                      % (len(lines), sum(1 for x in lines if x[0] == 'new'), sum(1 for x in lines if x[0] == 'new2'), sum(1 for x in lines if x[0] == 'new3'),
-                        sum(1 for x in lines if x[0] in ('used', 'used2')), sum(1 for x in lines if x[0] == 'lused'), sum(1 for x in lines if x[0] == 'lnew'),
+                        sum(1 for x in lines if x[0] in ('used', 'used2', 'used_uk', 'used_eu')), sum(1 for x in lines if x[0] == 'lused'), sum(1 for x in lines if x[0] == 'lnew'),
                         len(known), len(unknown)))
 
 
 def money(text):
     m = re.search(r'\d[\d,]*(?:\.\d+)?', text.replace('$', ''))
     return float(m.group(0).replace(',', '')) if m else None
+
+
+def apply_intl(d, region, cam, cid, cols, cams, date):
+    """A used price from MPB UK (pounds) or MPB EU (euros): used_uk <TAB> id <TAB> slug <TAB> name <TAB> low <TAB> high, or NONE / MISSING."""
+    label = '%s %s (MPB %s)' % (cam['brand'], cam['name'], region.upper())
+    if len(cols) < 5 or cols[3].upper() == 'MISSING':
+        return ('missing', label + ': the page did not open')
+    if model_key(cols[3], cam['brand']) not in {model_key(n, cam['brand']) for n in names(cam)}:
+        return ('review', '%s: the page is for "%s"' % (label, cols[3][:60]))
+    if cols[4].upper() == 'NONE':
+        return ('none', '')
+    lo, hi = money(cols[4]), money(cols[5]) if len(cols) > 5 else None
+    if not lo:
+        return ('review', '%s: unreadable used prices' % label)
+    lo, hi = int(round(lo)), int(round(hi or lo))
+    if hi < lo:
+        lo, hi = hi, lo
+    box = d.setdefault('intl', {}).setdefault(region, {'asOf': date, 'to': date, 'u': {}})
+    old = box['u'].get(cid)
+    if old and abs((lo + hi) / 2.0 - sum(old) / 2.0) > MAX_USED_MOVE * sum(old) / 2.0:
+        return ('review', '%s: used %d to %d is a long way from %d to %d, left as it was' % (label, lo, hi, old[0], old[1]))
+    box['to'] = max(box.get('to') or date, date)
+    if old == [lo, hi]:
+        return ('same', '')
+    box['u'][cid] = [lo, hi]
+    return ('done', '%s: used %s -> %d to %d' % (label, ('%d to %d' % tuple(old)) if old else 'none', lo, hi))
 
 
 def apply_used2(price, cam, cols, cams):
@@ -338,6 +375,18 @@ def apply(path, date, dry):
                 review.append(r[1])
             elif r[0] == 'missing':
                 missing.append(r[1])
+            continue
+        if cols[0] in ('used_uk', 'used_eu') and len(cols) >= 3 and cols[1] in cams:
+            region, cid = cols[0][5:], cols[1]
+            r = apply_intl(d, region, cams[cid], cid, cols, cams, date)
+            if r[0] in ('done', 'same', 'none'):
+                state['checked'].setdefault(cid, {})[region] = date
+            if r[0] == 'done':
+                done.append(r[1])
+            elif r[0] == 'same':
+                same += 1
+            elif r[0] in ('review', 'missing'):
+                (review if r[0] == 'review' else missing).append(r[1])
             continue
         if cols[0] == 'used2' and len(cols) >= 3 and cols[1] in cams:
             r = apply_used2(d['prices'].setdefault(cols[1], {'n': None, 'u': None}), cams[cols[1]], cols, cams)

@@ -56,6 +56,14 @@ for sysid, s in d['lens'].items():
                 bad('%s %s: lens entry %s' % (sysid, need, o))
             elif o[1] is None and o[2] is None:
                 bad('%s %s: %s has no price' % (sysid, need, o[0]))
+for region, box in (d.get('intl') or {}).items():
+    if region not in ('uk', 'eu'):
+        bad('unknown price region %s' % region)
+    for cid, u in box.get('u', {}).items():
+        if cid not in ids:
+            bad('%s price for unknown camera %s' % (region, cid))
+        elif not (isinstance(u, list) and len(u) == 2 and 0 < u[0] <= u[1] <= 80000):
+            bad('%s: %s used range %s' % (cid, region, u))
 hp = os.path.join(ROOT, 'history.json')
 if os.path.exists(hp):
     h = json.load(open(hp, encoding='utf-8'))

@@ -2,7 +2,7 @@
    The page itself is answered from the cache and refreshed in the background, so the app opens at once and
    picks up a new version on the following start. data.json and history.json are fetched fresh whenever the network allows. */
 const PREFIX = 'kitwise-';
-const CACHE = PREFIX + '2';
+const CACHE = PREFIX + '3';
 const SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'data.json', 'history.json'];
 
 self.addEventListener('install', (event) => {
@@ -21,6 +21,11 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  // only the app itself is kept offline; the camera pages, sitemap and the like go to the network as usual
+  const scope = new URL(self.registration.scope).pathname;
+  const inApp = url.pathname === scope || url.pathname === scope + 'index.html';
+  if (request.mode === 'navigate' && !inApp) return;
+  if (url.pathname.startsWith(scope + 'cameras/') || url.pathname.startsWith(scope + 'fonts/')) return;
   if (url.pathname.endsWith('/data.json')) event.respondWith(networkFirst(request, 'data.json'));
   else if (url.pathname.endsWith('/history.json')) event.respondWith(networkFirst(request, 'history.json'));
   else event.respondWith(cacheFirst(request, event));

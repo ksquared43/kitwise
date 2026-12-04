@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ksquared43.github.io/kitwise/sitemap.xml
