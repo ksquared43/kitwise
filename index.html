@@ -457,7 +457,8 @@ dialog#cam[open]{display:flex;flex-direction:column}
 /* ---------- my gear ---------- */
 .gearlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
 .gearlist li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
-.gearlist .gname{flex:1 1 auto;min-width:0}
+.gearlist .gname{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.gearlist .gcond{font-size:14px;padding:3px 6px;min-height:32px;width:auto;max-width:100%}
 .gearlist .gval{flex:none;font-variant-numeric:lining-nums tabular-nums;color:var(--muted)}
 .gearlist .gx{flex:none;min-width:32px;min-height:32px;border:0;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
 .gearother{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -616,7 +617,7 @@ dialog#cam[open]{display:flex;flex-direction:column}
           <div><b>Camera pages.</b><p>Details opens a page for one camera: its score and place on your settings, its prices with links and history, each section against the middle of the lineup, where it stands out and falls behind, every spec, and searches for reviews. Build a kit adds any of its system's lenses to the body price.</p></div>
           <div><b>Prices outside the US.</b><p>Prices in switches between US dollars, UK pounds and euros. The UK and EU prices are the middle of MPB's used prices in those shops, checked a few cameras a day. New prices, lens costs and price history are US only, so outside the US buying used is counted and lenses are left out.</p></div>
           <div><b>Cost to own.</b><p>A camera's page gives a rough cost to own it for three years: what you pay, less what it might sell for then. The resale is a guess, today's used price less 12% for each year, about how used prices of a model tend to fall. It leaves out repairs, accessories and the seller's fees.</p></div>
-          <div><b>My gear.</b><p>List the cameras and lenses you own under My gear, plus anything else with what it is worth, and Kitwise adds up what it would fetch used: as a trade-in, about 70% of the low end of each used price, or sold yourself, at the middle of it. Lens values are US prices. Tick Trade up and the price range counts what is left to pay after your gear, and each camera shows that amount. Add to my gear on a camera's page does the same. Your best-scoring camera is the one cards compare against, and Sort by gains Best upgrade, which orders the cameras scoring at least 3 points more by points gained per $1,000 after selling your gear.</p></div>
+          <div><b>My gear.</b><p>List the cameras and lenses you own under My gear, plus anything else with what it is worth, and Kitwise adds up what it would fetch used. Set each item's condition, from heavily used to like new, and it falls at that point in the item's used price range, the way MPB grades used gear; heavily used comes in below the bottom of the range. Sold yourself, that is what it counts; as a trade-in, about 70% of it. Lens values are US prices. Tick Trade up and the price range counts what is left to pay after your gear, and each camera shows that amount. Add to my gear on a camera's page does the same. Your best-scoring camera is the one cards compare against, and Sort by gains Best upgrade, which orders the cameras scoring at least 3 points more by points gained per $1,000 after selling your gear.</p></div>
           <div><b>Your watch list.</b><p>Watch price keeps the price you saw; the card then shows how far it has moved, and Sort by gains Your watch list. Your gear and watch list stay in this browser only.</p></div>
           <div><b>Autofocus in use.</b><p>Spec sheets do not show how well a camera keeps a moving subject sharp, so each autofocus system has a rating out of 10 for stills and for video. The ratings rest on DPReview's reviews and 2026 buying guides and on Mirrorless Comparison's birds-in-flight keeper rates, with older systems rated from the reviews of their time. Cameras that share a system share a rating. Where reviews found a clear difference between systems that would otherwise tie, the ratings go in half points. Leica's M cameras focus by hand and rate none.</p></div>
           <div><b>Lenses.</b><p>Each lens mount is rated for how many lenses it has, whether other makers can sell autofocus lenses for it, and whether it is still being developed. Each system lists two to four suitable autofocus lenses for each of six needs where it has them, and the cheapest one counts toward a kit; a camera's page lists them all. Leica M lenses focus by hand, and M has no zooms. Reach is in full-frame terms, which is why a smaller sensor gets to 500mm with a shorter, cheaper lens. A superzoom is one lens that starts at 29mm or wider and reaches 400mm or more, again in full-frame terms. New prices are from US dealers and used prices are the midpoint of MPB's US range. Lenses for DSLR and discontinued mounts are priced used.</p></div>
@@ -1307,17 +1308,26 @@ function costToOwn(id){
    value you typed. Sold yourself means the middle of the used range; a trade-in pays about 70% of its low end. */
 var LENS_INDEX=(function(){var by={};Object.keys(LENS).forEach(function(sysid){var s=LENS[sysid],fam=sysid.split('_')[0];
   NEEDS.forEach(function(nd){(s[nd[0]]||[]).forEach(function(o){var k=fam+'|'+o[0];if(!by[k])by[k]={key:k,name:o[0],sys:s.n.split(',')[0],n:o[1],u:o[2]};});});});return by;})();
+/* Condition moves an item's value along its used price range, the way MPB grades it: like new sells near the top,
+   heavily used below the bottom. A lens has one used price, so its range is taken as 10% either side (the middle
+   camera's range is about that wide). Sold yourself = the value for that condition; a trade-in is 70% of it. */
+var CONDITIONS=[['new','Like new',1],['ex','Excellent',0.75],['good','Good',0.45],['used','Well used',0.15],['heavy','Heavily used',-1]],
+    COND_BY={},COND_DEFAULT='good',LENS_SPREAD=0.1,HEAVY_SHARE=0.85;
+CONDITIONS.forEach(function(c){COND_BY[c[0]]=c;});
+function condOf(v){return COND_BY[v]?v:COND_DEFAULT;}
+function condValue(lo,hi,cond){var t=COND_BY[condOf(cond)][2];return t<0?lo*HEAVY_SHARE:lo+(hi-lo)*t;}
 function gearValue(gear,how){
   gear=gear||{};var trade=how!=='sell',items=[],total=0,lensSkipped=0;
+  function out(v){return v==null?null:trade?Math.round(v*RESALE_SHARE/10)*10:Math.round(v/10)*10;}
   Object.keys(gear.cams||{}).forEach(function(id){
-    var c=BY[id];if(!c)return;var p=PRICES.items[id]||{},amt=null;
-    if(p.u&&p.u[0])amt=trade?Math.round(p.u[0]*RESALE_SHARE/10)*10:Math.round((p.u[0]+p.u[1])/2);
-    items.push({kind:'cam',id:id,name:c.full,amt:amt});if(amt)total+=amt;
+    var c=BY[id];if(!c)return;var p=PRICES.items[id]||{},cond=condOf(gear.cams[id]),amt=null;
+    if(p.u&&p.u[0])amt=out(condValue(p.u[0],p.u[1]||p.u[0],cond));
+    items.push({kind:'cam',id:id,name:c.full,amt:amt,cond:cond});if(amt)total+=amt;
   });
   Object.keys(gear.lenses||{}).forEach(function(k){
-    var L=LENS_INDEX[k];if(!L)return;var base=L.u!=null?L.u:(L.n!=null?Math.round(L.n*0.6):null),amt=null;
-    if(REGION!=='us'){lensSkipped++;}else if(base)amt=trade?Math.round(base*RESALE_SHARE/10)*10:Math.round(base);
-    items.push({kind:'lens',id:k,name:L.name,amt:amt,usOnly:REGION!=='us'});if(amt)total+=amt;
+    var L=LENS_INDEX[k];if(!L)return;var base=L.u!=null?L.u:(L.n!=null?Math.round(L.n*0.6):null),cond=condOf(gear.lenses[k]),amt=null;
+    if(REGION!=='us'){lensSkipped++;}else if(base)amt=out(condValue(base*(1-LENS_SPREAD),base*(1+LENS_SPREAD),cond));
+    items.push({kind:'lens',id:k,name:L.name,amt:amt,cond:cond,usOnly:REGION!=='us'});if(amt)total+=amt;
   });
   (gear.other||[]).forEach(function(o,i){
     if(!o||!o.name)return;var v=Number(o.value)>0?Math.round(Number(o.value)):null;
@@ -1438,7 +1448,7 @@ function bestOf(list,basis,kit){
   return best;
 }
 if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_KEY:DATA_KEY,validData:validData,priceAge:priceAge,ageNote:ageNote,
-  KIT_ONLY:KIT_ONLY,lensChoices:lensChoices,LENS_INDEX:LENS_INDEX,gearValue:gearValue,REGIONS:REGIONS,setRegion:setRegion,regionHas:regionHas,usd:usd,PRICE_STEPS:PRICE_STEPS,stepOf:stepOf,rangeWords:rangeWords,costToOwn:costToOwn,OWN_YEARS:OWN_YEARS,STILL_NEW:STILL_NEW,BRANDS:BRANDS,KINDS:KINDS,SIZES:SIZES,MUST:MUST,OWN:OWN,BY:BY,CAMS:CAMS,PRICES:PRICES,LENS:LENS,NEEDS:NEEDS,
+  KIT_ONLY:KIT_ONLY,lensChoices:lensChoices,LENS_INDEX:LENS_INDEX,gearValue:gearValue,CONDITIONS:CONDITIONS,COND_DEFAULT:COND_DEFAULT,condOf:condOf,condValue:condValue,REGIONS:REGIONS,setRegion:setRegion,regionHas:regionHas,usd:usd,PRICE_STEPS:PRICE_STEPS,stepOf:stepOf,rangeWords:rangeWords,costToOwn:costToOwn,OWN_YEARS:OWN_YEARS,STILL_NEW:STILL_NEW,BRANDS:BRANDS,KINDS:KINDS,SIZES:SIZES,MUST:MUST,OWN:OWN,BY:BY,CAMS:CAMS,PRICES:PRICES,LENS:LENS,NEEDS:NEEDS,
   GROUPS:GROUPS,SCORED:SCORED,ROW_BY:ROW_BY,PCT:PCT,pctOf:pctOf,T:T,isEst:isEst,rowEst:rowEst,PRESETS:PRESETS,PRESET_BY:PRESET_BY,weightOf:weightOf,presetOff:presetOff,
   lensFor:lensFor,kitNeeds:kitNeeds,bodyPrice:bodyPrice,otherPrice:otherPrice,priceFor:priceFor,passes:passes,emptyFilter:emptyFilter,filterCount:filterCount,
   scoreAll:scoreAll,rank:rank,resaleOf:resaleOf,upgradesFrom:upgradesFrom,RESALE_SHARE:RESALE_SHARE,priceTrend:priceTrend,valueScore:valueScore,storeLinks:storeLinks,SORT_ROWS:SORT_ROWS,bandWords:bandWords,BANDS:BANDS,minScoreVal:minScoreVal,MINSCORE_DEFAULT:MINSCORE_DEFAULT,MINSCORE_MAX:MINSCORE_MAX,MINSCORE_STEP:MINSCORE_STEP,STANDARD:STANDARD,STYLE_MOVED:STYLE_MOVED,makeCustom:makeCustom,sliderVal:sliderVal,sliderWord:sliderWord,SLIDER_MAX:SLIDER_MAX,SLIDER_STEP:SLIDER_STEP,usualPrice:usualPrice,sortedIds:sortedIds,SORTS:SORTS,SORT_SECS:SORT_SECS,SORT_BY:SORT_BY,bestOf:bestOf,kindOf:kindOf,sizeOf:sizeOf,SEC_IDS:SEC_IDS,secWeight:secWeight,styleMix:styleMix,kitWeight:kitWeight,kitPct:kitPct,NEED_NAME:NEED_NAME};
@@ -1454,6 +1464,7 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
   }
   var state=fresh(),note='',flash='';
   function pickKeys(src,allowed){var o={};if(src&&typeof src==='object')allowed.forEach(function(k){if(src[k])o[k]=1;});return o;}
+  function pickConds(src,allowed){var o={};if(src&&typeof src==='object')allowed.forEach(function(k){if(src[k])o[k]=condOf(src[k]);});return o;}
   try{
     var saved=JSON.parse(localStorage.getItem(KEY)||'null');
     if(saved&&Array.isArray(saved.sel)){
@@ -1472,9 +1483,9 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
       state.diff=!!saved.diff;state.custom=!!saved.custom;state.refine=!!saved.refine;state.hint=!!saved.hint;if(REGIONS[saved.region])state.region=saved.region;
       if(BY[saved.mine])state.mine=saved.mine;
       var sg=saved.gear||{};
-      state.gear={cams:pickKeys(sg.cams,CAMS.map(function(c){return c.id;})),lenses:pickKeys(sg.lenses,Object.keys(LENS_INDEX)),
+      state.gear={cams:pickConds(sg.cams,CAMS.map(function(c){return c.id;})),lenses:pickConds(sg.lenses,Object.keys(LENS_INDEX)),
         other:Array.isArray(sg.other)?sg.other.filter(function(o){return o&&typeof o.name==='string'&&o.name.trim();}).slice(0,30).map(function(o){return {name:o.name.trim().slice(0,80),value:Number(o.value)>0&&Number(o.value)<1e7?Math.round(Number(o.value)):0};}):[]};
-      if(state.mine)state.gear.cams[state.mine]=1;
+      if(state.mine&&!state.gear.cams[state.mine])state.gear.cams[state.mine]=COND_DEFAULT;
       if(saved.trade&&typeof saved.trade==='object')state.trade={on:!!saved.trade.on,how:saved.trade.how==='sell'?'sell':'trade'};
       if(saved.watch&&typeof saved.watch==='object')Object.keys(saved.watch).forEach(function(id){var w=saved.watch[id];
         if(BY[id]&&w&&typeof w==='object'&&/^\d{4}-\d\d-\d\d$/.test(String(w.day)))state.watch[id]={n:Number(w.n)||0,u:Number(w.u)||0,day:w.day};});
@@ -1913,7 +1924,11 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
   function renderGear(){
     var gv=gearValue(state.gear,state.trade.how),host=document.getElementById('gear-items');host.textContent='';
     gv.items.forEach(function(it){
-      host.appendChild(el('li',null,el('span',{class:'gname',text:it.name}),
+      var cond=it.kind==='other'?null:el('select',{class:'gcond','data-fk':'gear-cond-'+it.kind+'-'+it.id,'aria-label':'Condition of '+it.name,onchange:function(e){
+          (it.kind==='cam'?state.gear.cams:state.gear.lenses)[it.id]=condOf(e.target.value);save();render();}},
+        CONDITIONS.map(function(c){return el('option',{value:c[0],selected:c[0]===it.cond?'':null},c[1]);}));
+      if(cond)cond.value=it.cond;
+      host.appendChild(el('li',null,el('span',{class:'gname'},el('span',{text:it.name}),cond),
         el('span',{class:'gval',text:it.amt?money(it.amt):(it.usOnly?'US prices only':'No used price')}),
         el('button',{type:'button',class:'gx','data-fk':'gear-x-'+it.kind+'-'+it.id,'aria-label':'Remove '+it.name,onclick:function(){
           if(it.kind==='cam')delete state.gear.cams[it.id];else if(it.kind==='lens')delete state.gear.lenses[it.id];else state.gear.other.splice(it.id,1);
@@ -1923,12 +1938,12 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
     document.getElementById('trade-on').checked=state.trade.on;document.getElementById('trade-row').hidden=!state.trade.on;
     document.getElementById('trade-how').value=state.trade.how;
     document.getElementById('gear-note').textContent=!gv.items.length?'Add what you own to see what it is worth used, and to trade up: the price range then counts what is left to pay.':
-      (gv.trade?'A trade-in is about 70% of the low end of each used price.':'Sold yourself, at the middle of each used price.')+(gv.lensSkipped?' Lens values are US prices, so lenses count only with US prices.':'')+
+      (gv.trade?'Condition sets where each item falls in its used price range; a trade-in is about 70% of that.':'Condition sets where each item falls in its used price range, from heavily used to like new.')+(gv.lensSkipped?' Lens values are US prices, so lenses count only with US prices.':'')+
       (state.trade.on&&gv.total?' The price range now counts what is left to pay after it.':'');
   }
   function gearAdd(text){
     var hit=GEAR_OPTS[text.trim()];if(!hit)return false;
-    if(hit[0]==='cam')state.gear.cams[hit[1]]=1;else state.gear.lenses[hit[1]]=1;
+    if(hit[0]==='cam')state.gear.cams[hit[1]]=state.gear.cams[hit[1]]||COND_DEFAULT;else state.gear.lenses[hit[1]]=state.gear.lenses[hit[1]]||COND_DEFAULT;
     save();render();return true;
   }
   var ga=document.getElementById('gear-add');
@@ -2060,7 +2075,7 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
         if(watching)delete state.watch[id];else{var p=PRICES.items[id]||{};state.watch[id]={n:p.n||0,u:p.u?p.u[0]:0,day:new Date().toISOString().slice(0,10)};}
         save();render();}},watching?'Watching the price':'Watch price'),
       el('button',{type:'button',class:state.gear.cams[id]?'fill':'ghost','data-fk':'cam-mine','aria-pressed':String(!!state.gear.cams[id]),onclick:function(){
-        if(state.gear.cams[id])delete state.gear.cams[id];else state.gear.cams[id]=1;save();render();}},state.gear.cams[id]?'In my gear':'Add to my gear')));
+        if(state.gear.cams[id])delete state.gear.cams[id];else state.gear.cams[id]=COND_DEFAULT;save();render();}},state.gear.cams[id]?'In my gear':'Add to my gear')));
     if(camNote){top.appendChild(el('p',{class:'fine stale',role:'status',text:camNote}));camNote='';}
     if(watching){var wn=watchNote(id);top.appendChild(el('p',{class:'fine',text:wn==='Watching'?'Watching since '+shortDate(state.watch[id].day)+'; no change yet. The match list marks it when the price moves.':wn.replace('Watching: ','Since you started watching on '+shortDate(state.watch[id].day)+', the price is ')+'.'}));}
     body.appendChild(top);
