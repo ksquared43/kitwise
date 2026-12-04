@@ -19,6 +19,9 @@ read from them, checks it, and updates data.json.
             new2 <TAB> id <TAB> title of the body-only listing <TAB> price      (Pictureline; used only when Focus has none)
             new2 <TAB> id <TAB> MISSING
 
+            lused <TAB> lens key <TAB> slug <TAB> name shown on the page <TAB> low <TAB> high    (MPB; NONE or MISSING as for cameras)
+            lnew  <TAB> lens key <TAB> title of the lens-only listing <TAB> price             (Focus Camera; or MISSING)
+
     python3 tools/prices.py stopped <step> <message>
         records a run that stopped early in status.json (apply records a finished one)
 
@@ -36,6 +39,7 @@ RETRY_DAYS = 42           # when every guess for a model has failed, start over 
 WINDOW = 7                # a price read within a week of the latest check counts as current
 MAX_USED_MOVE = 0.40      # a used midpoint may move this far between checks
 MAX_NEW_MOVE = 0.25       # so may a new price; sales rarely go deeper
+LENS_PER_RUN = 20         # lens pages of each kind (MPB used, Focus new) looked at in one run, oldest first
 NOISE = {'alpha', 'cyber', 'shot', 'cybershot', 'dsc', 'dc', 'dmc', 'ilce', 'slt', 'dslr', 'eos', 'lumix', 'powershot', 'coolpix', 'mark', 'digital', 'camera'}
 # a special-firmware edition or a grey import is priced differently from the ordinary camera
 NOT_A_BODY = re.compile(r'bundle|\bkit\b|open[ -]?box|\bused\b|refurb|renewed|gimbal|essentials|accessor|\bcage\b|firmware|\bjapan\b|international|monochrom|\bedition\b|\bhdf\b|\bwith\b.*\b(lens|mm)\b', re.I)
@@ -55,6 +59,8 @@ def dump(o):
     j = lambda x: json.dumps(x, ensure_ascii=False, separators=(',', ':'))
     parts = ['{"v":%d,"asOf":%s,%s%s"lensAsOf":%s,' % (o['v'], j(o['asOf']), ('"to":%s,' % j(o['to'])) if o.get('to') else '',
                                                     ('"older":%s,' % j(o['older'])) if o.get('older') else '', j(o['lensAsOf']))]
+    if o.get('lensTo'):
+        parts[0] += '"lensTo":%s,' % j(o['lensTo'])
     parts.append('"fields":' + j(o['fields']) + ',\n"rows":[\n')
     parts.append(',\n'.join(j(r) for r in o['rows']))
     parts.append('\n],\n"est":{\n' + ',\n'.join(j(k) + ':' + j(v) for k, v in sorted(o['est'].items())) + '\n},\n')
@@ -176,11 +182,22 @@ def plan():
     picks = [(cid, slug) for cid, slug in unknown[:max(NEW_TRIES, USED_PER_RUN - len(known))]] + [(cid, slug) for _, cid, slug in known]
     for cid, slug in picks[:USED_PER_RUN]:
         lines.append(('used', cid, 'https://www.mpb.com/en-us/product/' + slug, '%s %s' % (cams[cid]['brand'], cams[cid]['name'])))
+    lens = state.get('lens', {})
+    for kind, field in (('lused', 'slug'), ('lnew', 'q')):
+        due = sorted((v.get('checked', {}).get(kind, ''), key) for key, v in lens.items() if v.get(field))
+        for _, key in due[:LENS_PER_RUN]:
+            v = lens[key]
+            if kind == 'lused':
+                lines.append(('lused', key, 'https://www.mpb.com/en-us/product/' + v['slug'], key.split('|', 1)[1] + ', lens'))
+            else:
+                lines.append(('lnew', key, 'https://www.focuscamera.com/search/suggest.json?q=%s&resources[type]=product&resources[limit]=10'
+                              % urllib.parse.quote(v['q']), key.split('|', 1)[1] + ', lens only, new'))
     for line in lines:
         print('\t'.join(line))
-    sys.stderr.write('%d pages: %d new, %d new from the second store, %d used; %d models have a confirmed MPB page, %d still need one\n'
+    sys.stderr.write('%d pages: %d new, %d new from the second store, %d used, %d lens used, %d lens new; %d models have a confirmed MPB page, %d still need one\n'
                      % (len(lines), sum(1 for x in lines if x[0] == 'new'), sum(1 for x in lines if x[0] == 'new2'),
-                        sum(1 for x in lines if x[0] == 'used'), len(known), len(unknown)))
+                        sum(1 for x in lines if x[0] == 'used'), sum(1 for x in lines if x[0] == 'lused'), sum(1 for x in lines if x[0] == 'lnew'),
+                        len(known), len(unknown)))
 
 
 def money(text):
@@ -188,8 +205,73 @@ def money(text):
     return float(m.group(0).replace(',', '')) if m else None
 
 
+def lens_rows(d, key):
+    """Every row of the lens table for one lens: the key is the mount family and the name, e.g. 'sonyE|Sony FE 50mm f/1.8'."""
+    fam, name = key.split('|', 1)
+    for sysid, s in d['lens'].items():
+        if sysid.split('_')[0] != fam:
+            continue
+        for need in ('std', 'wide', 'tele', 'long', 'prime', 'super'):
+            for o in s.get(need, []):
+                if o[0] == name:
+                    yield o
+
+
+def lens_token(name):
+    m = re.search(r'(\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?)mm', name)
+    return m.group(1) if m else ''
+
+
+def apply_lens(d, lens_state, cols, date):
+    """One lens reading. Returns (outcome, text): done, same, review, missing or skip."""
+    kind, key = cols[0], cols[1]
+    rows = list(lens_rows(d, key))
+    if key not in lens_state or not rows:
+        return ('review', 'unknown lens ' + key[:70])
+    name, tok = key.split('|', 1)[1], lens_token(key.split('|', 1)[1])
+    def seen(text):     # the page or listing has to name the same focal length or range
+        t = text.lower().replace(' ', '')
+        return bool(tok) and (tok + 'mm' in t or tok.replace('.', ',') + 'mm' in t)
+    if kind == 'lused':
+        if len(cols) < 5 or cols[3].upper() == 'MISSING':
+            return ('missing', name + ': its MPB page did not open')
+        if not seen(cols[3]):
+            return ('review', '%s: the MPB page is for "%s"' % (name, cols[3][:60]))
+        lens_state[key].setdefault('checked', {})['lused'] = date
+        if cols[4].upper() == 'NONE':
+            return ('skip', '')
+        lo, hi = money(cols[4]), money(cols[5]) if len(cols) > 5 else None
+        if not lo or not hi or hi < lo:
+            return ('review', '%s: unreadable used prices "%s" to "%s"' % (name, cols[4], cols[5] if len(cols) > 5 else ''))
+        mid, old = int(round((lo + hi) / 2.0)), rows[0][2]
+        if old and abs(mid - old) > MAX_USED_MOVE * old:
+            return ('review', '%s: used %d is a long way from %d, left as it was' % (name, mid, old))
+        if old == mid and not rows[0][3]:
+            return ('same', '')
+        for o in rows:
+            o[2], o[3] = mid, 0
+        return ('done', '%s: used %s -> %d' % (name, old, mid))
+    if len(cols) < 4 or cols[2].upper() == 'MISSING':
+        return ('missing', name + ': no lens-only listing at Focus')
+    title, amount = cols[2], money(cols[3])
+    if not seen(title) or re.search(r'bundle|kit|open[ -]?box|\bused\b|refurb|renewed|\bdemo\b', title, re.I):
+        return ('review', '%s: the listing is "%s"' % (name, title[:60]))
+    if not amount:
+        return ('review', '%s: unreadable price "%s"' % (name, cols[3]))
+    amount, old = int(round(amount)), rows[0][1]
+    if old and abs(amount - old) > MAX_NEW_MOVE * old:
+        return ('review', '%s: new %d is a long way from %d, left as it was' % (name, amount, old))
+    lens_state[key].setdefault('checked', {})['lnew'] = date
+    if old and abs(old - amount) <= 1:
+        return ('same', '')
+    for o in rows:
+        o[1] = amount
+    return ('done', '%s: new %s -> %d' % (name, old, amount))
+
+
 def apply(path, date, dry):
     d, cams, state = load()
+    lens0 = (d.get('lensAsOf'), d.get('lensTo'))
     done, review, missing, none, same = [], [], [], [], 0
     # when most MPB pages fail at once the site is unreachable, and that says nothing about any one page guess
     used = [r.rstrip('\n').split('\t') for r in open(path, encoding='utf-8') if r.startswith('used\t')]
@@ -201,8 +283,20 @@ def apply(path, date, dry):
     # the second store's readings come last, so a Focus price read in the same run wins
     raws = [r for r in raws if not r.startswith('new2\t')] + [r for r in raws if r.startswith('new2\t')]
     miss, took = state.setdefault('focusMiss', {}), set()
+    lens_state, lens_done = state.setdefault('lens', {}), 0
     for raw in raws:
         cols = [c.strip() for c in raw.rstrip('\n').split('\t')]
+        if cols[0] in ('lused', 'lnew') and len(cols) >= 3:
+            r = apply_lens(d, lens_state, cols, date)
+            if r[0] == 'done':
+                done.append(r[1]); lens_done += 1
+            elif r[0] == 'same':
+                same += 1; lens_done += 1
+            elif r[0] == 'review':
+                review.append(r[1])
+            elif r[0] == 'missing':
+                missing.append(r[1])
+            continue
         if len(cols) < 3 or cols[0] not in ('new', 'new2', 'used') or cols[1] not in cams:
             if raw.strip():
                 review.append('unreadable line: ' + raw.strip()[:80])
@@ -290,6 +384,11 @@ def apply(path, date, dry):
     # A price counts as current when it was read within WINDOW days of this run; `older` counts the rest and says
     # how far back they go. A price never read from a page goes back to `base`. The span moves only when this run
     # read at least a tenth of the prices and at least half of them are current.
+    if lens_done:
+        # a lens with no reading on file still carries the old date, so the span never claims more than is true
+        days = sorted(max(v.get('checked', {}).values() or [d['lensAsOf']]) for v in lens_state.values())
+        if days:
+            d['lensAsOf'], d['lensTo'] = days[0], days[-1]
     base = state.setdefault('base', d['asOf'])
     stamps = []
     for cid, p in d['prices'].items():
@@ -303,7 +402,7 @@ def apply(path, date, dry):
         as_of = min(recent)
         to = date if date > as_of else None
         older = [len(rest), min(rest)] if rest else None
-    changed = bool(done) or as_of != d['asOf'] or to != d.get('to') or older != d.get('older')
+    changed = bool(done) or lens0 != (d.get('lensAsOf'), d.get('lensTo')) or as_of != d['asOf'] or to != d.get('to') or older != d.get('older')
     print('%d prices changed, %d confirmed unchanged, %d left for review, %d pages missing.' % (len(done), same, len(review), len(missing)))
     for title, items in (('Changed', done), ('For review, nothing changed', review), ('Missing', missing), ('On MPB with none on sale today', none)):
         if items:

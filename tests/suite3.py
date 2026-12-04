@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Scripted checks of the page in a real browser.   python3 tests/suite3.py /path/to/index.html"""
-import datetime, os, sys, json
+import datetime, os, sys, json, re
 from playwright.sync_api import sync_playwright
 
 PAGE = 'file://' + os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'index.html'))
@@ -53,10 +53,10 @@ with sync_playwright() as p:
     if older:
         read = '%d of %d camera prices' % (priced - older[0], priced)
         check('the price note says how many prices the last check read', asof.startswith(read + ' checked ') and '; the rest are older, back to ' in asof and 0 < older[0] < priced, asof)
-        check('the notes give both price dates and the lens date', asof2.startswith(read + ' were checked ' + on) and 'going back to ' in asof2 and 'Lens prices were checked on ' in asof2, asof2)
+        check('the notes give both price dates and the lens date', asof2.startswith(read + ' were checked ' + on) and 'going back to ' in asof2 and re.search(r'Lens prices were checked (on|between) ', asof2), asof2)
     else:
         check('the price note gives the check date', asof.startswith('Camera prices checked '), asof)
-        check('the notes give the price and lens dates', asof2.startswith('Camera prices were checked ' + on) and ' and lens prices on ' in asof2, asof2)
+        check('the notes give the price and lens dates', asof2.startswith('Camera prices were checked ' + on) and re.search(r' and lens prices (on|between) ', asof2), asof2)
     check('the price note fits on a phone', pg.evaluate("(function(){var e=document.getElementById('asof');return e.scrollWidth<=e.clientWidth+1})()"))
     check('matches come first, then the comparison, then the notes', pg.evaluate("(function(){var y=function(s){return document.querySelector(s).getBoundingClientRect().top};return y('#matches')<y('#grid')&&y('#grid')<y('#h-notes')})()"))
     pg.evaluate("document.getElementById('reset-all').click()"); wait()
@@ -336,6 +336,9 @@ with sync_playwright() as p:
     kt = pg.inner_text('#cam [data-kit-total]')
     exp = pg.evaluate("(function(){var L=LENS.sonyE_f,p=PRICES.items.a7m5;return p.n+L.std[0][1]+L.prime[0][1]})()")
     check('the kit builder adds the lenses picked to the body price', kt.startswith('Body and 2 lenses: $%s with a new body' % format(exp, ',')), kt)
+    order = pg.evaluate("[...document.querySelectorAll('#cam .kitpick fieldset')].map(f=>[...f.querySelectorAll('input')].map(i=>{var a=i.dataset.fk.slice(4).split(':'),o=LENS.sonyE_f[a[0]][+a[1]];return o[1]!=null?o[1]:(o[2]!=null?o[2]:1e9)}))")
+    check('the kit builder offers several lenses per need, cheapest first and marked', max(len(x) for x in order) >= 3 and all(x == sorted(x) for x in order) and pg.locator('#cam .kitpick .tag', has_text='Cheapest').count() >= 4, order)
+    check('a lens row names how many other lenses could fill the need', 'other choice' in pg.evaluate("document.getElementById('cam-body').textContent"))
     pg.click('[data-fk="cam-watch"]'); wait()
     check('Watch price puts the camera on a watch list that Sort by can show', pg.get_attribute('[data-fk="cam-watch"]', 'aria-pressed') == 'true' and pg.locator('#sort option[value="watch"]').count() == 1 and 'a7m5' in pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('kitwise-1')).watch)"))
     pg.click('[data-fk="cam-mine"]'); wait()

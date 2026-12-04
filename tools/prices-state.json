@@ -1198,6 +1198,1255 @@
   "zve1": "2026-12-02",
   "zve10": "2026-12-02"
  },
+ "lens": {
+  "L|Panasonic Lumix S 100-500mm f/5-7.1": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Panasonic Lumix S 100-500mm f/5-7.1",
+   "slug": "panasonic-lumix-s-100-500mm-f-5-7-1-ois"
+  },
+  "L|Panasonic Lumix S 14-28mm f/4-5.6 Macro": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Panasonic Lumix S 14-28mm f/4-5.6 Macro",
+   "slug": "panasonic-lumix-s-14-28mm-f2f4-56-macro"
+  },
+  "L|Panasonic Lumix S 18-40mm f/4.5-6.3": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Panasonic Lumix S 18-40mm f/4.5-6.3",
+   "slug": "panasonic-lumix-s-18-40-f-45-63"
+  },
+  "L|Panasonic Lumix S 20-60mm f/3.5-5.6": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Panasonic Lumix S 20-60mm f/3.5-5.6",
+   "slug": "panasonic-lumix-s-20-60mm-f-3-5-5-6"
+  },
+  "L|Panasonic Lumix S 24-105mm f/4 Macro OIS": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "Panasonic Lumix S 24-105mm f/4 Macro OIS",
+   "slug": "panasonic-lumix-s-24-105mm-f-4-macro-ois"
+  },
+  "L|Panasonic Lumix S 35mm f/1.8": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "Panasonic Lumix S 35mm f/1.8",
+   "slug": "panasonic-lumix-s-35mm-f-1-8"
+  },
+  "L|Panasonic Lumix S 50mm f/1.8": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Panasonic Lumix S 50mm f/1.8",
+   "slug": "panasonic-lumix-s-50mm-f-1-8"
+  },
+  "L|Panasonic Lumix S 70-300mm f/4.5-5.6 Macro OIS": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Panasonic Lumix S 70-300mm f/4.5-5.6 Macro OIS",
+   "slug": "panasonic-lumix-s-70-300mm-f-4-5-5-6-macro-ois"
+  },
+  "L|Panasonic Lumix S 85mm f/1.8": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Panasonic Lumix S 85mm f/1.8",
+   "slug": "panasonic-lumix-s-85mm-f-1-8"
+  },
+  "L|Sigma 100-400mm f/5-6.3 DG DN OS": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sigma 100-400mm f/5-6.3 DG DN OS L-Mount",
+   "slug": "sigma-100-400mm-f-5-6-3-dg-dn-os-contemporary-l-fit"
+  },
+  "L|Sigma 150-600mm f/5-6.3 DG DN OS Sports": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sigma 150-600mm f/5-6.3 DG DN OS Sports L-Mount",
+   "slug": "sigma-150-600mm-f-5-6-3-dg-dn-os-sport-l-fit"
+  },
+  "L|Sigma 16-28mm f/2.8 DG DN Contemporary": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "Sigma 16-28mm f/2.8 DG DN Contemporary L-Mount",
+   "slug": "sigma-16-28mm-f2f28-dg-dn-contemporary-l-fit"
+  },
+  "L|Sigma 28-70mm f/2.8 DG DN Contemporary": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "Sigma 28-70mm f/2.8 DG DN Contemporary L-Mount",
+   "slug": "sigma-28-70mm-f-2-8-dg-dn-contemporary-l-fit"
+  },
+  "L|Sigma 35mm f/2 DG DN Contemporary": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sigma 35mm f/2 DG DN Contemporary L-Mount",
+   "slug": "sigma-35mm-f-2-dg-dn-contemporary-l-fit"
+  },
+  "canonEFM|Canon EF-M 11-22mm f/4-5.6 IS STM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "canon-ef-m-11-22mm-f-4-5-6-is-stm"
+  },
+  "canonEFM|Canon EF-M 15-45mm f/3.5-6.3 IS STM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "canon-ef-m-15-45mm-f-3-5-6-3-is-stm"
+  },
+  "canonEFM|Canon EF-M 22mm f/2 STM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "canon-ef-m-22mm-f-2-stm"
+  },
+  "canonEFM|Canon EF-M 55-200mm f/4.5-6.3 IS STM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "canon-ef-m-55-200mm-f-4-5-6-3-is-stm"
+  },
+  "canonEF|Canon EF 100-400mm f/4.5-5.6L IS USM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "canon-ef-100-400mm-f-4-5-5-6-l-is-usm"
+  },
+  "canonEF|Canon EF 17-40mm f/4L USM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "canon-ef-17-40mm-f-4-l-usm"
+  },
+  "canonEF|Canon EF 24-105mm f/4L IS USM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "canon-ef-24-105mm-f-4-l-is-usm"
+  },
+  "canonEF|Canon EF 28-135mm f/3.5-5.6 IS USM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "canon-ef-28-135mm-f-3-5-5-6-is-usm"
+  },
+  "canonEF|Canon EF 50mm f/1.8 STM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "canon-ef-50mm-f-1-8-stm"
+  },
+  "canonEF|Canon EF 85mm f/1.8 USM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "canon-ef-85mm-f-1-8-usm"
+  },
+  "canonEF|Canon EF-S 10-18mm f/4.5-5.6 IS STM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "canon-ef-s-10-18mm-f-4-5-5-6-is-stm"
+  },
+  "canonEF|Canon EF-S 17-55mm f/2.8 IS USM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "canon-ef-s-17-55mm-f-2-8-is-usm"
+  },
+  "canonEF|Canon EF-S 18-135mm f/3.5-5.6 IS STM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "canon-ef-s-18-135mm-f-3-5-5-6-is-stm"
+  },
+  "canonEF|Canon EF-S 18-55mm f/3.5-5.6": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "canon-ef-s-18-55mm-f-3-5-5-6"
+  },
+  "canonEF|Canon EF-S 55-250mm f/4-5.6 IS STM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "canon-ef-s-55-250mm-f-4-5-6-is-stm"
+  },
+  "canonEF|Sigma 150-600mm f/5-6.3 DG OS HSM Contemporary": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "sigma-150-600mm-f-5-6-3-dg-os-hsm-contemporary-canon-ef-fit"
+  },
+  "canonEF|Tamron 16-300mm f/3.5-6.3 Di II VC PZD Macro": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "tamron-16-300mm-f-3-5-6-3-di-ii-vc-pzd-macro-canon-ef-s-fit"
+  },
+  "canonEF|Tamron 18-400mm f/3.5-6.3 Di II VC HLD": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "tamron-18-400mm-f-3-5-6-3-di-ii-vc-hld-canon-ef-s-fit"
+  },
+  "canonEF|Tamron SP 70-300mm f/4-5.6 Di VC USD": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "tamron-sp-70-300mm-f-4-5-6-di-vc-usd-canon-ef-fit"
+  },
+  "canonRF|Canon RF 100-400mm f/5.6-8 IS USM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Canon RF 100-400mm f/5.6-8 IS USM",
+   "slug": "canon-rf-100-400mm-f-5-6-8-is-usm"
+  },
+  "canonRF|Canon RF 100-500mm f/4.5-7.1L IS USM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Canon RF 100-500mm f/4.5-7.1L IS USM",
+   "slug": "canon-rf-100-500mm-f-4-5-7-1l-is-usm"
+  },
+  "canonRF|Canon RF 14-35mm f/4L IS USM": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "Canon RF 14-35mm f/4L IS USM",
+   "slug": "canon-rf-14-35mm-f-4-l-is-usm"
+  },
+  "canonRF|Canon RF 15-30mm f/4.5-6.3 IS STM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Canon RF 15-30mm f/4.5-6.3 IS STM",
+   "slug": "canon-rf-15-30mm-f2f45-63-is-stm"
+  },
+  "canonRF|Canon RF 16-28mm f/2.8 IS STM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Canon RF 16-28mm f/2.8 IS STM",
+   "slug": "canon-rf-16-28-f28-is-stm"
+  },
+  "canonRF|Canon RF 200-800mm f/6.3-9 IS USM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Canon RF 200-800mm f/6.3-9 IS USM",
+   "slug": "canon-rf-200-800mm-f-63-9-is-usm"
+  },
+  "canonRF|Canon RF 24-105mm f/4-7.1 IS STM": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "Canon RF 24-105mm f/4-7.1 IS STM",
+   "slug": "canon-rf-24-105mm-f-4-7-1-is-stm"
+  },
+  "canonRF|Canon RF 24-105mm f/4L IS USM": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "Canon RF 24-105mm f/4L IS USM",
+   "slug": "canon-rf-24-105mm-f-4-l-is-usm"
+  },
+  "canonRF|Canon RF 24-50mm f/4.5-6.3 IS STM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Canon RF 24-50mm f/4.5-6.3 IS STM",
+   "slug": "canon-rf-24-50mm-f2f45-63-is-stm"
+  },
+  "canonRF|Canon RF 28-70mm f/2.8 IS STM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Canon RF 28-70mm f/2.8 IS STM",
+   "slug": "canon-rf-28-70mm-f-28-is-stm"
+  },
+  "canonRF|Canon RF 35mm f/1.8 Macro IS STM": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "Canon RF 35mm f/1.8 Macro IS STM",
+   "slug": "canon-rf-35mm-f-1-8-is-stm-macro"
+  },
+  "canonRF|Canon RF 50mm f/1.8 STM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Canon RF 50mm f/1.8 STM",
+   "slug": "canon-rf-50mm-f-1-8-stm"
+  },
+  "canonRF|Canon RF 600mm f/11 IS STM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Canon RF 600mm f/11 IS STM",
+   "slug": "canon-rf-600mm-f-11-is-stm"
+  },
+  "canonRF|Canon RF 800mm f/11 IS STM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Canon RF 800mm f/11 IS STM",
+   "slug": "canon-rf-800mm-f-11-is-stm"
+  },
+  "canonRF|Canon RF 85mm f/2 Macro IS STM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Canon RF 85mm f/2 Macro IS STM",
+   "slug": "canon-rf-85mm-f-2-macro-is-stm"
+  },
+  "canonRF|Canon RF-S 10-18mm f/4.5-6.3 IS STM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Canon RF-S 10-18mm f/4.5-6.3 IS STM",
+   "slug": "canon-rf-s-10-18mm-f-45-63-is-stm"
+  },
+  "canonRF|Canon RF-S 18-150mm f/3.5-6.3 IS STM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Canon RF-S 18-150mm f/3.5-6.3 IS STM",
+   "slug": "canon-rf-s-18-150mm-f-2f35-63-is-stm"
+  },
+  "canonRF|Canon RF-S 18-45mm f/4.5-6.3 IS STM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Canon RF-S 18-45mm f/4.5-6.3 IS STM",
+   "slug": "canon-rf-s-18-45mm-f2f45-63-is-stm"
+  },
+  "canonRF|Canon RF-S 55-210mm f/5-7.1 IS STM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Canon RF-S 55-210mm f/5-7.1 IS STM",
+   "slug": "canon-rf-s-55-210mm-f2f5-71-is-stm"
+  },
+  "canonRF|Sigma 16-300mm f/3.5-6.7 DC OS": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sigma 16-300mm f/3.5-6.7 DC OS Canon RF",
+   "slug": "sigma-16-300mm-f35-67-dc-os-contemporary-canon-rf-fit"
+  },
+  "canonRF|Sigma 18-50mm f/2.8 DC DN Contemporary": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "Sigma 18-50mm f/2.8 DC DN Contemporary Canon RF",
+   "slug": "sigma-18-50mm-f-2-8-dc-dn-contemporary-canon-rf-fit"
+  },
+  "canonRF|Sigma 30mm f/1.4 DC DN Contemporary": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sigma 30mm f/1.4 DC DN Contemporary Canon RF",
+   "slug": "sigma-30mm-f-1-4-dc-dn-contemporary-canon-rf-fit"
+  },
+  "canonRF|Tamron 18-300mm f/3.5-6.3 Di III-A VC VXD": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Tamron 18-300mm f/3.5-6.3 Di III-A VC VXD Canon RF",
+   "slug": "tamron-18-300mm-f-3-5-6-3-di-iii-a-vc-vxd-canon-rf-fit"
+  },
+  "fujiG|Fujifilm GF 20-35mm f/4 R WR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Fujifilm GF 20-35mm f/4 R WR",
+   "slug": "fujifilm-gf-20-35mm-f2f4-r-wr"
+  },
+  "fujiG|Fujifilm GF 32-64mm f/4 R LM WR": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "Fujifilm GF 32-64mm f/4 R LM WR",
+   "slug": "fujifilm-gf-32-64mm-f-4-r-lm-wr"
+  },
+  "fujiG|Fujifilm GF 35-70mm f/4.5-5.6 WR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Fujifilm GF 35-70mm f/4.5-5.6 WR",
+   "slug": "fujifilm-gf-35-70mm-f-4-5-5-6-wr"
+  },
+  "fujiG|Fujifilm GF 500mm f/5.6 R LM OIS WR": {
+   "q": "Fujifilm GF 500mm f/5.6 R LM OIS WR",
+   "slug": "fujifilm-gf-500mm-f-5-6-r-lm-ois-wr"
+  },
+  "fujiG|Fujifilm GF 55mm f/1.7 R WR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Fujifilm GF 55mm f/1.7 R WR",
+   "slug": "fujifilm-gf-55mm-f2f17r-wr"
+  },
+  "fujiG|Fujifilm GF 63mm f/2.8 R WR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Fujifilm GF 63mm f/2.8 R WR",
+   "slug": "fujifilm-gf-63mm-f-2-8-r-wr"
+  },
+  "fujiG|Fujifilm GF 80mm f/1.7 R WR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Fujifilm GF 80mm f/1.7 R WR",
+   "slug": "fujifilm-gf-80mm-f-1-7-r-wr"
+  },
+  "fujiX|Fujifilm XC 13-33mm f/3.5-6.3 OIS": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Fujifilm XC 13-33mm f/3.5-6.3 OIS",
+   "slug": "fujifilm-xc-13-33mm-f-3-5-6-3-ois"
+  },
+  "fujiX|Fujifilm XC 15-45mm f/3.5-5.6 OIS PZ": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Fujifilm XC 15-45mm f/3.5-5.6 OIS PZ",
+   "slug": "fujifilm-xc-15-45mm-f-3-5-5-6-ois-pz"
+  },
+  "fujiX|Fujifilm XC 35mm f/2": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Fujifilm XC 35mm f/2",
+   "slug": "fujifilm-xc-35mm-f-2"
+  },
+  "fujiX|Fujifilm XC 50-230mm f/4.5-6.7 OIS II": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Fujifilm XC 50-230mm f/4.5-6.7 OIS II",
+   "slug": "fujifilm-xc-50-230mm-f-4-5-6-7-ois-ii"
+  },
+  "fujiX|Fujifilm XF 10-24mm f/4 R OIS WR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Fujifilm XF 10-24mm f/4 R OIS WR",
+   "slug": "fujifilm-xf-10-24mm-f-4-r-ois-wr"
+  },
+  "fujiX|Fujifilm XF 100-400mm f/4.5-5.6 R LM OIS WR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Fujifilm XF 100-400mm f/4.5-5.6 R LM OIS WR",
+   "slug": "fujifilm-xf-100-400mm-f-4-5-5-6-r-lm-ois-wr"
+  },
+  "fujiX|Fujifilm XF 150-600mm f/5.6-8 R LM OIS WR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Fujifilm XF 150-600mm f/5.6-8 R LM OIS WR",
+   "slug": "fujifilm-xf-150-600mm-f2f56-8-r-lm-ois-wr"
+  },
+  "fujiX|Fujifilm XF 16-80mm f/4 R OIS WR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Fujifilm XF 16-80mm f/4 R OIS WR",
+   "slug": "fujifilm-xf-16-80mm-f4-r-ois-wr"
+  },
+  "fujiX|Fujifilm XF 18-55mm f/2.8-4 R LM OIS": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Fujifilm XF 18-55mm f/2.8-4 R LM OIS",
+   "slug": "fujifilm-xf-18-55mm-f-2-8-4-r-lm-ois"
+  },
+  "fujiX|Fujifilm XF 23mm f/2 R WR": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "Fujifilm XF 23mm f/2 R WR",
+   "slug": "fujifilm-xf-23mm-f-2-r-wr"
+  },
+  "fujiX|Fujifilm XF 35mm f/2 R WR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Fujifilm XF 35mm f/2 R WR",
+   "slug": "fujifilm-xf-35mm-f-2-r-wr"
+  },
+  "fujiX|Fujifilm XF 55-200mm f/3.5-4.8 R LM OIS": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Fujifilm XF 55-200mm f/3.5-4.8 R LM OIS",
+   "slug": "fujifilm-xf-55-200mm-f-3-5-4-8-r-lm-ois"
+  },
+  "fujiX|Fujifilm XF 70-300mm f/4-5.6 R LM OIS WR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Fujifilm XF 70-300mm f/4-5.6 R LM OIS WR",
+   "slug": "fujifilm-xf-70-300mm-f-4-5-6-r-lm-ois-wr"
+  },
+  "fujiX|Sigma 10-18mm f/2.8 DC DN": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sigma 10-18mm f/2.8 DC DN Fujifilm X",
+   "slug": "sigma-10-18mm-f-28-dc-dn-contemporary-fujifilm-x-fit"
+  },
+  "fujiX|Sigma 100-400mm f/5-6.3 DG DN OS": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sigma 100-400mm f/5-6.3 DG DN OS Fujifilm X",
+   "slug": "sigma-100-400mm-f-5-63-dg-dn-os-contemporary-fujifilm-x-fit"
+  },
+  "fujiX|Sigma 16-300mm f/3.5-6.7 DC OS": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sigma 16-300mm f/3.5-6.7 DC OS Fujifilm X",
+   "slug": "sigma-16-300mm-f35-67-dc-os-contemporary-fujifilm-x-fit"
+  },
+  "fujiX|Sigma 18-50mm f/2.8 DC DN Contemporary": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sigma 18-50mm f/2.8 DC DN Contemporary Fujifilm X",
+   "slug": "sigma-18-50mm-f2f28-dc-dn-contemporary-fujifilm-x-fit"
+  },
+  "fujiX|Tamron 18-300mm f/3.5-6.3 Di III-A VC VXD": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Tamron 18-300mm f/3.5-6.3 Di III-A VC VXD Fujifilm X",
+   "slug": "tamron-18-300mm-f-3-5-6-3-di-iii-a-vc-vxd-fujifilm-x-fit"
+  },
+  "mft|OM System M.Zuiko 100-400mm f/5-6.3 IS": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "OM System M.Zuiko 100-400mm f/5-6.3 IS",
+   "slug": "olympus-m-zuiko-digital-ed-100-400mm-f5-6-3-is"
+  },
+  "mft|OM System M.Zuiko 12-200mm f/3.5-6.3": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "OM System M.Zuiko 12-200mm f/3.5-6.3",
+   "slug": "olympus-m-zuiko-digital-ed-12-200mm-f3-5-6-3"
+  },
+  "mft|OM System M.Zuiko 12-45mm f/4 PRO": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "OM System M.Zuiko 12-45mm f/4 PRO",
+   "slug": "olympus-m-zuiko-12-45mm-f-4-pro"
+  },
+  "mft|OM System M.Zuiko 40-150mm f/4 PRO": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "OM System M.Zuiko 40-150mm f/4 PRO",
+   "slug": "om-system-m-zuiko-digital-ed-40-150mm-f-4-pro"
+  },
+  "mft|OM System M.Zuiko 75-300mm f/4.8-6.7 II": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "OM System M.Zuiko 75-300mm f/4.8-6.7 II",
+   "slug": "olympus-m-zuiko-digital-ed-75-300mm-f-4-8-6-7-ii"
+  },
+  "mft|OM System M.Zuiko 8-25mm f/4 PRO": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "OM System M.Zuiko 8-25mm f/4 PRO",
+   "slug": "olympus-m-zuiko-ed-8-25mm-f-4-pro"
+  },
+  "mft|Olympus M.Zuiko 14-42mm f/3.5-5.6 EZ": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Olympus M.Zuiko 14-42mm f/3.5-5.6 EZ",
+   "slug": "olympus-m-zuiko-digital-ed-14-42mm-f-3-5-5-6-ez"
+  },
+  "mft|Olympus M.Zuiko 17mm f/1.8": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Olympus M.Zuiko 17mm f/1.8",
+   "slug": "olympus-m-zuiko-digital-17mm-f-1-8"
+  },
+  "mft|Olympus M.Zuiko 25mm f/1.8": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Olympus M.Zuiko 25mm f/1.8",
+   "slug": "olympus-m-zuiko-digital-ed-25mm-f-1-8"
+  },
+  "mft|Olympus M.Zuiko 40-150mm f/4-5.6 R": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Olympus M.Zuiko 40-150mm f/4-5.6 R",
+   "slug": "olympus-m-zuiko-digital-ed-40-150mm-f-4-5-6-r"
+  },
+  "mft|Olympus M.Zuiko 9-18mm f/4-5.6": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Olympus M.Zuiko 9-18mm f/4-5.6",
+   "slug": "olympus-m-zuiko-digital-ed-9-18mm-f-4-5-6"
+  },
+  "mft|Panasonic Leica DG 100-400mm f/4-6.3 II": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Panasonic Leica DG 100-400mm f/4-6.3 II",
+   "slug": "panasonic-leica-dg-vario-elmar-100-400mm-f2f4-63-asph-power-ois-ii"
+  },
+  "mft|Panasonic Leica DG 12-60mm f/2.8-4": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Panasonic Leica DG 12-60mm f/2.8-4",
+   "slug": "panasonic-leica-dg-vario-elmarit-12-60mm-f-2-8-4-0-asph-power-o-i-s"
+  },
+  "mft|Panasonic Leica DG 15mm f/1.7": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Panasonic Leica DG 15mm f/1.7",
+   "slug": "panasonic-leica-dg-summilux-15mm-f-1-7-asph"
+  },
+  "mft|Panasonic Lumix G 25mm f/1.7": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Panasonic Lumix G 25mm f/1.7",
+   "slug": "panasonic-lumix-g-25mm-f-1-7-asph"
+  },
+  "mft|Panasonic Lumix G Vario 100-300mm f/4-5.6 II": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Panasonic Lumix G Vario 100-300mm f/4-5.6 II",
+   "slug": "panasonic-lumix-g-vario-100-300mm-f-4-5-6-ii-power-o-i-s-"
+  },
+  "mft|Panasonic Lumix G Vario 12-60mm f/3.5-5.6": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Panasonic Lumix G Vario 12-60mm f/3.5-5.6",
+   "slug": "panasonic-lumix-g-vario-12-60mm-f-3-5-5-6-asph-power-o-i-s"
+  },
+  "mft|Panasonic Lumix G Vario 45-150mm f/4-5.6": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Panasonic Lumix G Vario 45-150mm f/4-5.6",
+   "slug": "panasonic-lumix-g-vario-45-150mm-f-4-5-6-asph-mega-o-i-s"
+  },
+  "mft|Panasonic Lumix G Vario 7-14mm f/4": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Panasonic Lumix G Vario 7-14mm f/4",
+   "slug": "panasonic-lumix-g-vario-7-14mm-f-4-asph"
+  },
+  "nikon1|1 Nikkor 18.5mm f/1.8": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "nikon-1-nikkor-18-5mm-f-1-8"
+  },
+  "nikon1|1 Nikkor VR 10-30mm f/3.5-5.6": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "nikon-1-nikkor-vr-10-30mm-f-3-5-5-6"
+  },
+  "nikon1|1 Nikkor VR 30-110mm f/3.8-5.6": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "nikon-1-nikkor-vr-30-110mm-f-3-8-5-6"
+  },
+  "nikon1|1 Nikkor VR 6.7-13mm f/3.5-5.6": {
+   "slug": "nikon-1-nikkor-vr-6-7-13mm-f-3-5-5-6"
+  },
+  "nikon1|1 Nikkor VR 70-300mm f/4.5-5.6": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "nikon-1-nikkor-vr-70-300mm-f-4-5-5-6"
+  },
+  "nikonF|Nikon AF-P 70-300mm f/4.5-5.6E ED VR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "nikon-af-p-dx-nikkor-70-300mm-f-4-5-5-6e-ed-vr"
+  },
+  "nikonF|Nikon AF-P DX 10-20mm f/4.5-5.6G VR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "nikon-af-p-dx-nikkor-10-20mm-f-4-5-5-6g-vr"
+  },
+  "nikonF|Nikon AF-P DX 70-300mm f/4.5-6.3G ED VR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "nikon-af-p-dx-nikkor-70-300mm-f-4-5-6-3g-ed-vr"
+  },
+  "nikonF|Nikon AF-S 16-35mm f/4G ED VR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "nikon-af-s-nikkor-16-35mm-f-4g-ed-vr"
+  },
+  "nikonF|Nikon AF-S 200-500mm f/5.6E ED VR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "nikon-af-s-nikkor-200-500mm-f-5-6e-ed-vr"
+  },
+  "nikonF|Nikon AF-S 24-120mm f/4G ED VR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "nikon-af-s-nikkor-24-120mm-f-4g-ed-vr"
+  },
+  "nikonF|Nikon AF-S 24-85mm f/3.5-4.5G ED VR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "nikon-af-s-nikkor-24-85mm-f-3-5-4-5g-if-ed-vr"
+  },
+  "nikonF|Nikon AF-S 50mm f/1.8G": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "nikon-af-s-nikkor-50mm-f-1-8g"
+  },
+  "nikonF|Nikon AF-S 85mm f/1.8G": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "nikon-af-s-nikkor-85mm-f-1-8g"
+  },
+  "nikonF|Nikon AF-S DX 18-300mm f/3.5-6.3G ED VR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "nikon-af-s-dx-nikkor-18-300mm-f-3-5-6-3g-ed-vr"
+  },
+  "nikonF|Nikon AF-S DX 18-55mm f/3.5-5.6G VR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "nikon-af-s-dx-nikkor-18-55mm-f-3-5-5-6g-vr"
+  },
+  "nikonF|Nikon AF-S DX 35mm f/1.8G": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "nikon-af-s-dx-nikkor-35mm-f-1-8g"
+  },
+  "nikonF|Sigma 17-50mm f/2.8 EX DC OS HSM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "sigma-17-50mm-f-2-8-ex-dc-os-hsm-nikon-fit"
+  },
+  "nikonF|Tamron 18-270mm f/3.5-6.3 Di II VC PZD": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "tamron-18-270mm-f-3-5-6-3-di-ii-vc-pzd-nikon-fit"
+  },
+  "nikonF|Tamron 18-400mm f/3.5-6.3 Di II VC HLD": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "tamron-18-400mm-f-3-5-6-3-di-ii-vc-hld-nikon-fit"
+  },
+  "nikonZ|Nikon Z 14-30mm f/4 S": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Nikon Z 14-30mm f/4 S",
+   "slug": "nikon-nikkor-z-14-30mm-f-4-s"
+  },
+  "nikonZ|Nikon Z 180-600mm f/5.6-6.3 VR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Nikon Z 180-600mm f/5.6-6.3 VR",
+   "slug": "nikon-nikkor-z-180-600mm-f2f56-63-vr"
+  },
+  "nikonZ|Nikon Z 24-120mm f/4 S": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "Nikon Z 24-120mm f/4 S",
+   "slug": "nikon-nikkor-z-24-120mm-f-4-s"
+  },
+  "nikonZ|Nikon Z 24-50mm f/4-6.3": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Nikon Z 24-50mm f/4-6.3",
+   "slug": "nikon-nikkor-z-24-50mm-f-4-6-3"
+  },
+  "nikonZ|Nikon Z 24-70mm f/4 S": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "Nikon Z 24-70mm f/4 S",
+   "slug": "nikon-nikkor-z-24-70mm-f-4-s"
+  },
+  "nikonZ|Nikon Z 28-400mm f/4-8 VR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Nikon Z 28-400mm f/4-8 VR",
+   "slug": "nikon-nikkor-z-28-400mm-f-4-8-vr"
+  },
+  "nikonZ|Nikon Z 35mm f/1.8 S": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Nikon Z 35mm f/1.8 S",
+   "slug": "nikon-nikkor-z-35mm-f-1-8-s"
+  },
+  "nikonZ|Nikon Z 40mm f/2": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Nikon Z 40mm f/2",
+   "slug": "nikon-nikkor-z-40mm-f-2"
+  },
+  "nikonZ|Nikon Z 50mm f/1.8 S": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Nikon Z 50mm f/1.8 S",
+   "slug": "nikon-nikkor-z-50mm-f-1-8-s"
+  },
+  "nikonZ|Nikon Z DX 12-28mm f/3.5-5.6 PZ VR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Nikon Z DX 12-28mm f/3.5-5.6 PZ VR",
+   "slug": "nikon-nikkor-z-dx-12-28mm-f2f35-56-pz-vr"
+  },
+  "nikonZ|Nikon Z DX 16-50mm f/3.5-6.3 VR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Nikon Z DX 16-50mm f/3.5-6.3 VR",
+   "slug": "nikon-nikkor-z-dx-16-50mm-f-3-5-6-3-vr"
+  },
+  "nikonZ|Nikon Z DX 18-140mm f/3.5-6.3 VR": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "Nikon Z DX 18-140mm f/3.5-6.3 VR",
+   "slug": "nikon-nikkor-z-dx-18-140mm-f-3-5-6-3-vr"
+  },
+  "nikonZ|Nikon Z DX 24mm f/1.7": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Nikon Z DX 24mm f/1.7",
+   "slug": "nikon-nikkor-z-dx-24mm-f2f17"
+  },
+  "nikonZ|Nikon Z DX 50-250mm f/4.5-6.3 VR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Nikon Z DX 50-250mm f/4.5-6.3 VR",
+   "slug": "nikon-nikkor-z-dx-50-250mm-f-4-5-6-3-vr"
+  },
+  "nikonZ|Sigma 16-300mm f/3.5-6.7 DC OS": {
+   "q": "Sigma 16-300mm f/3.5-6.7 DC OS Nikon Z",
+   "slug": "sigma-16-300mm-f35-67-dc-os-contemporary-nikon-z-fit"
+  },
+  "nikonZ|Sigma 30mm f/1.4 DC DN Contemporary": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sigma 30mm f/1.4 DC DN Contemporary Nikon Z",
+   "slug": "sigma-30mm-f14-dc-dn-contemporary-nikon-z-fit"
+  },
+  "nikonZ|Tamron 150-500mm f/5-6.7 Di III VC VXD": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Tamron 150-500mm f/5-6.7 Di III VC VXD Nikon Z",
+   "slug": "tamron-150-500mm-f-5-6-7-di-iii-vc-vxd-nikon-z-fit"
+  },
+  "nikonZ|Tamron 18-300mm f/3.5-6.3 Di III-A VC VXD": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Tamron 18-300mm f/3.5-6.3 Di III-A VC VXD Nikon Z",
+   "slug": "tamron-18-300mm-f35-63-di-iii-a-vc-vxd-nikon-z-fit"
+  },
+  "nikonZ|Tamron 70-300mm f/4.5-6.3 Di III RXD": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Tamron 70-300mm f/4.5-6.3 Di III RXD Nikon Z",
+   "slug": "tamron-70-300mm-f2f45-63-di-iii-rxd-nikon-z-fit"
+  },
+  "pentaxK|Pentax HD D FA 15-30mm f/2.8 ED SDM WR": {
+   "slug": "pentax-15-30mm-f2-8-fa-hd-ed-sdm-wr"
+  },
+  "pentaxK|Pentax HD D FA 28-105mm f/3.5-5.6 ED DC WR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "pentax-28-105mm-f3-5-5-6-d-fa-ed-dc-wr"
+  },
+  "pentaxK|Pentax smc DA 50mm f/1.8": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "pentax-smc-da-50mm-f-1-8"
+  },
+  "pentaxK|Pentax smc DA L 18-55mm f/3.5-5.6 AL WR": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "pentax-smc-pentax-da-l-18-55mm-f-3-5-5-6-al-wr"
+  },
+  "pentaxK|Pentax smc DA L 55-300mm f/4-5.8 ED": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "pentax-smc-pentax-da-l-55-300mm-f-4-5-8-ed"
+  },
+  "pentaxK|Pentax smc FA 50mm f/1.4": {
+   "slug": "pentax-smc-pentax-fa-50mm-f-14-classic"
+  },
+  "pentaxK|Sigma 10-20mm f/4-5.6 EX DC HSM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "sigma-10-20mm-f-4-5-6-ex-dc-pentax-fit"
+  },
+  "pentaxK|Sigma 170-500mm f/5-6.3 APO DG": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "sigma-170-500mm-f-5-6-3-apo-pentax-fit"
+  },
+  "pentaxK|Tamron AF 70-300mm f/4-5.6 Di LD Macro": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "tamron-af-70-300mm-f-4-5-6-di-ld-macro-pentax-fit"
+  },
+  "sonyA|Minolta AF 17-35mm f/2.8-4": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "minolta-af-17-35mm-f-28-4-d-sony-a-fit"
+  },
+  "sonyA|Minolta AF 50mm f/1.7": {},
+  "sonyA|Sigma 150-500mm f/5-6.3 APO DG OS": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "sigma-150-500mm-f-5-6-3-apo-dg-hsm-sony-a-fit"
+  },
+  "sonyA|Sony 28-75mm f/2.8 SAM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "sony-28-75mm-f-2-8-sam-sony-a-fit"
+  },
+  "sonyA|Sony 70-400mm f/4-5.6 G SSM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "sony-70-400mm-f-4-5-6-g-ssm-sony-a-fit"
+  },
+  "sonyA|Sony 75-300mm f/4.5-5.6": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "sony-75-300mm-f-4-5-5-6-sony-a-fit"
+  },
+  "sonyA|Sony DT 11-18mm f/4.5-5.6": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "sony-11-18mm-f-4-5-5-6-dt-af-sony-a-fit"
+  },
+  "sonyA|Sony DT 16-50mm f/2.8 SSM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "sony-dt-16-50mm-f-2-8-ssm-sony-a-fit"
+  },
+  "sonyA|Sony DT 35mm f/1.8 SAM": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "sony-dt-35mm-f-1-8-sam-sony-a-fit"
+  },
+  "sonyA|Tamron 18-270mm f/3.5-6.3 Di II PZD": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "slug": "tamron-18-270mm-f-3-5-6-3-di-ii-pzd-sony-a-fit"
+  },
+  "sonyE|Sigma 10-18mm f/2.8 DC DN": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sigma 10-18mm f/2.8 DC DN Sony E",
+   "slug": "sigma-10-18mm-f-28-dc-dn-contemporary-sony-e-fit"
+  },
+  "sonyE|Sigma 100-400mm f/5-6.3 DG DN OS": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sigma 100-400mm f/5-6.3 DG DN OS Sony E",
+   "slug": "sigma-100-400mm-f-5-6-3-dg-dn-os-contemporary-sony-fe-fit"
+  },
+  "sonyE|Sigma 150-600mm f/5-6.3 DG DN OS Sports": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "Sigma 150-600mm f/5-6.3 DG DN OS Sports Sony E",
+   "slug": "sigma-150-600mm-f-5-6-3-dg-dn-os-sport-sony-e-fit-"
+  },
+  "sonyE|Sigma 16-300mm f/3.5-6.7 DC OS": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sigma 16-300mm f/3.5-6.7 DC OS Sony E",
+   "slug": "sigma-16-300mm-f-3-5-6-7-dc-os-contemporary-sony-e-fit"
+  },
+  "sonyE|Sigma 18-50mm f/2.8 DC DN Contemporary": {
+   "checked": {
+    "lnew": "2026-12-04"
+   },
+   "q": "Sigma 18-50mm f/2.8 DC DN Contemporary Sony E"
+  },
+  "sonyE|Sigma 28-70mm f/2.8 DG DN Contemporary": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "Sigma 28-70mm f/2.8 DG DN Contemporary Sony E",
+   "slug": "sigma-28-70mm-f-2-8-dg-dn-contemporary-sony-e-fit"
+  },
+  "sonyE|Sigma 30mm f/1.4 DC DN": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sigma 30mm f/1.4 DC DN Sony E",
+   "slug": "sigma-30mm-f-1-4-dc-dn-contemporary-sony-e-fit"
+  },
+  "sonyE|Sony E 10-18mm f/4 OSS": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sony E 10-18mm f/4 OSS",
+   "slug": "sony-e-10-18mm-f-4-oss"
+  },
+  "sonyE|Sony E 35mm f/1.8 OSS": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sony E 35mm f/1.8 OSS",
+   "slug": "sony-e-35mm-f-1-8-oss"
+  },
+  "sonyE|Sony E 50mm f/1.8 OSS": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sony E 50mm f/1.8 OSS",
+   "slug": "sony-e-50mm-f-1-8-oss"
+  },
+  "sonyE|Sony E 55-210mm f/4.5-6.3 OSS": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sony E 55-210mm f/4.5-6.3 OSS",
+   "slug": "sony-e-55-210mm-f-4-5-6-3-oss"
+  },
+  "sonyE|Sony E 70-350mm f/4.5-6.3 G OSS": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sony E 70-350mm f/4.5-6.3 G OSS",
+   "slug": "sony-e-70-350mm-f-4-5-6-3-g-oss"
+  },
+  "sonyE|Sony E PZ 16-50mm f/3.5-5.6 OSS II": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sony E PZ 16-50mm f/3.5-5.6 OSS II",
+   "slug": "sony-e-pz-16-50mm-f-35-56-oss-ii"
+  },
+  "sonyE|Sony FE 16-35mm f/4 G PZ": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sony FE 16-35mm f/4 G PZ",
+   "slug": "sony-fe-pz-16-35mm-f2f4-g"
+  },
+  "sonyE|Sony FE 200-600mm f/5.6-6.3 G OSS": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "Sony FE 200-600mm f/5.6-6.3 G OSS",
+   "slug": "sony-fe-200-600mm-f5-6-6-3-g-oss"
+  },
+  "sonyE|Sony FE 24-105mm f/4 G OSS": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sony FE 24-105mm f/4 G OSS",
+   "slug": "sony-fe-24-105mm-f-4-g-oss"
+  },
+  "sonyE|Sony FE 28-70mm f/3.5-5.6 OSS II": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sony FE 28-70mm f/3.5-5.6 OSS II",
+   "slug": "sony-fe-28-70mm-f3-5-5-6-oss-ii"
+  },
+  "sonyE|Sony FE 35mm f/1.8": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sony FE 35mm f/1.8",
+   "slug": "sony-fe-35mm-f-1-8"
+  },
+  "sonyE|Sony FE 50mm f/1.8": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sony FE 50mm f/1.8",
+   "slug": "sony-fe-50mm-f-1-8"
+  },
+  "sonyE|Sony FE 70-300mm f/4.5-5.6 G OSS": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Sony FE 70-300mm f/4.5-5.6 G OSS",
+   "slug": "sony-fe-70-300mm-f-4-5-5-6-g-oss"
+  },
+  "sonyE|Sony FE 85mm f/1.8": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "Sony FE 85mm f/1.8",
+   "slug": "sony-fe-85mm-f-1-8"
+  },
+  "sonyE|Tamron 150-500mm f/5-6.7 Di III VC VXD": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Tamron 150-500mm f/5-6.7 Di III VC VXD Sony E",
+   "slug": "tamron-150-500mm-f-5-6-7-di-iii-vc-vxd-sony-fe-fit"
+  },
+  "sonyE|Tamron 17-28mm f/2.8 Di III RXD": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Tamron 17-28mm f/2.8 Di III RXD Sony E",
+   "slug": "tamron-17-28mm-f-2-8-di-iii-rxd-lens-sony-fe-fit"
+  },
+  "sonyE|Tamron 17-50mm f/4 Di III VXD": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Tamron 17-50mm f/4 Di III VXD Sony E",
+   "slug": "tamron-17-50mm-f2f4-di-iii-vxd-sony-e-fit"
+  },
+  "sonyE|Tamron 17-70mm f/2.8 Di III-A VC RXD": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "Tamron 17-70mm f/2.8 Di III-A VC RXD Sony E",
+   "slug": "tamron-17-70mm-f-2-8-di-iii-a-vc-rxd-sony-e-fit"
+  },
+  "sonyE|Tamron 18-300mm f/3.5-6.3 Di III-A VC VXD": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Tamron 18-300mm f/3.5-6.3 Di III-A VC VXD Sony E",
+   "slug": "tamron-18-300mm-f-3-5-6-3-di-iii-a-vc-vxd-sony-e-fit"
+  },
+  "sonyE|Tamron 28-75mm f/2.8 Di III VXD G2": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "Tamron 28-75mm f/2.8 Di III VXD G2 Sony E",
+   "slug": "tamron-28-75mm-f-2-8-iii-vxd-g2-sony-fe-fit"
+  },
+  "sonyE|Tamron 70-300mm f/4.5-6.3 Di III RXD": {
+   "checked": {
+    "lnew": "2026-12-04",
+    "lused": "2026-12-04"
+   },
+   "q": "Tamron 70-300mm f/4.5-6.3 Di III RXD Sony E",
+   "slug": "tamron-70-300mm-f-4-5-6-3-di-iii-rxd-sony-fe-fit"
+  }
+ },
  "mpb": {
   "a1": {
    "slug": "sony-a1"
