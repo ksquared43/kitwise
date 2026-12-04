@@ -19,6 +19,9 @@ read from them, checks it, and updates data.json.
             new2 <TAB> id <TAB> title of the body-only listing <TAB> price      (Pictureline; used only when Focus has none)
             new2 <TAB> id <TAB> MISSING
 
+    python3 tools/prices.py stopped <step> <message>
+        records a run that stopped early in status.json (apply records a finished one)
+
 A reading is ignored, and listed for review, when the page turns out to be about a different model, when a new
 listing is a kit, a bundle or not new, or when the price has moved further than a week's change plausibly would.
 """
@@ -313,6 +316,8 @@ def apply(path, date, dry):
         print('Dry run: nothing written.')
         return
     json.dump(state, open(STATE, 'w', encoding='utf-8'), indent=1, sort_keys=True)
+    write_status('ok', 'apply', '%d prices changed, %d confirmed unchanged, %d left for review, %d pages missing.' % (len(done), same, len(review), len(missing)),
+                 changed=len(done), confirmed=same, review=len(review), missing=len(missing), shown=span(as_of, to))
     if changed:
         d['asOf'] = as_of
         d.pop('to', None); d.pop('older', None)
@@ -325,8 +330,47 @@ def apply(path, date, dry):
         assert json.loads(text) == d
         open(DATA, 'w', encoding='utf-8').write(text)
         print('data.json written, version %d.' % d['v'])
+        record_history(d, date)
     else:
         print('data.json left as it was.')
+
+
+STATUS = os.path.join(HERE, '..', 'status.json')
+HISTORY = os.path.join(HERE, '..', 'history.json')
+
+
+def snap(p):
+    """One camera's prices as a short list: [new, used low, used high], 0 where there is none."""
+    u = p.get('u') or [0, 0]
+    return [p.get('n') or 0, u[0] or 0, u[1] or 0]
+
+
+def record_history(d, day):
+    """history.json keeps, for each camera, the days its prices changed: {id: [[day, new, used low, used high], ...]}."""
+    try:
+        h = json.load(open(HISTORY, encoding='utf-8'))
+    except (OSError, ValueError):
+        h = {}
+    for cid, p in d['prices'].items():
+        row = [day] + snap(p)
+        past = h.setdefault(cid, [])
+        if past and past[-1][0] == day:
+            past[-1] = row
+        elif not past or past[-1][1:] != row[1:]:
+            past.append(row)
+    for cid in list(h):
+        if cid not in d['prices']:
+            del h[cid]
+    text = '{\n' + ',\n'.join('%s:%s' % (json.dumps(k), json.dumps(h[k], separators=(',', ':'))) for k in sorted(h)) + '\n}\n'
+    open(HISTORY, 'w', encoding='utf-8').write(text)
+
+
+def write_status(result, step, message, **extra):
+    """status.json says when prices were last checked and how it went, so a run that stops early is visible."""
+    st = {'checked': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'result': result, 'step': step, 'message': message[:300]}
+    st.update(extra)
+    json.dump(st, open(STATUS, 'w', encoding='utf-8'), indent=1, sort_keys=True)
+    open(STATUS, 'a', encoding='utf-8').write('\n')
 
 
 if __name__ == '__main__':
@@ -336,5 +380,8 @@ if __name__ == '__main__':
     elif args[:1] == ['apply'] and len(args) > 1:
         day = args[args.index('--date') + 1] if '--date' in args else datetime.date.today().isoformat()
         apply(args[1], day, '--dry-run' in args)
+    elif args[:1] == ['stopped'] and len(args) > 2:
+        write_status('stopped', args[1], ' '.join(args[2:]))
+        print('status.json written: stopped at %s.' % args[1])
     else:
         sys.exit(__doc__)
