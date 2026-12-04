@@ -358,6 +358,12 @@ tr.group td .bar{height:4px;margin-top:5px}
   .fchecks{gap:2px 16px}
 }
 @media (prefers-reduced-motion:reduce){.chev{transition:none}}
+
+.sliders{display:grid;gap:6px;margin:10px 0 4px}
+.slrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px}
+.slrow label{font-size:15px}
+.slrow .slv{font-size:13.5px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.slrow input[type=range]{grid-column:1/-1;width:100%;margin:2px 0 6px;accent-color:var(--primary);height:28px}
 </style>
 </head>
 <body>
@@ -366,7 +372,6 @@ tr.group td .bar{height:4px;margin-top:5px}
     <div class="brand"><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="62 118 396 276" aria-hidden="true"><defs><mask id="mk"><rect width="512" height="512" fill="#fff"/><circle cx="352" cy="256" r="124" fill="#000"/></mask></defs><rect x="70" y="126" width="260" height="260" rx="58" fill="#ffffff" mask="url(#mk)"/><circle cx="352" cy="256" r="98" fill="#d6b04c"/></svg><h1 class="wordmark">Kitwise</h1></div>
     <span class="tagline">Cameras, side by side</span>
     <span class="grow"></span>
-    <button type="button" class="onbar" id="quiz-open">Find my fit</button>
     <button type="button" class="onbar solid" id="install" hidden>Install</button>
   </div>
 </header>
@@ -383,8 +388,9 @@ tr.group td .bar{height:4px;margin-top:5px}
         <div class="pgroup">
           <label class="plabel" for="preset">Shooting style</label>
           <select id="preset" class="presetsel"></select>
+          <p class="fine" id="style-note"></p>
+          <div class="sliders" id="sliders" role="group" aria-label="How much each section counts"></div>
           <p class="fine" id="style-mix"></p>
-          <p class="fine" id="quiz-status" hidden></p>
         </div>
         <div class="pgroup">
           <div class="plabel" id="l-basis">Budget</div>
@@ -477,8 +483,8 @@ tr.group td .bar{height:4px;margin-top:5px}
           <div><b>Dials.</b><p>Exposure dials and wheels counts the command dials and control wheels on the body, plus any dedicated shutter speed, ISO or exposure compensation dial. A shutter speed dial with ISO built in counts once. Mode dials, lens rings and the extra dials on a built-in vertical grip are not counted.</p></div>
           <div><b>Estimates.</b><p>A figure marked est. was never published or tested for that camera. It is borrowed from the closest relative: the same sensor for measured image quality, or the nearest model of the same type and weight for body specs. Hover or press it to see where it came from. Used lens prices marked est. are worked out from the new price or from the same lens in another mount. A weight with lenses marked est. includes a lens weight that was not checked against a published list.</p></div>
           <div><b>Budget and filters.</b><p>Spend up to removes every camera priced above it on the basis you chose. Buy new counts new prices, Buy used counts used prices, and Either counts whichever is lower, so a camera sold only new or only used still takes part. A camera with no price on that basis is left out while a budget is set. Filters remove cameras from the matches and never change a score.</p></div>
-          <div><b>Find my fit.</b><p>Twenty-two questions about what you shoot, the lenses you need, your budget and your must-haves. The answers set the weights, the filters, the budget and the lenses to count, then load the top five into the comparison. Everything stays editable afterward.</p></div>
-          <div><b>Shooting styles.</b><p>Balanced counts every section the same. Every other style counts some sections more, as the line under the style menu shows, and leaves out rows that do not apply. Inside the autofocus section the tracking rating from reviews carries most of the weight. Turn on Customize scoring to see every weight and to tick or untick any row yourself.</p></div>
+          <div><b>Sliders.</b><p>Each slider sets how much one section counts toward the score, from Not counted to four times the normal weight. Choosing a shooting style moves the sliders to that style's settings. Moving any slider switches the style to Custom and keeps the rest where they were; choose a style again to go back to its settings.</p></div>
+          <div><b>Shooting styles.</b><p>Balanced counts every section the same. The other five set the sliders for a kind of photography and also decide what matters most inside each section: Action and wildlife leans on tracking and subject recognition, Landscape on dynamic range and resolution. A Custom setting keeps that inside emphasis from the style it started from. Inside the autofocus section the tracking rating from reviews carries most of the weight. Turn on Customize scoring to tick or untick any single row.</p></div>
           <div><b>Prices.</b><p>New camera prices are US camera-only prices from major retailers and the makers' own stores. Used camera prices are the midpoint of MPB's US range. Both are shown wherever a camera has them, with the one being counted first. A fixed-lens camera's price includes its lens.</p></div>
           <div><b>Measured rows.</b><p>Dynamic range and low-light ISO are Photons to Photos measurements. Sensor readout times are from Horshack's rolling-shutter tests; one marked shared sensor is carried over from a tested sibling, and one marked reported comes from the maker or the press.</p></div>
           <div><b>Reading the specs.</b><p>Burst rate is the fastest with autofocus and raw files. Buffer depth is in compressed raw frames. Battery life is the CIPA rating. Weight includes battery and card. Viewfinder magnification is in full-frame terms. Grip size and lens choice are judgment calls, since nobody publishes a figure for them.</p></div>
@@ -490,13 +496,6 @@ tr.group td .bar{height:4px;margin-top:5px}
   </div>
 </main>
 
-<dialog id="quiz" aria-labelledby="quiz-title">
-  <form method="dialog" id="quiz-form">
-    <div class="quizbar"><h2 id="quiz-title">Find my fit</h2><span class="grow"></span><button type="button" class="link" id="quiz-reset">Reset answers</button></div>
-    <div class="quizbody" id="quiz-body"></div>
-    <div class="quizfoot"><button type="button" class="ghost" id="quiz-close">Cancel</button><button type="button" class="fill" id="quiz-apply">Show my matches</button></div>
-  </form>
-</dialog>
 <dialog id="howto" aria-labelledby="howto-title">
   <div class="quizbar"><h2 id="howto-title">Install Kitwise</h2></div>
   <div class="quizbody" id="howto-body"></div>
@@ -942,7 +941,36 @@ function styleFix(p){
   p.w=w;p.off=off;p.s=secMap(STYLE_SEC[p.id]);if(STYLE_NOTE[p.id])p.note=STYLE_NOTE[p.id];
 }
 PRESETS.forEach(styleFix);
+/* The standard styles. Each sets how much every section counts (the sliders) and borrows its emphasis inside each
+   section from the closest of the older, narrower styles above. A section at 0 is not counted. */
+var OLD_STYLE={};PRESETS.forEach(function(p){OLD_STYLE[p.id]=p;});
+var STANDARD=[
+  ['balanced','Balanced','balanced',[1,1,1,1,1,1,1,1],'Every section counts the same.'],
+  ['everyday','Everyday and travel','travel',[1.5,1.5,0.5,1,3,1.5,0.5,1.5],'Small size and weight, good all-round image quality, battery life and the cost of an everyday zoom.'],
+  ['action','Action and wildlife','wildlife',[1.5,4,2.5,1,1,1.5,0,2.5],'Tracking autofocus, subject recognition, burst rate, pre-capture and the cost of long lenses.'],
+  ['people','People and events','wedding',[2,2.5,1,1,1,2,0.5,2],'Eye-detection autofocus, low-light image quality, dual card slots, battery life and fast primes.'],
+  ['landscape','Landscape and low light','landscape',[3,0.5,0.5,1.5,1.5,1.5,0,1.5],'Dynamic range, resolution, low-light noise, weather sealing and the cost of a wide zoom.'],
+  ['video','Video','video',[1.5,0.5,0.5,1,1,1.5,3,1],'Recording modes, 10-bit log, no clip limit, audio jacks, video autofocus and stabilization.']];
+/* where each older style now points, so settings saved under one still open sensibly */
+var STYLE_MOVED={hybrid:'video',family:'everyday',beginner:'everyday',sports:'action',indoor:'action',motorsports:'action',aviation:'action',wildlife:'action',birds:'action',
+  portrait:'people',wedding:'people',kids:'people',concerts:'people',journalism:'people',landscape:'landscape',architecture:'landscape',travel:'everyday',hiking:'everyday',
+  everyday:'everyday',lowlight:'landscape',astro:'landscape',studio:'landscape',macro:'landscape',video:'video',rungun:'video',vlog:'video',streaming:'video'};
+PRESETS=STANDARD.map(function(x){
+  var o=OLD_STYLE[x[2]],w={};Object.keys(o.w).forEach(function(k){w[k]=o.w[k];});
+  return {id:x[0],group:'Styles',name:x[1],note:x[4],w:w,off:o.off.filter(function(k){return !VIDEO_KEYS[k];}),s:secMap(x[3]),from:x[2]};
+});
 var PRESET_BY={};PRESETS.forEach(function(p){PRESET_BY[p.id]=p;});
+/* Slider positions: how much a section counts, from 0 (not counted) to 4 */
+var SLIDER_MAX=4,SLIDER_STEP=0.5;
+function sliderVal(v){v=Number(v);if(!(v>=0))return 1;return Math.min(SLIDER_MAX,Math.round(v/SLIDER_STEP)*SLIDER_STEP);}
+function sliderWord(v){return v===0?'Not counted':v<1?'Less':v===1?'Normal':v<2?'More':v<3?'Much more':'Most';}
+/* Custom: the sliders' own section weights, with the emphasis inside each section kept from the style it started from */
+function makeCustom(baseId,sec){
+  var b=PRESET_BY[baseId]&&baseId!=='custom'?PRESET_BY[baseId]:(PRESET_BY.custom?PRESET_BY[PRESET_BY.custom.base]:PRESETS[0]),s={};
+  SEC_IDS.forEach(function(g){s[g]=sliderVal(sec&&sec[g]!=null?sec[g]:b.s[g]);});
+  var p={id:'custom',group:'Custom',name:'Custom',note:'Your own slider settings, starting from '+b.name+'.',w:b.w,off:b.off,s:s,base:b.id};
+  PRESET_BY.custom=p;return p;
+}
 function weightOf(preset,k){
   var p=PRESET_BY[preset]||PRESETS[0];
   if(p.w[k]!=null)return p.w[k];
@@ -956,7 +984,7 @@ function styleMix(preset,off){
   GROUPS.forEach(function(g){
     if(SEC_IDS.indexOf(g.id)<0)return;
     var on=g.rows.filter(function(r){return r.dir&&!off[r.k];}).length,w=secWeight(preset,g.id);
-    if(!on)out.push(g.name);else if(w>1)up.push([g.name,w]);
+    if(!on||!w)out.push(g.name);else if(w>1)up.push([g.name,w]);
   });
   up.sort(function(a,b){return b[1]-a[1];});
   var s=up.length?'Counts most: '+up.slice(0,3).map(function(x){return x[0].toLowerCase()+' \u00d7'+x[1];}).join(', ')+'.':'Every section counts the same.';
@@ -1025,7 +1053,7 @@ function groupWeights(counted,preset){
   return out;
 }
 function scoreAll(ctx){
-  var P=pctOf(ctx.basis),off=ctx.off||{},counted=SCORED.filter(function(r){return !off[r.k];}),W={},per={};
+  var P=pctOf(ctx.basis),off=ctx.off||{},counted=SCORED.filter(function(r){return !off[r.k]&&secWeight(ctx.preset,GROUP_OF[r.k])>0;}),W={},per={};
   counted.forEach(function(r){W[r.k]=weightOf(ctx.preset,r.k);});
   var GW=groupWeights(counted,ctx.preset),kitOn=!!(ctx.kit&&ctx.kit.on);
   CAMS.forEach(function(c){
@@ -1127,97 +1155,16 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
   KIT_ONLY:KIT_ONLY,STILL_NEW:STILL_NEW,BRANDS:BRANDS,KINDS:KINDS,SIZES:SIZES,MUST:MUST,OWN:OWN,BY:BY,CAMS:CAMS,PRICES:PRICES,LENS:LENS,NEEDS:NEEDS,
   GROUPS:GROUPS,SCORED:SCORED,ROW_BY:ROW_BY,PCT:PCT,pctOf:pctOf,T:T,isEst:isEst,rowEst:rowEst,PRESETS:PRESETS,PRESET_BY:PRESET_BY,weightOf:weightOf,presetOff:presetOff,
   lensFor:lensFor,kitNeeds:kitNeeds,bodyPrice:bodyPrice,otherPrice:otherPrice,priceFor:priceFor,passes:passes,emptyFilter:emptyFilter,filterCount:filterCount,
-  scoreAll:scoreAll,rank:rank,usualPrice:usualPrice,sortedIds:sortedIds,SORTS:SORTS,SORT_SECS:SORT_SECS,SORT_BY:SORT_BY,bestOf:bestOf,kindOf:kindOf,sizeOf:sizeOf,SEC_IDS:SEC_IDS,secWeight:secWeight,styleMix:styleMix,kitWeight:kitWeight,kitPct:kitPct,NEED_NAME:NEED_NAME};
+  scoreAll:scoreAll,rank:rank,STANDARD:STANDARD,STYLE_MOVED:STYLE_MOVED,makeCustom:makeCustom,sliderVal:sliderVal,sliderWord:sliderWord,SLIDER_MAX:SLIDER_MAX,SLIDER_STEP:SLIDER_STEP,usualPrice:usualPrice,sortedIds:sortedIds,SORTS:SORTS,SORT_SECS:SORT_SECS,SORT_BY:SORT_BY,bestOf:bestOf,kindOf:kindOf,sizeOf:sizeOf,SEC_IDS:SEC_IDS,secWeight:secWeight,styleMix:styleMix,kitWeight:kitWeight,kitPct:kitPct,NEED_NAME:NEED_NAME};
 </script>
 
 <script>(function(){
   var KEY='kitwise-1';
-  /* ---------- questionnaire: the answers become a shooting style, filters, a budget and the lenses to count ---------- */
-  var QSUBJ=[['balanced','A bit of everything'],['portrait','People and portraits'],['sports','Sports and action'],['wildlife','Wildlife and birds'],['travel','Travel and everyday'],['landscape','Landscapes'],['video','Video']];
-  var QUIZ=[
-    {sec:'What you shoot',k:'main',q:'What do you shoot most?',opts:QSUBJ,def:'balanced'},
-    {k:'second',q:'And second most?',opts:[['none','Nothing in particular']].concat(QSUBJ.slice(1)),def:'none'},
-    {k:'action',q:'How fast do your subjects move?',opts:[['still','Mostly still or slow'],['moving','People, kids and pets on the move'],['fast','Fast, unpredictable action: sports, birds in flight']],def:'still'},
-    {k:'subj',q:'What should autofocus recognize on its own?',multi:1,opts:[['people','People'],['animals','Animals and birds'],['vehicles','Cars, bikes and aircraft']]},
-    {k:'dim',q:'How often do you shoot in dim light?',opts:[['rarely','Rarely'],['sometimes','Sometimes'],['often','Often']],def:'sometimes'},
-    {k:'video',q:'How much does video matter?',opts:[['none','Not at all'],['some','A little'],['lot','A lot']],def:'some'},
-    {sec:'Lenses',k:'own',q:'Do you own lenses you want to keep using?',opts:OWN.map(function(o){return [o[0],o[0]?o[1]:'No, starting fresh'];}),def:'',note:'Only cameras that take those lenses, directly or with the maker’s adapter, will be shown.'},
-    {k:'needs',q:'Which lenses do you expect to buy?',multi:1,opts:[['std','An everyday zoom'],['wide','A wide-angle zoom for landscapes and interiors'],['prime','A fast prime for low light and blurred backgrounds'],['super','A superzoom: one lens from wide angle to 400mm or more']]},
-    {k:'reach',q:'How much telephoto reach do you need?',opts:[['none','None'],['tele','About 300mm: field sports, school plays, the zoo'],['long','500mm or more: birds and distant wildlife']],def:'none',note:'In full-frame terms. A smaller sensor gets there with a shorter, cheaper lens.'},
-    {k:'range',q:'How much lens choice do you want?',opts:[['any','No preference'],['basic','The basics are enough'],['wide','A wide choice, including lower-cost lenses from other makers']],def:'any'},
-    {k:'keep',q:'How long will you keep the system?',opts:[['any','No preference'],['years','Many years, so the lens mount should still be in development']],def:'any'},
-    {sec:'Budget',k:'budget',q:'What is your budget?',opts:[['0','No limit'],['750','Up to $750'],['1500','Up to $1,500'],['2500','Up to $2,500'],['4000','Up to $4,000'],['6000','Up to $6,000']],def:'0'},
-    {k:'scope',q:'What does the budget have to cover?',opts:[['body','The camera body'],['kit','The body and the lenses I ticked above']],def:'body'},
-    {k:'cond',q:'New or used?',opts:[['new','New only'],['used','Used only'],['any','Either, whichever is cheaper']],def:'new'},
-    {sec:'The camera',k:'brands',q:'Which brands would you consider?',multi:1,opts:BRANDS.map(function(b){return [b[0],b[1]];}),note:'Leave them all unticked for any brand.'},
-    {k:'kinds',q:'Which kinds of camera?',multi:1,opts:KINDS.map(function(b){return [b[0],b[1]];}),note:'Leave them all unticked for any kind.'},
-    {k:'age',q:'How recent should it be?',opts:[['0','Any age'],['2019','2019 or later'],['2022','2022 or later'],['2024','2024 or later']],def:'0'},
-    {k:'size',q:'How much do size and weight matter?',opts:[['none','Not at all'],['some','Somewhat'],['max','A lot']],def:'some'},
-    {k:'mp',q:'How much resolution do you need?',opts:[['0','Don’t mind'],['24','At least 24 MP'],['33','At least 33 MP'],['45','At least 45 MP']],def:'0'},
-    {k:'must',q:'Which of these must it have?',multi:1,opts:MUST.map(function(m){return [m[0],m[1]];})},
-    {k:'feel',q:'How do you like to work the camera?',opts:[['any','No preference'],['dials','Dials and buttons for everything'],['simple','Simple: touch screen and automatic modes']],def:'any'},
-    {k:'top',q:'What matters most?',opts:[['none','No single thing'],['af','Autofocus that keeps up'],['iq','Image quality'],['size','Small size'],['handling','Handling and battery'],['lenses','Lens choice and cost'],['value','Value for money']],def:'none'}];
-  function quizClean(a){
-    var out={};a=a||{};
-    QUIZ.forEach(function(Q){
-      var ok={};Q.opts.forEach(function(o){ok[o[0]]=1;});
-      if(Q.multi)out[Q.k]=(Array.isArray(a[Q.k])?a[Q.k]:[]).filter(function(v){return ok[v];});
-      else out[Q.k]=ok[String(a[Q.k])]?String(a[Q.k]):Q.def;
-    });
-    return out;
-  }
-  function buildQuizPreset(a){
-    var p1=a.main,p2=a.second!=='none'?a.second:null,o1=presetOff(p1),o2=p2?presetOff(p2):null,w={},off={};
-    SCORED.forEach(function(r){
-      var k=r.k,x=o1[k]?0:weightOf(p1,k);
-      if(p2)x=(2*x+(o2[k]?0:weightOf(p2,k)))/3;
-      if(x<0.25)off[k]=1;else w[k]=Math.max(0.5,Math.round(x*2)/2);
-    });
-    var s={};
-    SEC_IDS.forEach(function(g){var x=secWeight(p1,g);if(p2)x=(2*x+secWeight(p2,g))/3;s[g]=Math.round(x*4)/4;});
-    function sec(g,v){s[g]=Math.max(s[g],v);}
-    function up(keys,v){keys.forEach(function(k){delete off[k];w[k]=Math.max(w[k]||1,v);});}
-    function set(keys,v){keys.forEach(function(k){delete off[k];w[k]=v;});}
-    function drop(keys){keys.forEach(function(k){off[k]=1;delete w[k];});}
-    var vk=Object.keys(VIDEO_KEYS);
-    if(a.video==='none')drop(vk);else if(a.video==='some'){up(vk,1);s.video=0.5;}else{up(vk,1);up(['vafUse'],3);sec('video',2);}
-    if(a.size==='none')drop(['weight','kitwt','vol']);else if(a.size==='max'){up(['weight','kitwt','vol'],3);sec('size',2.5);}else up(['weight','kitwt','vol'],1);
-    if(a.dim==='sometimes')up(['ll','ibis'],1.5);
-    if(a.dim==='often'){up(['ll'],3);up(['ibis','area'],2);sec('iq',1.5);}
-    if(a.action==='moving'){up(['fps'],2);sec('af',2);}
-    if(a.action==='fast'){up(['afUse'],6);up(['fps','buf','blackout','sensor'],3);up(['precap'],2);sec('af',4);sec('speed',2);}
-    w.afUse=Math.max(w.afUse||0,4);w.subj=a.subj.length?2:1;delete off.afUse;delete off.subj;
-    set(['lstd'],a.needs.indexOf('std')>=0?2:0.5);
-    set(['lwide'],a.needs.indexOf('wide')>=0?3:0.5);
-    set(['lprime'],a.needs.indexOf('prime')>=0?3:0.5);
-    set(['lsuper'],a.needs.indexOf('super')>=0?3:0.25);
-    set(['ltele'],a.reach==='tele'?3:0.5);
-    set(['llong'],a.reach==='long'?4:0.5);
-    if(a.reach!=='none')sec('lens',2);
-    if(a.range==='wide'){up(['lchoice','lthird'],3);sec('lens',2);}
-    if(a.range==='basic')set(['lchoice','lthird'],0.5);
-    if(a.keep==='years'){up(['lstatus'],3);sec('lens',1.5);}
-    if(a.feel==='dials'){up(['dials','joy','grip'],3);sec('size',1.5);}
-    if(a.feel==='simple'){up(['touch'],3);set(['dials','joy'],0.5);}
-    if(a.top==='af'){up(['afUse'],6);up(['fps'],2);sec('af',4);}
-    if(a.top==='iq'){up(['mp','pdr','ll','area'],3);up(['sensor'],2);sec('iq',3);}
-    if(a.top==='size'){up(['weight','kitwt','vol'],3);sec('size',3);}
-    if(a.top==='handling'){up(['battery','grip'],3);up(['dials','joy','evfDots','evfMag'],2);sec('size',2);sec('build',2);sec('view',1.5);}
-    if(a.top==='lenses'){up(['lchoice','lthird','lstd'],3);sec('lens',3);}
-    return {id:'quiz',group:'Questionnaire',name:'Your answers',note:'Weights built from your questionnaire answers.',w:w,s:s,off:Object.keys(off)};
-  }
-  function registerQuiz(p){
-    for(var i=PRESETS.length-1;i>=0;i--)if(PRESETS[i].id==='quiz')PRESETS.splice(i,1);
-    PRESETS.push(p);PRESET_BY.quiz=p;
-    var sel=document.getElementById('preset');
-    if(sel.options.length&&!sel.querySelector('option[value="quiz"]'))sel.appendChild(el('optgroup',{label:p.group},el('option',{value:'quiz',text:p.name})));
-  }
-
   /* ---------- state ---------- */
   var DEFAULT_SEL=['a7m5','n_z6m3','c_r6m3','f_xt5','p_s5m2'],MAX_SEL=5;
   function fresh(){
     return {sel:DEFAULT_SEL.filter(function(id){return BY[id];}),sort:'overall',basis:'new',preset:'balanced',off:{},max:0,
-      kit:{on:false,std:true,wide:false,reach:'none',prime:false,sup:false},f:emptyFilter(),open:{},diff:false,custom:false,more:0,refine:false,quiz:null};
+      kit:{on:false,std:true,wide:false,reach:'none',prime:false,sup:false},f:emptyFilter(),open:{},diff:false,custom:false,more:0,refine:false,sec:null};
   }
   var state=fresh(),note='',flash='';
   function pickKeys(src,allowed){var o={};if(src&&typeof src==='object')allowed.forEach(function(k){if(src[k])o[k]=1;});return o;}
@@ -1235,13 +1182,15 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
         since:SINCE.indexOf(sf.since)>0?sf.since:0,mp:MPMIN.indexOf(sf.mp)>0?sf.mp:0,wt:WTMAX.indexOf(sf.wt)>0?sf.wt:0,own:OWN_BY[sf.own]?sf.own:''};
       state.open=pickKeys(saved.open,GROUPS.map(function(g){return g.id;}));
       state.diff=!!saved.diff;state.custom=!!saved.custom;state.refine=!!saved.refine;
-      if(saved.quiz&&typeof saved.quiz==='object'){state.quiz=quizClean(saved.quiz);PRESETS.push(buildQuizPreset(state.quiz));PRESET_BY.quiz=PRESETS[PRESETS.length-1];}
-      if(PRESET_BY[saved.preset])state.preset=saved.preset;
+      var sp=saved.preset;
+      if(sp==='custom'&&saved.sec&&typeof saved.sec==='object'){makeCustom(PRESET_BY[saved.base]?saved.base:'balanced',saved.sec);state.preset='custom';}
+      else if(PRESET_BY[sp]&&sp!=='custom')state.preset=sp;
+      else if(STYLE_MOVED[sp])state.preset=STYLE_MOVED[sp];
       state.off=presetOff(state.preset);
       if(saved.off&&typeof saved.off==='object'&&saved.offFor===state.preset)state.off=pickKeys(saved.off,SCORED.map(function(r){return r.k;}));
     }
   }catch(e){state=fresh();}
-  function save(){try{var o=JSON.parse(JSON.stringify(state));o.offFor=state.preset;localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+  function save(){try{var o=JSON.parse(JSON.stringify(state));o.offFor=state.preset;if(state.preset==='custom'){o.sec=PRESET_BY.custom.s;o.base=PRESET_BY.custom.base;}localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
   function ctx(){return {basis:state.basis,preset:state.preset,off:state.off,kit:state.kit,max:state.max,filter:state.f};}
 
   function el(tag,attrs){
@@ -1340,19 +1289,41 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
     document.getElementById('f-wt').value=String(state.f.wt);
     document.getElementById('f-own').value=state.f.own;
   }
+  /* The style menu and one slider per section. Choosing a style moves the sliders to its settings;
+     moving a slider makes the style Custom, keeping the other sliders where they were. */
+  function useStyle(id){
+    if(id==='custom'){if(state.preset!=='custom'){makeCustom(state.preset);state.preset='custom';}}
+    else{state.preset=PRESET_BY[id]?id:'balanced';state.off=presetOff(state.preset);}
+    state.more=0;save();render();
+  }
+  function sliderMoved(g,v){
+    var cur={};SEC_IDS.forEach(function(x){cur[x]=secWeight(state.preset,x);});cur[g]=sliderVal(v);
+    makeCustom(state.preset==='custom'?PRESET_BY.custom.base:state.preset,cur);
+    state.preset='custom';state.more=0;
+  }
   function renderPresets(){
-    var sel=document.getElementById('preset');
+    var sel=document.getElementById('preset'),host=document.getElementById('sliders');
     if(!sel.options.length){
-      var groups=[];
-      PRESETS.forEach(function(p){if(groups.indexOf(p.group)<0)groups.push(p.group);});
-      groups.forEach(function(gn){
-        var og=el('optgroup',{label:gn});
-        PRESETS.filter(function(p){return p.group===gn;}).forEach(function(p){og.appendChild(el('option',{value:p.id,text:p.name}));});
-        sel.appendChild(og);
+      PRESETS.forEach(function(p){sel.appendChild(el('option',{value:p.id,text:p.name}));});
+      sel.appendChild(el('option',{value:'custom',text:'Custom'}));
+      sel.addEventListener('change',function(e){useStyle(e.target.value);});
+      SEC_IDS.forEach(function(g){
+        var gr=GROUPS.filter(function(x){return x.id===g;})[0],id='sl-'+g;
+        var out=el('span',{class:'slv',id:id+'-v'});
+        var inp=el('input',{type:'range',id:id,min:'0',max:String(SLIDER_MAX),step:String(SLIDER_STEP),'data-fk':id,'aria-describedby':id+'-v'});
+        inp.addEventListener('input',function(e){sliderMoved(g,e.target.value);renderSoon();});
+        inp.addEventListener('change',function(){save();});
+        host.appendChild(el('div',{class:'slrow'},el('label',{for:id,text:gr.name}),out,inp));
       });
-      sel.addEventListener('change',function(e){state.preset=e.target.value;state.off=presetOff(state.preset);state.more=0;save();render();});
     }
     sel.value=state.preset;
+    SEC_IDS.forEach(function(g){
+      var v=secWeight(state.preset,g),inp=document.getElementById('sl-'+g);
+      if(document.activeElement!==inp)inp.value=String(v);
+      document.getElementById('sl-'+g+'-v').textContent=sliderWord(v)+(v&&v!==1?' \u00d7'+v:'');
+    });
+    var p=PRESET_BY[state.preset]||PRESETS[0];
+    document.getElementById('style-note').textContent=p.note;
   }
 
   /* ---------- best matches ---------- */
@@ -1454,12 +1425,12 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
       var gb=el('button',{type:'button',class:'gbtn','data-fk':'g-'+gr.id,'aria-expanded':String(open),onclick:function(){if(open)delete state.open[gr.id];else state.open[gr.id]=1;save();render();}},
         el('span',{class:'chev','aria-hidden':'true'}),el('span',{class:'gname',text:gr.name}));
       var sw=secWeight(state.preset,gr.id);
-      if(state.custom&&counted.length&&sw!==1)gb.appendChild(el('span',{class:'wt',title:'How much this section counts in your shooting style',text:'\u00d7'+sw}));
+      if(state.custom&&counted.length&&sw&&sw!==1)gb.appendChild(el('span',{class:'wt',title:'How much this section counts in your shooting style',text:'\u00d7'+sw}));
       var gh=el('tr',{class:'group'+(open?' open':'')},el('th',{class:'rowhead',scope:'row'},gb));
       list.forEach(function(c){
         var s=per[c.id].groups[gr.id],td=el('td');
         if(counted.length&&s!=null){td.appendChild(el('span',{class:'gs',text:s.toFixed(0)}));td.appendChild(bar(s));}
-        else if(scored.length)td.appendChild(el('span',{class:'sub',text:counted.length?'Does not apply':'Not scored'}));
+        else if(scored.length)td.appendChild(el('span',{class:'sub',text:!sw?'Not counted':(counted.length?'Does not apply':'Not scored')}));
         gh.appendChild(td);
       });
       tb.appendChild(gh);
@@ -1494,12 +1465,9 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
   function ptrEnd(){ptrDown=false;if(renderPending){renderPending=false;setTimeout(render,0);}}
   document.addEventListener('pointerup',ptrEnd,true);document.addEventListener('pointercancel',ptrEnd,true);
   function renderSoon(){if(ptrDown)renderPending=true;else render();}
-  function quizStatus(){
-    var qs=document.getElementById('quiz-status');
-    document.getElementById('quiz-open').textContent=state.quiz?'Edit my answers':'Find my fit';
-    qs.textContent=!state.quiz?'':(state.preset==='quiz'?'Set up from your answers.':'Your answers are saved. Choose Your answers to use them again.');
-    qs.hidden=!state.quiz;
-    document.getElementById('style-mix').textContent=styleMix(state.preset,state.off);
+  function styleStatus(){
+    var any=SEC_IDS.some(function(g){return secWeight(state.preset,g)>0;});
+    var sm=document.getElementById('style-mix');sm.textContent=any?'':'Every slider is at Not counted, so nothing is scored. Move one up.';sm.hidden=any;
   }
   function render(){
     var ae=document.activeElement,fk=ae&&ae!==document.body&&ae.getAttribute?(ae.getAttribute('data-fk')||ae.id):null;
@@ -1523,7 +1491,7 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
     document.getElementById('filters-clear').disabled=!nAct;
     document.getElementById('refine-sum').textContent=[(PRESET_BY[state.preset]||{}).name,{new:'New',used:'Used',any:'New or used'}[state.basis],
       state.max>0?'up to '+money(state.max):'',state.kit.on?'with lenses':'',nAct?nAct+(nAct===1?' filter':' filters'):''].filter(Boolean).join(' · ');
-    quizStatus();
+    styleStatus();
     var an=document.getElementById('add-note');an.textContent=note;an.hidden=!note;note='';
     document.getElementById('diff').checked=state.diff;
     document.getElementById('custom').checked=state.custom;
@@ -1574,56 +1542,8 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
     save();render();
   });
   document.getElementById('reset-all').addEventListener('click',function(){
-    var q=state.quiz,r=state.refine;state=fresh();state.quiz=q;state.refine=r;
+    var r=state.refine;state=fresh();state.refine=r;
     save();render();
-  });
-
-  /* ---------- questionnaire dialog ---------- */
-  var qdlg=document.getElementById('quiz');
-  function quizDraw(a){
-    var host=document.getElementById('quiz-body');host.textContent='';
-    QUIZ.forEach(function(Q,qi){
-      if(Q.sec)host.appendChild(el('h3',{class:'qsec',text:Q.sec}));
-      var fs=el('fieldset',{id:'q-'+Q.k},el('legend',null,el('span',{class:'qn',text:(qi+1)+' of '+QUIZ.length}),Q.q)),box=el('div',{class:'boxes'});
-      Q.opts.forEach(function(o){
-        var on=Q.multi?a[Q.k].indexOf(o[0])>=0:a[Q.k]===o[0];
-        box.appendChild(el('label',{class:'chk'},el('input',{type:Q.multi?'checkbox':'radio',name:'q-'+Q.k,value:o[0],checked:on}),o[1]));
-      });
-      fs.appendChild(box);if(Q.note)fs.appendChild(el('p',{class:'qnote',text:Q.note}));
-      host.appendChild(fs);
-    });
-    host.scrollTop=0;
-  }
-  function quizRead(){
-    var a={};
-    QUIZ.forEach(function(Q){
-      var ins=document.querySelectorAll('#q-'+Q.k+' input:checked'),v=Array.prototype.map.call(ins,function(i){return i.value;});
-      a[Q.k]=Q.multi?v:v[0];
-    });
-    return quizClean(a);
-  }
-  function quizApply(a){
-    registerQuiz(buildQuizPreset(a));
-    var f=emptyFilter();
-    a.brands.forEach(function(b){f.brands[b]=1;});a.kinds.forEach(function(k){f.kinds[k]=1;});a.must.forEach(function(m){f.must[m]=1;});
-    f.since=Number(a.age)||0;f.mp=Number(a.mp)||0;f.own=a.own;
-    var wantsLens=a.needs.length>0||a.reach!=='none';
-    state.quiz=a;state.preset='quiz';state.off=presetOff('quiz');state.f=f;state.more=0;
-    state.basis=a.cond==='used'||a.cond==='any'?a.cond:'new';state.max=Number(a.budget)||0;
-    state.kit={on:a.scope==='kit',std:wantsLens?a.needs.indexOf('std')>=0:true,wide:a.needs.indexOf('wide')>=0,prime:a.needs.indexOf('prime')>=0,sup:a.needs.indexOf('super')>=0,reach:a.reach};
-    state.sort=a.top==='value'?'value':'overall';
-    var rk=rank(ctx());
-    state.sel=sortedIds(rk,state.sort).slice(0,MAX_SEL);
-    save();render();
-  }
-  document.getElementById('quiz-form').addEventListener('submit',function(e){e.preventDefault();});
-  document.getElementById('quiz-open').addEventListener('click',function(){quizDraw(quizClean(state.quiz));if(qdlg.showModal)qdlg.showModal();else qdlg.setAttribute('open','');});
-  document.getElementById('quiz-close').addEventListener('click',function(){if(qdlg.close)qdlg.close();else qdlg.removeAttribute('open');});
-  document.getElementById('quiz-reset').addEventListener('click',function(){quizDraw(quizClean({}));});
-  document.getElementById('quiz-apply').addEventListener('click',function(){
-    quizApply(quizRead());
-    if(qdlg.close)qdlg.close();else qdlg.removeAttribute('open');
-    var h=document.getElementById('h-matches');if(h&&h.scrollIntoView)h.scrollIntoView({block:'start'});
   });
 
   /* ---------- every match as one sortable sheet ---------- */

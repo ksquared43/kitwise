@@ -12,7 +12,7 @@ It keeps working without a connection once it has loaded, and it can be installe
 - Rates autofocus from published reviews and tests, not only from the spec sheet
 - Scores each lens mount and prices and weighs the lenses you would need, superzooms included, so a budget can cover the whole kit
 - Compares up to five cameras section by section, with the best figure in each row marked
-- Asks twenty-two questions and sets everything up from the answers
+- Six shooting styles to start from, and a slider for each section to set how much it counts
 - Shares a comparison as a link
 
 ## Files
