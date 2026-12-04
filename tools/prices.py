@@ -242,6 +242,7 @@ def apply(path, date, dry):
                 continue
             m['slug'] = slug; m.pop('tried', None); m.pop('last', None)
             state['checked'].setdefault(cid, {})['u'] = date
+            price['m'] = slug                       # the app links to this MPB page
             if old == [lo, hi]:
                 same += 1
             else:
@@ -276,6 +277,7 @@ def apply(path, date, dry):
                 continue
             state['checked'].setdefault(cid, {})['n'] = date
             took.add(cid)
+            price['s'] = 'p' if second else 'f'     # which store the new price is from, for the app's link
             if not second:
                 miss.pop(cid, None)
             if old and abs(old - amount) <= 1:      # 1,799.95 against 1,799 on file is the same price

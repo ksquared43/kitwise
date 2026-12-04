@@ -1,9 +1,9 @@
 /* Kitwise offline support.
    The page itself is answered from the cache and refreshed in the background, so the app opens at once and
-   picks up a new version on the following start. data.json is fetched fresh whenever the network allows. */
+   picks up a new version on the following start. data.json and history.json are fetched fresh whenever the network allows. */
 const PREFIX = 'kitwise-';
-const CACHE = PREFIX + '1';
-const SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'data.json'];
+const CACHE = PREFIX + '2';
+const SHELL = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'data.json', 'history.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -21,18 +21,19 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith('/data.json')) event.respondWith(networkFirst(request));
+  if (url.pathname.endsWith('/data.json')) event.respondWith(networkFirst(request, 'data.json'));
+  else if (url.pathname.endsWith('/history.json')) event.respondWith(networkFirst(request, 'history.json'));
   else event.respondWith(cacheFirst(request, event));
 });
 
-async function networkFirst(request) {
+async function networkFirst(request, name) {
   const cache = await caches.open(CACHE);
   try {
     const response = await fetch(request, { cache: 'no-store' });
-    if (response.ok) await cache.put('data.json', response.clone());
+    if (response.ok) await cache.put(name, response.clone());
     return response;
   } catch (error) {
-    const kept = await cache.match('data.json');
+    const kept = await cache.match(name);
     if (kept) return kept;
     throw error;
   }
