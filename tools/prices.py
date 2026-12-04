@@ -19,6 +19,8 @@ read from them, checks it, and updates data.json.
             new2 <TAB> id <TAB> title of the body-only listing <TAB> price      (Pictureline; used only when Focus has none)
             new2 <TAB> id <TAB> MISSING
 
+            used2 <TAB> id <TAB> address <TAB> name shown <TAB> low <TAB> high   (Adorama used page; NONE or MISSING as for MPB)
+            new3  <TAB> id <TAB> exact title <TAB> price       (Adorama product page, Pentax; or MISSING when it is not on sale new)
             lused <TAB> lens key <TAB> slug <TAB> name shown on the page <TAB> low <TAB> high    (MPB; NONE or MISSING as for cameras)
             lnew  <TAB> lens key <TAB> title of the lens-only listing <TAB> price             (Focus Camera; or MISSING)
 
@@ -166,6 +168,12 @@ def plan():
                 q2 = urllib.parse.quote('%s %s' % (cams[cid]['brand'], re.sub(r'\s*\([^)]*\)', '', cams[cid]['name'])))
                 lines.append(('new2', cid, 'https://www.pictureline.com/search/suggest.json?q=%s&resources[type]=product&resources[limit]=10' % q2,
                               '%s %s, camera only, new' % (cams[cid]['brand'], cams[cid]['name'])))
+    for cid, url in sorted(state.get('adorama', {}).items()):   # makers Focus and Pictureline do not carry (Pentax)
+        if cid in cams and d['prices'].get(cid, {}).get('n'):
+            lines.append(('new3', cid, url, '%s %s, camera only, new' % (cams[cid]['brand'], cams[cid]['name'])))
+    for cid, url in sorted(state.get('adoramaUsed', {}).items()):   # used copies when MPB has none on sale
+        if cid in cams and not d['prices'].get(cid, {}).get('m'):
+            lines.append(('used2', cid, url, '%s %s, used' % (cams[cid]['brand'], cams[cid]['name'])))
     known, unknown = [], []
     for cid, cam in cams.items():
         m = state['mpb'].get(cid, {})
@@ -194,15 +202,40 @@ def plan():
                               % urllib.parse.quote(v['q']), key.split('|', 1)[1] + ', lens only, new'))
     for line in lines:
         print('\t'.join(line))
-    sys.stderr.write('%d pages: %d new, %d new from the second store, %d used, %d lens used, %d lens new; %d models have a confirmed MPB page, %d still need one\n'
-                     % (len(lines), sum(1 for x in lines if x[0] == 'new'), sum(1 for x in lines if x[0] == 'new2'),
-                        sum(1 for x in lines if x[0] == 'used'), sum(1 for x in lines if x[0] == 'lused'), sum(1 for x in lines if x[0] == 'lnew'),
+    sys.stderr.write('%d pages: %d new, %d new from the second store, %d from Adorama, %d used, %d lens used, %d lens new; %d models have a confirmed MPB page, %d still need one\n'
+                     % (len(lines), sum(1 for x in lines if x[0] == 'new'), sum(1 for x in lines if x[0] == 'new2'), sum(1 for x in lines if x[0] == 'new3'),
+                        sum(1 for x in lines if x[0] in ('used', 'used2')), sum(1 for x in lines if x[0] == 'lused'), sum(1 for x in lines if x[0] == 'lnew'),
                         len(known), len(unknown)))
 
 
 def money(text):
     m = re.search(r'\d[\d,]*(?:\.\d+)?', text.replace('$', ''))
     return float(m.group(0).replace(',', '')) if m else None
+
+
+def apply_used2(price, cam, cols, cams):
+    """An Adorama used page for a camera MPB has none of: used <TAB> id <TAB> url <TAB> name <TAB> low <TAB> high (or NONE / MISSING)."""
+    label = '%s %s (Adorama used)' % (cam['brand'], cam['name'])
+    if price.get('m'):
+        return ('skip', '')                 # MPB has copies again; its range counts
+    if len(cols) < 5 or cols[3].upper() == 'MISSING':
+        return ('missing', label + ': the page did not open')
+    if not names_model(cam, cols[3], cams):
+        return ('review', '%s: the page is for "%s"' % (label, cols[3][:60]))
+    if cols[4].upper() == 'NONE':
+        return ('skip', '')
+    lo, hi = money(cols[4]), money(cols[5]) if len(cols) > 5 else None
+    if not lo:
+        return ('review', '%s: unreadable used prices' % label)
+    lo, hi = int(round(lo)), int(round(hi or lo))
+    old = price.get('u')
+    if old and abs((lo + hi) / 2.0 - sum(old) / 2.0) > MAX_USED_MOVE * sum(old) / 2.0:
+        return ('review', '%s: used %d to %d is a long way from %d to %d, left as it was' % (label, lo, hi, old[0], old[1]))
+    price['ua'] = cols[2].split('adorama.com/', 1)[-1]
+    if old == [lo, hi]:
+        return ('same', '')
+    price['u'] = [lo, hi]
+    return ('done', '%s: used %s -> %d to %d' % (label, ('%d to %d' % tuple(old)) if old else 'none', lo, hi))
 
 
 def lens_rows(d, key):
@@ -281,7 +314,7 @@ def apply(path, date, dry):
         review.append('MPB looks unreachable (%d of %d pages did not open): no page guess was written off' % (len(failed), len(used)))
     raws = open(path, encoding='utf-8').read().split('\n')
     # the second store's readings come last, so a Focus price read in the same run wins
-    raws = [r for r in raws if not r.startswith('new2\t')] + [r for r in raws if r.startswith('new2\t')]
+    raws = [r for r in raws if not r.startswith(('new2\t', 'new3\t'))] + [r for r in raws if r.startswith('new2\t')] + [r for r in raws if r.startswith('new3\t')]
     miss, took = state.setdefault('focusMiss', {}), set()
     lens_state, lens_done = state.setdefault('lens', {}), 0
     for raw in raws:
@@ -297,7 +330,18 @@ def apply(path, date, dry):
             elif r[0] == 'missing':
                 missing.append(r[1])
             continue
-        if len(cols) < 3 or cols[0] not in ('new', 'new2', 'used') or cols[1] not in cams:
+        if cols[0] == 'used2' and len(cols) >= 3 and cols[1] in cams:
+            r = apply_used2(d['prices'].setdefault(cols[1], {'n': None, 'u': None}), cams[cols[1]], cols, cams)
+            if r[0] in ('done', 'same'):
+                state['checked'].setdefault(cols[1], {})['u'] = date
+            if r[0] == 'done':
+                done.append(r[1])
+            elif r[0] == 'same':
+                same += 1
+            elif r[0] in ('review', 'missing'):
+                (review if r[0] == 'review' else missing).append(r[1])
+            continue
+        if len(cols) < 3 or cols[0] not in ('new', 'new2', 'new3', 'used') or cols[1] not in cams:
             if raw.strip():
                 review.append('unreadable line: ' + raw.strip()[:80])
             continue
@@ -337,23 +381,26 @@ def apply(path, date, dry):
             m['slug'] = slug; m.pop('tried', None); m.pop('last', None)
             state['checked'].setdefault(cid, {})['u'] = date
             price['m'] = slug                       # the app links to this MPB page
+            price.pop('ua', None)
             if old == [lo, hi]:
                 same += 1
             else:
                 done.append('%s: used %s -> %d to %d' % (label, ('%d to %d' % tuple(old)) if old else 'none', lo, hi))
                 price['u'] = [lo, hi]
         else:
-            second = kind == 'new2'
+            second = kind in ('new2', 'new3')
             if second and cid in took:
                 continue
             if len(cols) < 4 or cols[2].upper() == 'MISSING':
-                if second:
+                if kind == 'new3':
+                    missing.append(label + ': not on sale new at Adorama')
+                elif second:
                     missing.append(label + ': no camera-only listing at either store')
                 else:
                     miss[cid] = date
                 continue
             if second:
-                label += ' (Pictureline)'
+                label += ' (Adorama)' if kind == 'new3' else ' (Pictureline)'
             title, amount = cols[2], money(cols[3])
             fixed = cam.get('sys') == 'fixed'
             if not names_model(cam, title, cams):
@@ -371,7 +418,7 @@ def apply(path, date, dry):
                 continue
             state['checked'].setdefault(cid, {})['n'] = date
             took.add(cid)
-            price['s'] = 'p' if second else 'f'     # which store the new price is from, for the app's link
+            price['s'] = {'new2': 'p', 'new3': 'a'}.get(kind, 'f')     # which store the new price is from, for the app's link
             if not second:
                 miss.pop(cid, None)
             if old and abs(old - amount) <= 1:      # 1,799.95 against 1,799 on file is the same price

@@ -35,6 +35,8 @@ if set(d['prices']) != set(ids):
     bad('price entries do not match the cameras: missing %s, extra %s' % (sorted(set(ids) - set(d['prices']))[:5], sorted(set(d['prices']) - set(ids))[:5]))
 for cid, p in d['prices'].items():
     n, u = p.get('n'), p.get('u')
+    if not n and not u:
+        bad('%s has neither a new nor a used price' % cid)
     if n is not None and not (50 <= n <= 60000):
         bad('%s: new price %s' % (cid, n))
     if u is not None and not (isinstance(u, list) and len(u) == 2 and 0 < u[0] <= u[1] <= 60000):

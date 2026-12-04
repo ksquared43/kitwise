@@ -1,4 +1,12 @@
 {
+ "adorama": {
+  "s_fpl": "https://www.adorama.com/sgfpl.html",
+  "x_k1m2": "https://www.adorama.com/ipxk12.html"
+ },
+ "adoramaUsed": {
+  "x_k1m2": "https://www.adorama.com/used-pentax-k-1-mark-ii-dslr-camera-body-only/p/imcpxk1ii",
+  "x_k3m3": "https://www.adorama.com/used-pentax-k-3-mark-iii-aps-c-format-dslr-camera-body-black/p/imcpxk3m3b"
+ },
  "base": "2026-11-23",
  "checked": {
   "a1": {
@@ -609,6 +617,38 @@
   "fx30": {
    "u": "2026-11-30"
   },
+  "h_907x": {
+   "n": "2026-12-04",
+   "u": "2026-12-04"
+  },
+  "h_x1dm2": {
+   "u": "2026-12-04"
+  },
+  "h_x2d": {
+   "u": "2026-12-04"
+  },
+  "h_x2dm2": {
+   "n": "2026-12-04",
+   "u": "2026-12-04"
+  },
+  "l_dlux8": {
+   "n": "2026-12-04",
+   "u": "2026-12-04"
+  },
+  "l_m11": {
+   "u": "2026-12-04"
+  },
+  "l_m11d": {
+   "n": "2026-12-04",
+   "u": "2026-12-04"
+  },
+  "l_m11p": {
+   "n": "2026-12-04"
+  },
+  "l_mev1": {
+   "n": "2026-12-04",
+   "u": "2026-12-04"
+  },
   "l_q3": {
    "n": "2026-12-03",
    "u": "2026-12-03"
@@ -1123,9 +1163,12 @@
    "n": "2026-12-03",
    "u": "2026-12-03"
   },
-  "s_fpl": {},
+  "s_fpl": {
+   "n": "2026-12-04"
+  },
   "x_k1m2": {
-   "n": "2026-12-03"
+   "n": "2026-12-03",
+   "u": "2026-12-04"
   },
   "x_k3m3": {
    "n": "2026-12-03"
@@ -1175,6 +1218,13 @@
   "f_xm5": "2026-12-02",
   "f_xt30m3": "2026-12-02",
   "f_xt5": "2026-12-02",
+  "h_907x": "2026-12-04",
+  "h_x2dm2": "2026-12-04",
+  "l_dlux8": "2026-12-04",
+  "l_m11": "2026-12-04",
+  "l_m11d": "2026-12-04",
+  "l_m11p": "2026-12-04",
+  "l_mev1": "2026-12-04",
   "l_q3": "2026-12-03",
   "l_q343": "2026-12-03",
   "l_sl3s": "2026-12-03",
@@ -1754,6 +1804,62 @@
    },
    "q": "Tamron 18-300mm f/3.5-6.3 Di III-A VC VXD Fujifilm X",
    "slug": "tamron-18-300mm-f-3-5-6-3-di-iii-a-vc-vxd-fujifilm-x-fit"
+  },
+  "hassX|Hasselblad XCD 20-35mm f/3.2-4.5 E": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Hasselblad XCD 20-35mm f3.2-4.5 E",
+   "slug": "hasselblad-xcd-20-35mm-f-3-2-4-5-e"
+  },
+  "hassX|Hasselblad XCD 35-100mm f/2.8-4 E": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Hasselblad XCD 35-100mm f2.8-4 E",
+   "slug": "hasselblad-xcd-35-100mm-f28-4-e"
+  },
+  "hassX|Hasselblad XCD 35-75mm f/3.5-4.5": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Hasselblad XCD 35-75mm f/3.5-4.5",
+   "slug": "hasselblad-xcd-35-75mm-f-3-5-4-5"
+  },
+  "hassX|Hasselblad XCD 38mm f/2.5 V": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Hasselblad XCD 38mm f2.5 V",
+   "slug": "hasselblad-xcd-38mm-f2f25-v"
+  },
+  "hassX|Hasselblad XCD 45mm f/4 P": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Hasselblad XCD 45mm f4 P",
+   "slug": "hasselblad-xcd-45mm-f-4-p"
+  },
+  "hassX|Hasselblad XCD 55mm f/2.5 V": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Hasselblad XCD 55mm f2.5 V",
+   "slug": "hasselblad-xcd-55mm-f2f25-v"
+  },
+  "leicaM|Leica 35mm f/2 Summicron-M ASPH": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Leica 35mm f/2 Summicron-M ASPH",
+   "slug": "leica-35mm-f-2-summicron-m-asph-11882"
+  },
+  "leicaM|Voigtl\u00e4nder Nokton Classic 35mm f/1.4 II MC": {
+   "checked": {
+    "lused": "2026-12-04"
+   },
+   "q": "Voigtlander Nokton Classic 35mm f/1.4 II MC VM",
+   "slug": "voigtlander-nokton-classic-mc-35mm-f-1-4-ii-vm-leica-m-fit"
   },
   "mft|OM System M.Zuiko 100-400mm f/5-6.3 IS": {
    "checked": {
@@ -3053,6 +3159,33 @@
   },
   "fx30": {
    "slug": "sony-fx30"
+  },
+  "h_907x": {
+   "slug": "hasselblad-907x-100c"
+  },
+  "h_x1dm2": {
+   "slug": "hasselblad-x1d-ii-50c"
+  },
+  "h_x2d": {
+   "slug": "hasselblad-h2d-100c"
+  },
+  "h_x2dm2": {
+   "slug": "hasselblad-x2d-ii-100c"
+  },
+  "l_dlux8": {
+   "slug": "leica-d-lux-8"
+  },
+  "l_m11": {
+   "slug": "leica-m11-black-20200"
+  },
+  "l_m11d": {
+   "slug": "leica-m11-d-20220"
+  },
+  "l_m11p": {
+   "slug": "leica-m11-p-black"
+  },
+  "l_mev1": {
+   "slug": "leica-m-ev1"
   },
   "l_q3": {
    "slug": "leica-q3"
