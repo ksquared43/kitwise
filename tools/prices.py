@@ -41,6 +41,7 @@ RETRY_DAYS = 42           # when every guess for a model has failed, start over 
 WINDOW = 7                # a price read within a week of the latest check counts as current
 MAX_USED_MOVE = 0.40      # a used midpoint may move this far between checks
 MAX_NEW_MOVE = 0.25       # so may a new price; sales rarely go deeper
+NEW_LOOKS = 6             # cameras with no new price looked for at Focus each run, oldest look first
 LENS_PER_RUN = 20         # lens pages of each kind (MPB used, Focus new) looked at in one run, oldest first
 NOISE = {'alpha', 'cyber', 'shot', 'cybershot', 'dsc', 'dc', 'dmc', 'ilce', 'slt', 'dslr', 'eos', 'lumix', 'powershot', 'coolpix', 'mark', 'digital', 'camera'}
 # a special-firmware edition or a grey import is priced differently from the ordinary camera
@@ -168,6 +169,14 @@ def plan():
                 q2 = urllib.parse.quote('%s %s' % (cams[cid]['brand'], re.sub(r'\s*\([^)]*\)', '', cams[cid]['name'])))
                 lines.append(('new2', cid, 'https://www.pictureline.com/search/suggest.json?q=%s&resources[type]=product&resources[limit]=10' % q2,
                               '%s %s, camera only, new' % (cams[cid]['brand'], cams[cid]['name'])))
+    # cameras from the last six years with no new price: a few a day are looked for at Focus, in case one is still sold
+    year = datetime.date.today().year
+    lost = sorted((state['checked'].get(cid, {}).get('nTry', ''), cid) for cid, cam in cams.items()
+                  if not d['prices'].get(cid, {}).get('n') and cid not in d.get('kitOnly', []) and (cam.get('year') or 0) >= year - 6)
+    for _, cid in lost[:NEW_LOOKS]:
+        q = urllib.parse.quote('%s %s body' % (cams[cid]['brand'], re.sub(r'\s*\([^)]*\)', '', cams[cid]['name'])))
+        lines.append(('new', cid, 'https://www.focuscamera.com/search/suggest.json?q=%s&resources[type]=product&resources[limit]=10' % q,
+                      '%s %s, camera only, new' % (cams[cid]['brand'], cams[cid]['name'])))
     for cid, url in sorted(state.get('adorama', {}).items()):   # makers Focus and Pictureline do not carry (Pentax)
         if cid in cams and d['prices'].get(cid, {}).get('n'):
             lines.append(('new3', cid, url, '%s %s, camera only, new' % (cams[cid]['brand'], cams[cid]['name'])))
@@ -392,7 +401,9 @@ def apply(path, date, dry):
             if second and cid in took:
                 continue
             if len(cols) < 4 or cols[2].upper() == 'MISSING':
-                if kind == 'new3':
+                if kind == 'new' and not price.get('n'):
+                    state['checked'].setdefault(cid, {})['nTry'] = date     # looked for, still not sold new
+                elif kind == 'new3':
                     missing.append(label + ': not on sale new at Adorama')
                 elif second:
                     missing.append(label + ': no camera-only listing at either store')

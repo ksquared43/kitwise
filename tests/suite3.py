@@ -95,10 +95,12 @@ with sync_playwright() as p:
     val = rank(pg, 'value')
     check('Best value follows the value list', [clean(x) for x in names()] == full(val[:5]) and pg.inner_text('#matches .match.top .tag').lower().startswith('top value') and pg.input_value('#sort') == 'value', names())
     vok = pg.evaluate("""(function(){var S=%s;var r=rank(%s),per=r.per;
-      var priced=r.poolIds.filter(function(id){return per[id].ratio!=null});
+      var priced=r.overall.filter(function(id){return per[id].ratio!=null});
       var sorted=r.value.every(function(id,i){return i===0||per[r.value[i-1]].ratio>=per[id].ratio});
       return [r.value.length===priced.length,sorted,r.value.every(function(id,i){return per[id].vrank===i+1})];})()""" % (STATE, CTX))
     check('Best value ranks every listed camera with a price, best first', vok == [True, True, True], vok)
+    unpriced = pg.evaluate("(function(){var out={};['new','used','any'].forEach(function(b){var S=%s;S.basis=b;var r=rank(%s);out[b]=r.overall.filter(function(id){return !(r.per[id].price.amt>0)}).length});return out})()" % (STATE, CTX.replace('S.basis', 'b') if 'S.basis' in CTX else CTX))
+    check('every camera has a price whether buying new, used or either', unpriced == {'new': 0, 'used': 0, 'any': 0}, unpriced)
     vs = pg.evaluate("(function(){var S=%s;var r=rank(%s);var id=r.value[0];return [r.per[id].vscore,valueScore(r.per[id].ratio),valueScore(1),valueScore(2),valueScore(0.25)]})()" % (STATE, CTX))
     check('value cards show a 0-100 value score: 50 at the usual price for the score, 75 at half', pg.inner_text('#matches .match.top .mval') == '%d value' % vs[0] and vs[0] == vs[1] and vs[2:] == [50, 75, 0] and 'usual' not in pg.inner_text('#matches').lower(), vs)
     pg.locator('#f-min').fill('70'); wait()
