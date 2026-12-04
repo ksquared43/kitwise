@@ -76,6 +76,8 @@ section{display:flex;flex-direction:column;gap:12px}
 select,input[type=number],input[type=search]{font-size:15.5px;background:var(--surface);border:1px solid var(--edge);border-radius:var(--r);padding:9px 10px;width:100%;min-width:0}
 input[type=checkbox],input[type=radio]{accent-color:var(--green-ink);width:17px;height:17px;margin:2px 0 0;flex:none}
 .bar-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.sortby{display:inline-flex;align-items:center;gap:8px;font-size:15px;white-space:nowrap}
+.sortby select{width:auto}
 .seg{display:inline-flex;border:1px solid var(--edge);border-radius:var(--r);overflow:hidden;background:var(--surface)}
 .seg button{font-size:15px;font-weight:500;background:transparent;border:0;padding:8px 13px;cursor:pointer;white-space:nowrap}
 .seg button+button{border-left:1px solid var(--edge)}
@@ -427,10 +429,7 @@ tr.group td .bar{height:4px;margin-top:5px}
     <section aria-labelledby="h-matches">
       <div class="sechead">
         <h2 id="h-matches">Best matches</h2>
-        <div class="seg" role="group" aria-label="Rank by">
-          <button type="button" id="sort-overall" data-sort="overall">By score</button>
-          <button type="button" id="sort-value" data-sort="value">By value</button>
-        </div>
+        <label class="sortby" for="sort">Sort by <select id="sort"></select></label>
       </div>
       <p class="fine" id="match-note" role="status"></p>
       <ol class="matches" id="matches"></ol>
@@ -470,7 +469,8 @@ tr.group td .bar{height:4px;margin-top:5px}
         <summary><span class="sumlabel">How it works</span></summary>
         <div class="notes">
           <div><b>Score.</b><p>Each row gives a camera a standing from 0 to 100: where its figure falls among all <span id="n-all"></span> cameras, or its rating on the row's own scale. Rows are averaged into a score for each section, and the sections into the overall score. Your shooting style sets how much each section counts. Price is never part of the score.</p></div>
-          <div><b>Value.</b><p>Kitwise fits a line through score against price for every priced camera on your settings. Value is how many points a camera sits above or below that line. A value pick has to be a strong match as well as a bargain: it must score closer to the best match than to the middle of the lineup, so an old, cheap camera cannot win on price alone.</p></div>
+          <div><b>Value.</b><p>Each priced camera shows the usual price for its score: the middle price of the other cameras that score within a couple of points of it, on your settings. A camera is marked Nothing better for less when every cheaper match scores lower; otherwise the comparison names the cheapest match that scores as well for less. Best value lists those best buys first, then the rest, each ordered by how far the usual price is above what the camera costs. Value picks come from the top third of the matches by score, so an old, cheap camera cannot win on price alone.</p></div>
+          <div><b>Sorting.</b><p>Sort by puts the matches in another order: best value, lowest price, lightest, newest, or best in one section such as autofocus or video. A section is scored the way the balanced style scores it, whichever style you have chosen, and ties go to the better match overall.</p></div>
           <div><b>Autofocus in use.</b><p>Spec sheets do not show how well a camera keeps a moving subject sharp, so each autofocus system has a rating out of 10 for stills and for video. The ratings rest on DPReview's reviews and 2026 buying guides and on Mirrorless Comparison's birds-in-flight keeper rates, with older systems rated from the reviews of their time. Cameras that share a system share a rating.</p></div>
           <div><b>Lenses.</b><p>Each lens mount is rated for how many lenses it has, whether other makers can sell autofocus lenses for it, and whether it is still being developed. Each system also lists the cheapest suitable autofocus lens for six needs. Reach is in full-frame terms, which is why a smaller sensor gets to 500mm with a shorter, cheaper lens. A superzoom is one lens that starts at 29mm or wider and reaches 400mm or more, again in full-frame terms. New prices are from US dealers and used prices are the midpoint of MPB's US range. Lenses for DSLR and discontinued mounts are priced used.</p></div>
           <div><b>Counting lenses.</b><p>Tick Count the lenses I need and the price of each camera becomes the body plus those lenses. The budget and the value ranking then work on that total, and a camera with no lens for a need drops out of the matches. Weight with lenses adds the weight of the same lenses to the body; until you count lenses it is the body with its everyday zoom.</p></div>
@@ -1044,12 +1044,14 @@ function scoreAll(ctx){
   });
   return {counted:counted,per:per,groupWeights:GW,weights:W};
 }
-/* score = a + b * ln(price), fitted by least squares through every priced camera on the current settings */
-function fitLine(pts){
-  var n=0,sx=0,sy=0,sxx=0,sxy=0;
-  pts.forEach(function(q){var x=Math.log(q.price);n++;sx+=x;sy+=q.score;sxx+=x*x;sxy+=x*q.score;});
-  var den=n*sxx-sx*sx,ok=n>=8&&den>1e-9,b=ok?(n*sxy-sx*sy)/den:0;
-  return {ok:ok,n:n,a:ok?(sy-b*sx)/n:0,b:b};
+/* What a camera's score usually costs: the median price of the other priced cameras that score within 2 points of it
+   (widening a point at a time, to 6, until there are at least 4 of them). null when too few cameras are near it. */
+function usualPrice(score,id,pts){
+  for(var w=2;w<=6;w++){
+    var nb=pts.filter(function(q){return q.id!==id&&Math.abs(q.score-score)<=w;}).map(function(q){return q.price;}).sort(function(x,y){return x-y;});
+    if(nb.length>=4){var k=nb.length;return k%2?nb[(k-1)/2]:(nb[k/2-1]+nb[k/2])/2;}
+  }
+  return null;
 }
 /* Near-identical twins count as one camera in the ranked lists */
 var CLONE_KEY={a7r4a:'a7r4',a7r3a:'a7r3',n_d800e:'n_d800',c_5dsr:'c_5ds'};
@@ -1057,26 +1059,56 @@ var CLONE_KEY={a7r4a:'a7r4',a7r3a:'a7r3',n_d800e:'n_d800',c_5dsr:'c_5ds'};
    overall and value are the matching cameras in rank order. Value is the score minus the score typical at that price. */
 function rank(ctx){
   var sc=scoreAll(ctx),per={},pts=[];
+  /* section scores for sorting by section: every row of a section counted the way the balanced style counts it,
+     so a camera's autofocus figure does not change with the style chosen */
+  var bal=ctx.preset==='balanced'&&!any(ctx.off||{})?sc:scoreAll({basis:ctx.basis,preset:'balanced',off:{},kit:ctx.kit});
   CAMS.forEach(function(c){
     var p=priceFor(c,ctx),s=sc.per[c.id];
-    per[c.id]={score:s.score,groups:s.groups,price:p,expect:null,value:null,over:false,fits:true};
+    per[c.id]={score:s.score,groups:s.groups,sec:bal.per[c.id].groups,price:p,usual:null,ratio:null,best:false,beat:null,over:false,fits:true};
     if(p.amt>0)pts.push({id:c.id,score:s.score,price:p.amt});
   });
-  var line=fitLine(pts);
   CAMS.forEach(function(c){
     var q=per[c.id],amt=q.price.amt;
-    if(line.ok&&amt>0){q.expect=line.a+line.b*Math.log(amt);q.value=q.score-q.expect;}
+    if(amt>0){q.usual=usualPrice(q.score,c.id,pts);if(q.usual)q.ratio=q.usual/amt;}
     q.over=!!(ctx.max>0&&amt>0&&amt>ctx.max);
     q.fits=!(q.price.kit&&q.price.missing.length)&&!(ctx.max>0&&!(amt>0&&amt<=ctx.max));
   });
   var pool=CAMS.filter(function(c){return passes(c,ctx.filter)&&per[c.id].fits;});
   function dedupe(arr){var seen={},out=[];arr.forEach(function(c){var k=CLONE_KEY[c.id]||c.id;if(seen[k])return;seen[k]=1;out.push(c.id);});return out;}
   var overall=dedupe(pool.slice().sort(function(x,y){return per[y.id].score-per[x.id].score||y.year-x.year;}));
+  /* Nothing better for less: walking up in price, a camera is a best buy when it scores higher than everything cheaper.
+     For the others, beat names the cheapest camera that scores at least as well for less. */
+  var priced=pool.filter(function(c){return per[c.id].price.amt>0;}).sort(function(x,y){return per[x.id].price.amt-per[y.id].price.amt||per[y.id].score-per[x.id].score;});
+  var top=null;
+  priced.forEach(function(c){
+    var q=per[c.id];
+    if(!top||q.score>per[top].score){q.best=true;top=c.id;}
+    else{for(var i=0;i<priced.length;i++){var o=priced[i];if(per[o.id].price.amt>=q.price.amt)break;if(per[o.id].score>=q.score){q.beat=o.id;break;}}}
+  });
+  /* The value list comes from the top third of the priced matches by score. Best buys that cost no more than their score
+     usually does come first; within each part, the further the usual price is above what it costs, the higher it ranks. */
   var floor=-Infinity;
-  /* a value pick has to be a strong match as well as a bargain: closer to the best score in the lineup than to the middle of it */
-  if(pool.length>=10){var ss=pool.map(function(c){return per[c.id].score;}).sort(function(a,b){return a-b;});floor=(ss[Math.floor(ss.length/2)]+ss[ss.length-1])/2;}
-  var value=dedupe(pool.filter(function(c){return per[c.id].value!=null&&per[c.id].score>=floor;}).sort(function(x,y){return per[y.id].value-per[x.id].value||per[y.id].score-per[x.id].score;}));
-  return {per:per,overall:overall,value:value,pool:pool.length,matched:CAMS.filter(function(c){return passes(c,ctx.filter);}).length,line:line,counted:sc.counted,groupWeights:sc.groupWeights,weights:sc.weights};
+  if(priced.length>=10){var ss=priced.map(function(c){return per[c.id].score;}).sort(function(x,y){return x-y;});floor=ss[Math.floor(ss.length*2/3)];}
+  function lead(q){return q.best&&q.ratio>=1?1:0;}
+  var value=dedupe(priced.filter(function(c){return per[c.id].ratio!=null&&per[c.id].score>=floor;}).sort(function(x,y){
+    var a=per[x.id],b=per[y.id];return (lead(b)-lead(a))||(b.ratio-a.ratio)||(b.score-a.score);}));
+  return {per:per,overall:overall,value:value,poolIds:pool.map(function(c){return c.id;}),pool:pool.length,
+    matched:CAMS.filter(function(c){return passes(c,ctx.filter);}).length,floor:floor,counted:sc.counted,groupWeights:sc.groupWeights,weights:sc.weights};
+}
+/* Ways to order the list of matches. A section sort uses the section scores above; ties go to the higher overall score. */
+var SORTS=[['overall','Best match'],['value','Best value'],['price','Lowest price'],['light','Lightest'],['new','Newest']];
+var SORT_SECS=GROUPS.filter(function(g){return g.rows.some(function(r){return r.dir;});}).map(function(g){return ['sec:'+g.id,g.name];});
+var SORT_BY={};SORTS.concat(SORT_SECS).forEach(function(o){SORT_BY[o[0]]=o[1];});
+function sortedIds(rk,key){
+  if(key==='value')return rk.value;
+  var per=rk.per,ids=rk.overall.slice(),cmp=null;
+  if(key==='price'){ids=ids.filter(function(id){return per[id].price.amt>0;});cmp=function(a,b){return per[a].price.amt-per[b].price.amt;};}
+  else if(key==='light')cmp=function(a,b){return BY[a].weight-BY[b].weight;};
+  else if(key==='new')cmp=function(a,b){return BY[b].year-BY[a].year;};
+  else if(key&&key.indexOf('sec:')===0){var g=key.slice(4);cmp=function(a,b){return ((per[b].sec||{})[g]||0)-((per[a].sec||{})[g]||0);};}
+  if(!cmp)return ids;
+  var pos={};rk.overall.forEach(function(id,i){pos[id]=i;});
+  return ids.sort(function(a,b){return cmp(a,b)||pos[a]-pos[b];});
 }
 /* Among the cameras being compared: which hold the best figure in each scored row (rows where they all tie have none) */
 function bestOf(list,basis,kit){
@@ -1095,7 +1127,7 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
   KIT_ONLY:KIT_ONLY,STILL_NEW:STILL_NEW,BRANDS:BRANDS,KINDS:KINDS,SIZES:SIZES,MUST:MUST,OWN:OWN,BY:BY,CAMS:CAMS,PRICES:PRICES,LENS:LENS,NEEDS:NEEDS,
   GROUPS:GROUPS,SCORED:SCORED,ROW_BY:ROW_BY,PCT:PCT,pctOf:pctOf,T:T,isEst:isEst,rowEst:rowEst,PRESETS:PRESETS,PRESET_BY:PRESET_BY,weightOf:weightOf,presetOff:presetOff,
   lensFor:lensFor,kitNeeds:kitNeeds,bodyPrice:bodyPrice,otherPrice:otherPrice,priceFor:priceFor,passes:passes,emptyFilter:emptyFilter,filterCount:filterCount,
-  scoreAll:scoreAll,rank:rank,bestOf:bestOf,kindOf:kindOf,sizeOf:sizeOf,SEC_IDS:SEC_IDS,secWeight:secWeight,styleMix:styleMix,kitWeight:kitWeight,kitPct:kitPct,NEED_NAME:NEED_NAME};
+  scoreAll:scoreAll,rank:rank,usualPrice:usualPrice,sortedIds:sortedIds,SORTS:SORTS,SORT_SECS:SORT_SECS,SORT_BY:SORT_BY,bestOf:bestOf,kindOf:kindOf,sizeOf:sizeOf,SEC_IDS:SEC_IDS,secWeight:secWeight,styleMix:styleMix,kitWeight:kitWeight,kitPct:kitPct,NEED_NAME:NEED_NAME};
 </script>
 
 <script>(function(){
@@ -1193,7 +1225,7 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
     var saved=JSON.parse(localStorage.getItem(KEY)||'null');
     if(saved&&Array.isArray(saved.sel)){
       state.sel=saved.sel.filter(function(id,i,a){return BY[id]&&a.indexOf(id)===i;}).slice(0,MAX_SEL);
-      if(saved.sort==='value')state.sort='value';
+      if(SORT_BY[saved.sort])state.sort=saved.sort;
       if(saved.basis==='used'||saved.basis==='any')state.basis=saved.basis;
       if(saved.max>0&&saved.max<1e7)state.max=Math.round(saved.max);
       if(saved.kit&&typeof saved.kit==='object')state.kit={on:!!saved.kit.on,std:!!saved.kit.std,wide:!!saved.kit.wide,prime:!!saved.kit.prime,sup:!!saved.kit.sup,reach:saved.kit.reach==='tele'||saved.kit.reach==='long'?saved.kit.reach:'none'};
@@ -1228,7 +1260,15 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
   /* a model name such as X-T5 must not break at its hyphen: a word joiner after it keeps the two halves together */
   var WJ=String.fromCharCode(8288);
   function nb(s){return s.replace(/-/g,'-'+WJ);}
-  function signed(v){var n=Math.round(v);return n===0?'0':(n>0?'+':'−')+Math.abs(n);}
+  function round50(v){return Math.round(v/50)*50;}
+  function topTag(key){return key==='overall'?'Top overall':key==='value'?'Top value':key==='price'?'Lowest price':key==='light'?'Lightest':key==='new'?'Newest':'Top for '+SORT_BY[key].toLowerCase();}
+  /* what the value figures mean for one camera, in words */
+  function valueWords(c,q,per){
+    if(!q.price.amt)return null;
+    if(!q.usual)return {big:'–',sub:'Too few cameras score close to it to say'};
+    var line=q.best?'Nothing scores higher for less':(q.beat?nb(BY[q.beat].full)+' scores as high for '+money(per[q.beat].price.amt):'');
+    return {big:money(round50(q.usual)),sub:'Usual price for this score',line:line};
+  }
   function kindName(c){return c.fam==='C'?'Fixed lens':(c.fam==='X'?'Cinema':(isSlr(c)?'DSLR':'Mirrorless'));}
   var BASIS_WORD={new:'new',used:'used',any:'new or used'};
   function usedRange(o){return o.lo===o.hi?money(o.lo):money(o.lo)+'\u2013'+money(o.hi).slice(1);}
@@ -1317,16 +1357,18 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
 
   /* ---------- best matches ---------- */
   function renderMatches(rk){
-    var byValue=state.sort==='value',ids=byValue?rk.value:rk.overall,n=5+state.more*10,host=document.getElementById('matches');
+    var key=state.sort,ids=sortedIds(rk,key),n=5+state.more*10,host=document.getElementById('matches'),sec=key.indexOf('sec:')===0?key.slice(4):null;
     host.textContent='';
     ids.slice(0,n).forEach(function(id,i){
       var c=BY[id],q=rk.per[id],on=state.sel.indexOf(id)>=0;
-      var name=el('span',{class:'mname'},el('span',{class:'mn',text:nb(c.full)}),i===0?el('span',{class:'tag gold',text:byValue?'Top value':'Top overall'}):null);
+      var name=el('span',{class:'mname'},el('span',{class:'mn',text:nb(c.full)}),i===0?el('span',{class:'tag gold',text:topTag(key)}):null,key==='value'&&q.best?el('span',{class:'tag green',text:'Nothing better for less'}):null);
       var figs=el('span',{class:'mfig'},
         el('span',{class:'msc'},el('b',{text:q.score.toFixed(0)}),' score'),
         el('span',{class:'mpr',text:priceWord(c,q.price)+(q.price.amt>0?(q.price.kit?' with lenses':' '+q.price.body.kind):'')}),
         !q.price.kit&&otherWord(c,q.price)?el('span',{class:'mpr2',text:otherWord(c,q.price)}):null,
-        q.value!=null?el('span',{class:'mval'},el('b',{text:signed(q.value)}),' value'):null);
+        sec?el('span',{class:'mval'},el('b',{text:q.sec&&q.sec[sec]!=null?q.sec[sec].toFixed(0):'–'}),' '+SORT_BY[key].toLowerCase()):
+        key==='light'?el('span',{class:'mval'},el('b',{text:num(c.weight)+' g'})):
+        q.usual?el('span',{class:'mval'},el('b',{text:money(round50(q.usual))}),' usual for this score'):null);
       host.appendChild(el('li',{class:'match'+(i===0?' top':'')+(on?' on':'')},
         el('button',{type:'button',class:'mrow','data-fk':'m-'+id,'aria-pressed':String(on),title:on?'Take out of the comparison':'Add to the comparison',
           onclick:function(){if(on)dropCam(id);else if(addCam(id)==='full')flash=fullNote(c);render();}},
@@ -1362,7 +1404,7 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
     if(n>1){
       list.forEach(function(c){
         if(!topS||per[c.id].score>per[topS].score)topS=c.id;
-        if(per[c.id].value!=null&&(!topV||per[c.id].value>per[topV].value))topV=c.id;
+        if(per[c.id].ratio!=null&&(!topV||per[c.id].ratio>per[topV].ratio))topV=c.id;
       });
     }
     var hr=el('tr',null,el('th',{class:'rowhead corner'},el('span',{class:'fine',text:'Scores run from 0 to 100.'})));
@@ -1399,8 +1441,9 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
     var vr=el('tr',{class:'sb'},el('th',{class:'rowhead',scope:'row',text:'Value for money'}));
     list.forEach(function(c){
       var q=per[c.id],td=el('td');
-      if(q.value==null)td.appendChild(el('span',{class:'sub',text:'Needs a price'}));
-      else{td.appendChild(el('span',{class:'big',text:signed(q.value)}));td.appendChild(el('span',{class:'sub',text:'Typical score at this price: '+q.expect.toFixed(0)}));}
+      var vw=valueWords(c,q,per);
+      if(!vw)td.appendChild(el('span',{class:'sub',text:'Needs a price'}));
+      else{td.appendChild(el('span',{class:'big',text:vw.big}));td.appendChild(el('span',{class:'sub',text:vw.sub}));if(vw.line)td.appendChild(el('span',{class:'sub','data-beat':c.id,text:vw.line}));}
       vr.appendChild(td);
     });
     tb.appendChild(vr);
@@ -1462,8 +1505,9 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
     var ae=document.activeElement,fk=ae&&ae!==document.body&&ae.getAttribute?(ae.getAttribute('data-fk')||ae.id):null;
     var rk=rank(ctx());
     renderPresets();syncFilters();renderMatches(rk);renderTable(rk);
-    [['basis-new',state.basis==='new'],['basis-used',state.basis==='used'],['basis-any',state.basis==='any'],['sort-overall',state.sort!=='value'],['sort-value',state.sort==='value']].forEach(function(b){
+    [['basis-new',state.basis==='new'],['basis-used',state.basis==='used'],['basis-any',state.basis==='any'],].forEach(function(b){
       document.getElementById(b[0]).setAttribute('aria-pressed',String(b[1]));});
+    document.getElementById('sort').value=state.sort;
     var mi=document.getElementById('max');
     if(document.activeElement!==mi)mi.value=state.max>0?String(state.max):'';
     document.getElementById('kit-on').checked=state.kit.on;
@@ -1498,9 +1542,14 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
   ['basis-new','basis-used','basis-any'].forEach(function(id){
     document.getElementById(id).addEventListener('click',function(e){state.basis=e.currentTarget.getAttribute('data-basis');state.more=0;save();render();});
   });
-  ['sort-overall','sort-value'].forEach(function(id){
-    document.getElementById(id).addEventListener('click',function(e){state.sort=e.currentTarget.getAttribute('data-sort');state.more=0;save();render();});
-  });
+  (function(){
+    var s=document.getElementById('sort');
+    SORTS.forEach(function(o){s.appendChild(el('option',{value:o[0],text:o[1]}));});
+    var og=el('optgroup',{label:'Best in one section'});
+    SORT_SECS.forEach(function(o){og.appendChild(el('option',{value:o[0],text:o[1]}));});
+    s.appendChild(og);
+    s.addEventListener('change',function(e){state.sort=SORT_BY[e.target.value]?e.target.value:'overall';state.more=0;save();render();});
+  })();
   document.getElementById('max').addEventListener('change',function(e){var v=Math.round(Number(e.target.value));state.max=v>0&&v<1e7?v:0;state.more=0;save();renderSoon();});
   document.getElementById('kit-on').addEventListener('change',function(e){state.kit.on=e.target.checked;state.more=0;save();render();});
   [['kit-std','std'],['kit-wide','wide'],['kit-prime','prime'],['kit-sup','sup']].forEach(function(p){
@@ -1509,7 +1558,7 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
   document.getElementById('kit-reach').addEventListener('change',function(e){state.kit.reach=e.target.value;state.more=0;save();render();});
   document.getElementById('more').addEventListener('click',function(){state.more++;render();});
   document.getElementById('top5').addEventListener('click',function(){
-    var rk=rank(ctx());state.sel=(state.sort==='value'?rk.value:rk.overall).slice(0,MAX_SEL);save();render();
+    var rk=rank(ctx());state.sel=sortedIds(rk,state.sort).slice(0,MAX_SEL);save();render();
     var h=document.getElementById('h-compare');if(h&&h.scrollIntoView)h.scrollIntoView({block:'start'});
   });
   document.getElementById('filters-clear').addEventListener('click',function(){state.f=emptyFilter();state.more=0;save();render();});
@@ -1564,7 +1613,7 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
     state.kit={on:a.scope==='kit',std:wantsLens?a.needs.indexOf('std')>=0:true,wide:a.needs.indexOf('wide')>=0,prime:a.needs.indexOf('prime')>=0,sup:a.needs.indexOf('super')>=0,reach:a.reach};
     state.sort=a.top==='value'?'value':'overall';
     var rk=rank(ctx());
-    state.sel=(state.sort==='value'?rk.value:rk.overall).slice(0,MAX_SEL);
+    state.sel=sortedIds(rk,state.sort).slice(0,MAX_SEL);
     save();render();
   }
   document.getElementById('quiz-form').addEventListener('submit',function(e){e.preventDefault();});
@@ -1580,12 +1629,13 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
   /* ---------- every match as one sortable sheet ---------- */
   var sheet={cols:[],rows:[],sort:0,dir:1,title:''};
   function sheetBuild(){
-    var rk=rank(ctx()),per=rk.per,byValue=state.sort==='value',ids=byValue?rk.value:rk.overall,b=state.basis;
+    var rk=rank(ctx()),per=rk.per,ids=sortedIds(rk,state.sort),b=state.basis;
     var cols=[{h:'#',g:'',num:1,val:function(c,i){return i+1;},text:function(c,i){return String(i+1);},dir:-1},
       {h:'Camera',g:'',text:function(c){return c.full;}},
       {h:'Score',g:'Result',num:1,dir:1,val:function(c){return per[c.id].score;},text:function(c){return String(Math.round(per[c.id].score));}},
       {h:state.kit.on?'Price with lenses':'Price',g:'Result',num:1,dir:-1,val:function(c){var a=per[c.id].price.amt;return a>0?a:null;},text:function(c){return priceWord(c,per[c.id].price);}},
-      {h:'Value',g:'Result',num:1,dir:1,val:function(c){return per[c.id].value;},text:function(c){var v=per[c.id].value;return v==null?'Needs a price':signed(v);}},
+      {h:'Usual price for its score',g:'Result',num:1,dir:1,val:function(c){return per[c.id].ratio;},text:function(c){var q=per[c.id];return !q.price.amt?'Needs a price':(q.usual?money(round50(q.usual)):'Too few nearby');}},
+      {h:'Nothing better for less',g:'Result',num:1,dir:1,val:function(c){return per[c.id].price.amt>0?(per[c.id].best?1:0):null;},text:function(c){var q=per[c.id];return !q.price.amt?'Needs a price':(q.best?'Yes':(q.beat?'No: '+BY[q.beat].full+', '+money(per[q.beat].price.amt):'No'));}},
       {h:'New price',g:'Prices',num:1,dir:-1,val:function(c){var p=PRICES.items[c.id];return p&&p.n?p.n:null;},text:function(c){var p=PRICES.items[c.id];return p&&p.n?money(p.n):(KIT_ONLY[c.id]?'With a lens only':'None');}},
       {h:'Used price',g:'Prices',num:1,dir:-1,val:function(c){var o=otherPrice(c.id,'new');return o.amt;},text:function(c){var o=otherPrice(c.id,'new');return o.amt?usedRange(o):'None';}}];
     GROUPS.forEach(function(gr){
@@ -1596,7 +1646,7 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
       cols.push({h:r.label,g:gr.name,num:0,dir:r.dir||0,off:!!state.off[r.k],val:r.dir?function(c){return r.val(c,b,state.kit);}:null,text:function(c){return T(r,c,b,state.kit)+(rowEst(r,c,b,state.kit)?' (est.)':'');}});
     });});
     sheet.cols=cols;sheet.rows=ids.map(function(id,i){return {c:BY[id],i:i};});sheet.sort=0;sheet.dir=1;
-    sheet.title=(ids.length===CAMS.length?'All '+ids.length+' cameras':ids.length+' matching cameras')+(byValue?', by value':', by score');
+    sheet.title=(ids.length===CAMS.length?'All '+ids.length+' cameras':ids.length+' matching cameras')+', by '+SORT_BY[state.sort].toLowerCase();
     document.getElementById('sheet-title').textContent=sheet.title;
     document.getElementById('sheet-sub').textContent=((PRESET_BY[state.preset]||{}).name||'')+' · buying '+BASIS_WORD[state.basis]+(state.max>0?' · up to '+money(state.max):'')+(state.kit.on?' · lenses counted':'')+'. Click a column to sort.';
     sheetRender();
