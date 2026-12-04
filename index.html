@@ -337,6 +337,9 @@ tr.group td .bar{height:4px;margin-top:5px}
 .qsec{margin:18px 0 0;padding-bottom:6px;border-bottom:2px solid var(--primary);font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--green-ink)}
 .qsec:first-child{margin-top:8px}
 @media (max-width:600px){
+  #grid-host .scroll{scroll-snap-type:x mandatory;scroll-padding-left:106px}
+  #grid-host .scroll:has(#grid.custom){scroll-padding-left:150px}
+  #grid thead th.cam{scroll-snap-align:start}
   #grid th.rowhead{width:106px;min-width:106px;font-size:14.5px}
   #grid.custom th.rowhead{width:150px;min-width:150px}
   #grid td,#grid thead th.cam{min-width:112px}
@@ -351,7 +354,7 @@ tr.group td .bar{height:4px;margin-top:5px}
   .mrow .rk{grid-area:rk;width:auto}
   .mid{grid-area:mid}
   .madd{grid-area:add;min-width:0}
-  .mfig{grid-area:fig}
+  .mfig{grid-area:fig;padding-right:62px}
   .frow .flabel{flex-basis:96px}
 }
 @media (pointer:coarse){
@@ -409,6 +412,39 @@ dialog#cam[open]{display:flex;flex-direction:column}
 .tag.watch{color:var(--green-ink)}
 .camwrap a{color:var(--green-ink);text-underline-offset:2px}
 .thdet{display:block;font-size:13.5px;padding:2px 0 0}
+
+/* ---------- phone helpers: the panel's closing bar, the first-visit note, the comparison's swipe line ---------- */
+.panelbar{display:none}
+@media (max-width:1079px){
+  .panelbar{display:block;position:sticky;bottom:0;z-index:2;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);border-radius:0 0 10px 10px}
+  .panelbar button{width:100%;min-height:44px}
+}
+.firsthint{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(560px,calc(100vw - 24px));display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;background:var(--surface);box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.firsthint[hidden]{display:none}
+.firsthint p{margin:0;flex:1 1 auto;font-size:15px}
+.firsthint button{flex:none}
+.swipehint{margin:8px 2px 0}
+@media (max-width:360px){
+  .wrap{padding-left:calc(10px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right))}
+  .mrow,.match.top .mrow{padding:10px 10px;gap:5px 8px}
+  .madd{min-width:0;padding-left:10px;padding-right:10px}
+  .firsthint{flex-direction:column;gap:8px}
+}
+
+/* ---------- price range: two thumbs on one track ---------- */
+.rangehead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.rangeval{font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.range2{position:relative;height:30px;--lo:0%;--hi:100%}
+.range2::before{content:'';position:absolute;left:11px;right:11px;top:13px;height:4px;border-radius:2px;
+  background:linear-gradient(to right,var(--line) 0,var(--line) var(--lo),var(--primary) var(--lo),var(--primary) var(--hi),var(--line) var(--hi))}
+.range2 input[type=range]{position:absolute;left:0;top:0;width:100%;height:30px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.range2 input[type=range]::-webkit-slider-runnable-track{background:none;height:30px}
+.range2 input[type=range]::-moz-range-track{background:none}
+.range2 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;pointer-events:auto;width:24px;height:24px;margin-top:3px;border-radius:50%;background:var(--surface);border:2px solid var(--primary);cursor:pointer}
+.range2 input[type=range]::-moz-range-thumb{pointer-events:auto;width:20px;height:20px;border-radius:50%;background:var(--surface);border:2px solid var(--primary);cursor:pointer}
+.range2 input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--gold);outline-offset:2px}
+.rangein{gap:8px 14px;flex-wrap:wrap}
+.rangein .price input{max-width:104px}
 </style>
 </head>
 <body>
@@ -446,9 +482,14 @@ dialog#cam[open]{display:flex;flex-direction:column}
               <button type="button" id="basis-any" data-basis="any" title="Count whichever is cheaper, new or used">Either</button>
             </div>
           </div>
-          <div class="bar-row">
-            <span class="pair"><label class="hint" for="max" id="max-label">Spend up to</label>
-            <span class="price"><span>$</span><input type="number" id="max" min="0" step="50" inputmode="numeric" placeholder="Any"></span></span>
+          <div class="rangehead"><span class="hint" id="max-label">Price range</span><span class="rangeval" id="range-val">Any price</span></div>
+          <div class="range2" id="range2">
+            <input type="range" id="r-min" min="0" step="1" aria-label="Lowest price">
+            <input type="range" id="r-max" min="0" step="1" aria-label="Highest price">
+          </div>
+          <div class="bar-row rangein">
+            <span class="price"><label class="hint" for="min">From</label><span>$</span><input type="number" id="min" min="0" step="50" inputmode="numeric" placeholder="0"></span>
+            <span class="price"><label class="hint" for="max">to</label><span>$</span><input type="number" id="max" min="0" step="50" inputmode="numeric" placeholder="Any"></span>
           </div>
           <label class="chk"><input type="checkbox" id="kit-on"> Count the lenses I need</label>
           <div class="kitbox" id="kit-box" role="group" aria-label="Lenses to count" hidden>
@@ -472,11 +513,16 @@ dialog#cam[open]{display:flex;flex-direction:column}
         <div class="pgroup">
           <div class="bar-row"><button type="button" class="link" id="reset-all">Reset everything</button></div>
         </div>
+        <div class="panelbar"><button type="button" class="fill" id="refine-done">Show the matches</button></div>
       </div>
     </details>
   </aside>
 
   <div class="main">
+    <div class="firsthint" id="first-hint" role="note" hidden>
+      <p>Open <b>Your needs</b> to pick how you shoot and what you can spend. Tap <b>Compare</b> on a camera to see it beside others, or <b>Details</b> for everything about it.</p>
+      <button type="button" class="ghost small" id="first-hint-x">Got it</button>
+    </div>
     <section aria-labelledby="h-matches">
       <div class="sechead">
         <h2 id="h-matches">Best matches</h2>
@@ -511,6 +557,7 @@ dialog#cam[open]{display:flex;flex-direction:column}
       </div>
       <p class="fine" id="empty-note" hidden>Nothing to compare yet. Pick cameras from the matches above, or add one by name.</p>
       <div class="sweep-host" id="grid-host"><div class="scroll"><table id="grid"></table></div></div>
+      <p class="fine swipehint" id="swipe-hint" aria-live="polite" hidden></p>
     </section>
 
     <section aria-labelledby="h-notes">
@@ -532,7 +579,7 @@ dialog#cam[open]{display:flex;flex-direction:column}
           <div><b>Counting lenses.</b><p>Tick Count the lenses I need and the price of each camera becomes the body plus those lenses. The budget and the value ranking then work on that total, and a camera with no lens for a need drops out of the matches. Weight with lenses adds the weight of the same lenses to the body; until you count lenses it is the body with its everyday zoom.</p></div>
           <div><b>Dials.</b><p>Exposure dials and wheels counts the command dials and control wheels on the body, plus any dedicated shutter speed, ISO or exposure compensation dial. A shutter speed dial with ISO built in counts once. Mode dials, lens rings and the extra dials on a built-in vertical grip are not counted.</p></div>
           <div><b>Estimates.</b><p>A figure marked est. was never published or tested for that camera. It is borrowed from the closest relative: the same sensor for measured image quality, or the nearest model of the same type and weight for body specs. Hover or press it to see where it came from. Used lens prices marked est. are worked out from the new price or from the same lens in another mount. A weight with lenses marked est. includes a lens weight that was not checked against a published list.</p></div>
-          <div><b>Budget and filters.</b><p>Spend up to removes every camera priced above it on the basis you chose. Buy new counts new prices, and a camera no longer sold new counts its used price instead, marked used only. Buy used counts used prices, and a camera with no used copies on sale counts its new price, marked new only. Either counts whichever is lower. So every camera has a price on every basis. Filters remove cameras from the matches and never change a score. Minimum score hides every camera scoring below it on your current sliders.</p></div>
+          <div><b>Budget and filters.</b><p>Price range keeps the cameras priced between its two ends on the basis you chose. Drag either end of the slider, or type an exact lowest and highest price in the boxes under it; leave a box empty for no limit at that end. Buy new counts new prices, and a camera no longer sold new counts its used price instead, marked used only. Buy used counts used prices, and a camera with no used copies on sale counts its new price, marked new only. Either counts whichever is lower. So every camera has a price on every basis. Filters remove cameras from the matches and never change a score. Minimum score hides every camera scoring below it on your current sliders.</p></div>
           <div><b>Sliders.</b><p>Each slider sets how much one section counts toward the score, from Not counted to four times the normal weight. Choosing a shooting style moves the sliders to that style's settings. Moving any slider switches the style to Custom and keeps the rest where they were; choose a style again to go back to its settings.</p></div>
           <div><b>Shooting styles.</b><p>Balanced counts every section the same. The other five set the sliders for a kind of photography and also decide what matters most inside each section: Action and wildlife leans on tracking and subject recognition, Landscape on dynamic range and resolution. A Custom setting keeps that inside emphasis from the style it started from. Inside the autofocus section the tracking rating from reviews carries most of the weight. Turn on Customize scoring to tick or untick any single row.</p></div>
           <div><b>Prices.</b><p>New camera prices are US camera-only prices from major retailers and the makers' own stores. Used camera prices are the midpoint of MPB's US range, or of Adorama's used copies when MPB has none on sale. Both are shown wherever a camera has them, with the one being counted first. A fixed-lens camera's price includes its lens.</p></div>
@@ -1174,6 +1221,21 @@ function storeLinks(c){
   else if(p.u&&p.ua&&/^[a-z0-9\/.-]+$/.test(p.ua))out.push({kind:'used',store:'Adorama',url:'https://www.adorama.com/'+p.ua});
   return out;
 }
+/* The price range slider moves in steps that grow with the price; its last step means no ceiling. */
+var PRICE_STEPS=(function(){var a=[0],v;for(v=100;v<=2000;v+=100)a.push(v);for(v=2250;v<=5000;v+=250)a.push(v);
+  for(v=5500;v<=10000;v+=500)a.push(v);for(v=11000;v<=15000;v+=1000)a.push(v);return a;})();
+function stepOf(amt,ceiling){
+  if(!(amt>0))return ceiling?PRICE_STEPS.length:0;
+  var i=0;while(i<PRICE_STEPS.length-1&&PRICE_STEPS[i+1]<=amt)i++;
+  if(ceiling&&PRICE_STEPS[i]<amt)i=Math.min(i+1,PRICE_STEPS.length);
+  return i;
+}
+function rangeWords(min,max){
+  if(min>0&&max>0)return money(min)+'\u2013'+money(max);
+  if(min>0)return 'from '+money(min);
+  if(max>0)return 'up to '+money(max);
+  return '';
+}
 /* Cost to own: what a camera costs over a few years once it is sold on. The resale is a rough guess: today's used
    price (midpoint of the range) losing OWN_LOSS of its value each year, about how used prices of a model fall. */
 var OWN_YEARS=3,OWN_LOSS=0.12;
@@ -1225,7 +1287,8 @@ function rank(ctx){
     if(amt>0){q.usual=usualPrice(q.score,c.id,pts);if(q.usual){q.ratio=q.usual/amt;q.vscore=valueScore(q.ratio);}}
     q.trend=priceTrend(c.id,ctx.basis);
     q.over=!!(ctx.max>0&&amt>0&&amt>ctx.max);
-    q.fits=!(q.price.kit&&q.price.missing.length)&&!(ctx.max>0&&!(amt>0&&amt<=ctx.max));
+    q.under=!!(ctx.min>0&&amt>0&&amt<ctx.min);
+    q.fits=!(q.price.kit&&q.price.missing.length)&&!(ctx.max>0&&!(amt>0&&amt<=ctx.max))&&!(ctx.min>0&&!(amt>0&&amt>=ctx.min));
   });
   /* a camera has to reach the minimum score, if one is set, to be listed at all */
   var minS=ctx.filter&&ctx.filter.minScore||0;
@@ -1290,7 +1353,7 @@ function bestOf(list,basis,kit){
   return best;
 }
 if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_KEY:DATA_KEY,validData:validData,priceAge:priceAge,ageNote:ageNote,
-  KIT_ONLY:KIT_ONLY,lensChoices:lensChoices,costToOwn:costToOwn,OWN_YEARS:OWN_YEARS,STILL_NEW:STILL_NEW,BRANDS:BRANDS,KINDS:KINDS,SIZES:SIZES,MUST:MUST,OWN:OWN,BY:BY,CAMS:CAMS,PRICES:PRICES,LENS:LENS,NEEDS:NEEDS,
+  KIT_ONLY:KIT_ONLY,lensChoices:lensChoices,PRICE_STEPS:PRICE_STEPS,stepOf:stepOf,rangeWords:rangeWords,costToOwn:costToOwn,OWN_YEARS:OWN_YEARS,STILL_NEW:STILL_NEW,BRANDS:BRANDS,KINDS:KINDS,SIZES:SIZES,MUST:MUST,OWN:OWN,BY:BY,CAMS:CAMS,PRICES:PRICES,LENS:LENS,NEEDS:NEEDS,
   GROUPS:GROUPS,SCORED:SCORED,ROW_BY:ROW_BY,PCT:PCT,pctOf:pctOf,T:T,isEst:isEst,rowEst:rowEst,PRESETS:PRESETS,PRESET_BY:PRESET_BY,weightOf:weightOf,presetOff:presetOff,
   lensFor:lensFor,kitNeeds:kitNeeds,bodyPrice:bodyPrice,otherPrice:otherPrice,priceFor:priceFor,passes:passes,emptyFilter:emptyFilter,filterCount:filterCount,
   scoreAll:scoreAll,rank:rank,resaleOf:resaleOf,upgradesFrom:upgradesFrom,RESALE_SHARE:RESALE_SHARE,priceTrend:priceTrend,valueScore:valueScore,storeLinks:storeLinks,SORT_ROWS:SORT_ROWS,bandWords:bandWords,BANDS:BANDS,minScoreVal:minScoreVal,MINSCORE_DEFAULT:MINSCORE_DEFAULT,MINSCORE_MAX:MINSCORE_MAX,MINSCORE_STEP:MINSCORE_STEP,STANDARD:STANDARD,STYLE_MOVED:STYLE_MOVED,makeCustom:makeCustom,sliderVal:sliderVal,sliderWord:sliderWord,SLIDER_MAX:SLIDER_MAX,SLIDER_STEP:SLIDER_STEP,usualPrice:usualPrice,sortedIds:sortedIds,SORTS:SORTS,SORT_SECS:SORT_SECS,SORT_BY:SORT_BY,bestOf:bestOf,kindOf:kindOf,sizeOf:sizeOf,SEC_IDS:SEC_IDS,secWeight:secWeight,styleMix:styleMix,kitWeight:kitWeight,kitPct:kitPct,NEED_NAME:NEED_NAME};
@@ -1301,8 +1364,8 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
   /* ---------- state ---------- */
   var DEFAULT_SEL=['a7m5','n_z6m3','c_r6m3','f_xt5','p_s5m2'],MAX_SEL=5;
   function fresh(){
-    return {sel:DEFAULT_SEL.filter(function(id){return BY[id];}),sort:'overall',basis:'new',preset:'balanced',off:{},max:0,
-      kit:{on:false,std:true,wide:false,reach:'none',prime:false,sup:false},f:emptyFilter(),open:{},diff:false,custom:false,more:0,refine:false,sec:null,mine:'',watch:{}};
+    return {sel:DEFAULT_SEL.filter(function(id){return BY[id];}),sort:'overall',basis:'new',preset:'balanced',off:{},max:0,min:0,
+      kit:{on:false,std:true,wide:false,reach:'none',prime:false,sup:false},f:emptyFilter(),open:{},diff:false,custom:false,more:0,refine:false,sec:null,mine:'',watch:{},hint:false};
   }
   var state=fresh(),note='',flash='';
   function pickKeys(src,allowed){var o={};if(src&&typeof src==='object')allowed.forEach(function(k){if(src[k])o[k]=1;});return o;}
@@ -1313,13 +1376,15 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
       if(SORT_BY[saved.sort]||saved.sort==='upgrade'||saved.sort==='watch')state.sort=saved.sort;
       if(saved.basis==='used'||saved.basis==='any')state.basis=saved.basis;
       if(saved.max>0&&saved.max<1e7)state.max=Math.round(saved.max);
+      if(saved.min>0&&saved.min<1e7)state.min=Math.round(saved.min);
+      if(state.min&&state.max&&state.min>state.max)state.min=0;
       if(saved.kit&&typeof saved.kit==='object')state.kit={on:!!saved.kit.on,std:!!saved.kit.std,wide:!!saved.kit.wide,prime:!!saved.kit.prime,sup:!!saved.kit.sup,reach:saved.kit.reach==='tele'||saved.kit.reach==='long'?saved.kit.reach:'none'};
       var sf=saved.f||{};
       state.f={brands:pickKeys(sf.brands,BRANDS.map(function(b){return b[0];})),kinds:pickKeys(sf.kinds,KINDS.map(function(b){return b[0];})),
         sizes:pickKeys(sf.sizes,SIZES.map(function(b){return b[0];})),must:pickKeys(sf.must,MUST.map(function(b){return b[0];})),
         since:SINCE.indexOf(sf.since)>0?sf.since:0,mp:MPMIN.indexOf(sf.mp)>0?sf.mp:0,wt:WTMAX.indexOf(sf.wt)>0?sf.wt:0,own:OWN_BY[sf.own]?sf.own:'',minScore:sf.minScore==null?MINSCORE_DEFAULT:minScoreVal(sf.minScore)};
       state.open=pickKeys(saved.open,GROUPS.map(function(g){return g.id;}));
-      state.diff=!!saved.diff;state.custom=!!saved.custom;state.refine=!!saved.refine;
+      state.diff=!!saved.diff;state.custom=!!saved.custom;state.refine=!!saved.refine;state.hint=!!saved.hint;
       if(BY[saved.mine])state.mine=saved.mine;
       if(saved.watch&&typeof saved.watch==='object')Object.keys(saved.watch).forEach(function(id){var w=saved.watch[id];
         if(BY[id]&&w&&typeof w==='object'&&/^\d{4}-\d\d-\d\d$/.test(String(w.day)))state.watch[id]={n:Number(w.n)||0,u:Number(w.u)||0,day:w.day};});
@@ -1332,7 +1397,7 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
     }
   }catch(e){state=fresh();}
   function save(){try{var o=JSON.parse(JSON.stringify(state));o.offFor=state.preset;if(state.preset==='custom'){o.sec=PRESET_BY.custom.s;o.base=PRESET_BY.custom.base;}localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
-  function ctx(){return {basis:state.basis,preset:state.preset,off:state.off,kit:state.kit,max:state.max,filter:state.f};}
+  function ctx(){return {basis:state.basis,preset:state.preset,off:state.off,kit:state.kit,max:state.max,min:state.min,filter:state.f};}
 
   function el(tag,attrs){
     var n=document.createElement(tag),i,k;
@@ -1516,7 +1581,7 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
         el('button',{type:'button',class:'mrow','data-fk':'m-'+id,'aria-pressed':String(on),title:on?'Take out of the comparison':'Add to the comparison',
           onclick:function(){if(on)dropCam(id);else if(addCam(id)==='full')flash=fullNote(c);render();}},
           el('span',{class:'rk',text:String(i+1)}),
-          el('span',{class:'mid'},name,el('span',{class:'msub',text:kindName(c)+' · '+FMT[c.fmt][1]+' · '+c.year}),chips.length?el('span',{class:'mchips'},chips):null),
+          el('span',{class:'mid'},name,el('span',{class:'msub',text:kindName(c)+' · '+FMT[c.fmt][1].replace('-','\u2011')+' · '+c.year}),chips.length?el('span',{class:'mchips'},chips):null),
           figs,
           el('span',{class:'madd',text:on?'Comparing':'Compare'})),
         el('button',{type:'button',class:'mdet','data-fk':'d-'+id,'aria-label':'Details for '+c.full,onclick:function(){openCam(id);}},'Details')));
@@ -1531,10 +1596,11 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
       var f2=JSON.parse(JSON.stringify(state.f));f2.minScore=MINSCORE_DEFAULT;var others=filterCount(f2)>0;
       parts.push(rk.matched+' of '+CAMS.length+' cameras '+(state.f.minScore?'score '+state.f.minScore+' or more'+(others?' and pass your filters':''):'pass your filters'));
     }
-    if(rk.pool<rk.matched)parts.push(rk.pool+(state.max>0?' fit the budget':' have a lens for every need'));
+    if(rk.pool<rk.matched)parts.push(rk.pool+(state.max>0||state.min>0?' fit the price range':' have a lens for every need'));
     if(!parts.length)parts.push('All '+CAMS.length+' cameras, ranked with the '+((PRESET_BY[state.preset]||{}).name||'Balanced')+' style');
     var mn=document.getElementById('match-note');
     mn.textContent=flash||parts.join(', ')+'.';mn.className='fine'+(flash?' stale':'');flash='';
+    var n=rk.overall.length;document.getElementById('refine-done').textContent=n?'Show '+n+(n===1?' match':' matches'):'No matches yet';
   }
 
   /* ---------- the comparison table ---------- */
@@ -1656,9 +1722,10 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
     [['basis-new',state.basis==='new'],['basis-used',state.basis==='used'],['basis-any',state.basis==='any'],].forEach(function(b){
       document.getElementById(b[0]).setAttribute('aria-pressed',String(b[1]));});
     syncSortMenu();document.getElementById('sort').value=state.sort;
+    document.getElementById('first-hint').hidden=!!state.hint;
+    swipeSync();
     if(camOpen)fillCam(camOpen);
-    var mi=document.getElementById('max');
-    if(document.activeElement!==mi)mi.value=state.max>0?String(state.max):'';
+    syncRange();
     document.getElementById('kit-on').checked=state.kit.on;
     document.getElementById('kit-box').hidden=!state.kit.on;
     document.getElementById('kit-std').checked=state.kit.std;
@@ -1666,12 +1733,12 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
     document.getElementById('kit-prime').checked=state.kit.prime;
     document.getElementById('kit-sup').checked=state.kit.sup;
     document.getElementById('kit-reach').value=state.kit.reach;
-    document.getElementById('max-label').textContent=state.kit.on?'Spend up to, with lenses':'Spend up to';
+    document.getElementById('max-label').textContent=state.kit.on?'Price range, with lenses':'Price range';
     var nAct=filterCount(state.f);
     var ml=document.getElementById('match-line'),showMl=nAct&&rk.matched<CAMS.length;ml.textContent=showMl?rk.matched+' of '+CAMS.length+' cameras match':'';ml.hidden=!showMl;
     document.getElementById('filters-clear').disabled=!nAct;
     document.getElementById('refine-sum').textContent=[(PRESET_BY[state.preset]||{}).name,{new:'New',used:'Used',any:'New or used'}[state.basis],
-      state.max>0?'up to '+money(state.max):'',state.kit.on?'with lenses':'',nAct?nAct+(nAct===1?' filter':' filters'):''].filter(Boolean).join(' · ');
+      rangeWords(state.min,state.max),state.kit.on?'with lenses':'',nAct?nAct+(nAct===1?' filter':' filters'):''].filter(Boolean).join(' · ');
     styleStatus();
     var an=document.getElementById('add-note');an.textContent=note;an.hidden=!note;note='';
     document.getElementById('diff').checked=state.diff;
@@ -1702,7 +1769,40 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
     s.appendChild(og2);
     s.addEventListener('change',function(e){state.sort=SORT_BY[e.target.value]||e.target.value==='upgrade'||e.target.value==='watch'?e.target.value:'overall';state.more=0;save();render();});
   })();
-  document.getElementById('max').addEventListener('change',function(e){var v=Math.round(Number(e.target.value));state.max=v>0&&v<1e7?v:0;state.more=0;save();renderSoon();});
+  /* the price range: two thumbs on one track, and a box for each end you can type in */
+  var rMin=document.getElementById('r-min'),rMax=document.getElementById('r-max'),NSTEP=PRICE_STEPS.length;
+  rMin.max=rMax.max=String(NSTEP);
+  function syncRange(){
+    var lo=stepOf(state.min,false),hi=stepOf(state.max,true);
+    if(document.activeElement!==rMin)rMin.value=String(lo);
+    if(document.activeElement!==rMax)rMax.value=String(hi);
+    var a=Number(rMin.value),b=Number(rMax.value),box=document.getElementById('range2');
+    box.style.setProperty('--lo',(a/NSTEP*100).toFixed(2)+'%');box.style.setProperty('--hi',(b/NSTEP*100).toFixed(2)+'%');
+    rMin.setAttribute('aria-valuetext',state.min>0?money(state.min):'No lower limit');
+    rMax.setAttribute('aria-valuetext',state.max>0?money(state.max):'No upper limit');
+    var mi=document.getElementById('min'),ma=document.getElementById('max');
+    if(document.activeElement!==mi)mi.value=state.min>0?String(state.min):'';
+    if(document.activeElement!==ma)ma.value=state.max>0?String(state.max):'';
+    document.getElementById('range-val').textContent=rangeWords(state.min,state.max)||'Any price';
+  }
+  function slid(which){
+    var a=Number(rMin.value),b=Number(rMax.value);
+    if(a>b){if(which==='min'){b=a;rMax.value=String(b);}else{a=b;rMin.value=String(a);}}
+    if(a>=NSTEP){a=NSTEP-1;rMin.value=String(a);}
+    state.min=a>0?PRICE_STEPS[a]:0;state.max=b<NSTEP?PRICE_STEPS[b]:0;
+    if(state.max&&state.min>state.max)state.min=state.max;
+    state.more=0;save();syncRange();renderSoon();
+  }
+  rMin.addEventListener('input',function(){slid('min');});
+  rMax.addEventListener('input',function(){slid('max');});
+  function typed(which,v){
+    v=Math.round(Number(v));v=v>0&&v<1e7?v:0;
+    if(which==='min')state.min=v;else state.max=v;
+    if(state.min&&state.max&&state.min>state.max){var t=state.min;state.min=state.max;state.max=t;}
+    state.more=0;save();renderSoon();
+  }
+  document.getElementById('min').addEventListener('change',function(e){typed('min',e.target.value);});
+  document.getElementById('max').addEventListener('change',function(e){typed('max',e.target.value);});
   document.getElementById('kit-on').addEventListener('change',function(e){state.kit.on=e.target.checked;state.more=0;save();render();});
   [['kit-std','std'],['kit-wide','wide'],['kit-prime','prime'],['kit-sup','sup']].forEach(function(p){
     document.getElementById(p[0]).addEventListener('change',function(e){state.kit[p[1]]=e.target.checked;state.more=0;save();render();});
@@ -1943,7 +2043,7 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
     sheet.cols=cols;sheet.rows=ids.map(function(id,i){return {c:BY[id],i:i};});sheet.sort=0;sheet.dir=1;
     sheet.title=(ids.length===CAMS.length?'All '+ids.length+' cameras':ids.length+' matching cameras')+', by '+sortName(state.sort);
     document.getElementById('sheet-title').textContent=sheet.title;
-    document.getElementById('sheet-sub').textContent=((PRESET_BY[state.preset]||{}).name||'')+' · buying '+BASIS_WORD[state.basis]+(state.max>0?' · up to '+money(state.max):'')+(state.kit.on?' · lenses counted':'')+'. Click a column to sort.';
+    document.getElementById('sheet-sub').textContent=((PRESET_BY[state.preset]||{}).name||'')+' · buying '+BASIS_WORD[state.basis]+(rangeWords(state.min,state.max)?' · '+rangeWords(state.min,state.max):'')+(state.kit.on?' · lenses counted':'')+'. Click a column to sort.';
     sheetRender();
   }
   function sheetSorted(){
@@ -2085,6 +2185,26 @@ if(typeof module!=='undefined')module.exports={DATA:DATA,SNAPSHOT:SNAPSHOT,DATA_
   if(wide){if(wide.addEventListener)wide.addEventListener('change',refineSync);else if(wide.addListener)wide.addListener(refineSync);}
   buildFilters();
   refineSync();
+  /* on a phone the panel covers the list: its last button folds it away and goes to the matches */
+  document.getElementById('refine-done').addEventListener('click',function(){
+    refine.open=false;state.refine=false;save();
+    var h=document.getElementById('h-matches');if(h&&h.scrollIntoView)h.scrollIntoView({block:'start'});
+  });
+  document.getElementById('first-hint-x').addEventListener('click',function(){state.hint=true;save();document.getElementById('first-hint').hidden=true;});
+  /* the comparison scrolls sideways on a phone, a camera at a time; a line under it says which cameras are in view */
+  var swipeBox=document.querySelector('#grid-host .scroll');
+  function swipeSync(){
+    var hint=document.getElementById('swipe-hint'),cols=[].slice.call(document.querySelectorAll('#grid thead th.cam'));
+    if(!swipeBox||cols.length<2||swipeBox.scrollWidth<=swipeBox.clientWidth+2){hint.hidden=true;return;}
+    var head=document.querySelector('#grid thead th.rowhead'),left=swipeBox.scrollLeft+(head?head.offsetWidth:0)-4,right=swipeBox.scrollLeft+swipeBox.clientWidth+4,seen=[];
+    cols.forEach(function(c,i){if(c.offsetLeft>=left&&c.offsetLeft+c.offsetWidth<=right)seen.push(i+1);});
+    if(!seen.length)seen=[1];
+    hint.hidden=false;
+    hint.textContent=(seen.length>1?'Cameras '+seen[0]+'\u2013'+seen[seen.length-1]:'Camera '+seen[0])+' of '+cols.length+'. Swipe the table sideways to see the others.';
+  }
+  var swipeT=0;
+  if(swipeBox)swipeBox.addEventListener('scroll',function(){clearTimeout(swipeT);swipeT=setTimeout(swipeSync,80);},{passive:true});
+  window.addEventListener('resize',function(){clearTimeout(swipeT);swipeT=setTimeout(swipeSync,120);});
 
   /* ---------- fresh data: look for a newer data.json, keep it, and start from it ---------- */
   var started=Date.now(),touched=false,RELOADED='kitwise-reloaded';
