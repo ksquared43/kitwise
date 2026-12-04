@@ -1,6 +1,6 @@
 # Kitwise
 
-Compare cameras side by side, body and lenses together: scores, kits and prices for Sony, Nikon, Canon, Fujifilm and Panasonic.
+Compare cameras side by side, body and lenses together: scores, kits and prices for Sony, Nikon, Canon, Fujifilm, Panasonic, OM System, Leica, Sigma, Pentax and Ricoh.
 
 **Open it:** https://ksquared43.github.io/kitwise/
 

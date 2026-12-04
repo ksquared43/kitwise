@@ -35,7 +35,7 @@ MAX_USED_MOVE = 0.40      # a used midpoint may move this far between checks
 MAX_NEW_MOVE = 0.25       # so may a new price; sales rarely go deeper
 NOISE = {'alpha', 'cyber', 'shot', 'cybershot', 'dsc', 'dc', 'dmc', 'ilce', 'slt', 'dslr', 'eos', 'lumix', 'powershot', 'coolpix', 'mark', 'digital', 'camera'}
 # a special-firmware edition or a grey import is priced differently from the ordinary camera
-NOT_A_BODY = re.compile(r'bundle|\bkit\b|open[ -]?box|\bused\b|refurb|renewed|gimbal|essentials|accessor|\bcage\b|firmware|\bjapan\b|international|\bwith\b.*\b(lens|mm)\b', re.I)
+NOT_A_BODY = re.compile(r'bundle|\bkit\b|open[ -]?box|\bused\b|refurb|renewed|gimbal|essentials|accessor|\bcage\b|firmware|\bjapan\b|international|monochrom|\bedition\b|\bhdf\b|\bwith\b.*\b(lens|mm)\b', re.I)
 
 
 def load():
@@ -134,6 +134,10 @@ def candidates(cam):
             bare = re.sub(r'^Lumix\s+', '', n)      # 'Lumix S5 II', 'Lumix DC-GH5', and before 2017 'Lumix DMC-GH4'
             pre = ['', 'DC-', 'DMC-'] if re.match(r'S\d', bare) else ['DC-', 'DMC-', ''] if (cam.get('year') or 0) >= 2017 else ['DMC-', 'DC-', '']
             forms = ['Lumix ' + p + bare for p in pre]
+        elif brand == 'Pentax':                 # 'K-1 Mark II' but 'K-3 III'
+            forms = [n, n.replace(' Mark ', ' ')]
+        elif brand in ('OM System', 'Olympus'):   # 'OM SYSTEM OM-5 Mark II'; older bodies are 'Olympus OM-D E-M1 Mark III'
+            forms = [n, n.replace(' Mark ', ' ')]
         for form in forms:
             s = slugify(brand + ' ' + form)
             if s not in out:
@@ -257,7 +261,7 @@ def apply(path, date, dry):
             if not names_model(cam, title, cams):
                 review.append('%s: the listing is "%s"' % (label, title[:70]))
                 continue
-            if NOT_A_BODY.search(title) and not (fixed and not re.search(r'bundle|open[ -]?box|\bused\b|refurb|renewed|gimbal|accessor', title, re.I)):
+            if NOT_A_BODY.search(title) and not (fixed and not re.search(r'bundle|open[ -]?box|\bused\b|refurb|renewed|gimbal|accessor|monochrom|\bedition\b|\bhdf\b', title, re.I)):
                 review.append('%s: not a plain new body: "%s"' % (label, title[:70]))
                 continue
             if not amount:
