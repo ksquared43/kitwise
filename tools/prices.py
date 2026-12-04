@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Keeps the prices in data.json current.
 
-New prices are US camera-only prices from Focus Camera's listings. Used prices are the low and high of MPB's US
-range for a model. Nothing here fetches a page: `plan` says which pages to look at, and `apply` takes what was
+New prices are US camera-only prices from Focus Camera's listings, and from Pictureline's for the models Focus had
+no camera-only listing for last time. Used prices are the low and high of MPB's US range for a model. The update
+runs daily: every new price each day, and a share of the used pages, so each used price is read about once a week. Nothing here fetches a page: `plan` says which pages to look at, and `apply` takes what was
 read from them, checks it, and updates data.json.
 
     python3 tools/prices.py plan > plan.tsv
@@ -13,8 +14,10 @@ read from them, checks it, and updates data.json.
             used <TAB> id <TAB> slug <TAB> product name shown on the page <TAB> low <TAB> high
             used <TAB> id <TAB> slug <TAB> product name shown on the page <TAB> NONE      (the page exists, nothing on sale)
             used <TAB> id <TAB> slug <TAB> MISSING                                        (no such page)
-            new  <TAB> id <TAB> title of the body-only listing <TAB> price
+            new  <TAB> id <TAB> title of the body-only listing <TAB> price      (Focus Camera)
             new  <TAB> id <TAB> MISSING
+            new2 <TAB> id <TAB> title of the body-only listing <TAB> price      (Pictureline; used only when Focus has none)
+            new2 <TAB> id <TAB> MISSING
 
 A reading is ignored, and listed for review, when the page turns out to be about a different model, when a new
 listing is a kit, a bundle or not new, or when the price has moved further than a week's change plausibly would.
@@ -24,8 +27,8 @@ import datetime, json, os, re, sys, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, '..', 'data.json')
 STATE = os.path.join(HERE, 'prices-state.json')
-USED_PER_RUN = 220        # MPB pages looked at in one run; every camera comes round about every two weeks
-NEW_TRIES = 25            # models with no MPB page on file that still get a guess once most pages are known
+USED_PER_RUN = 60         # MPB pages looked at in one daily run; every camera comes round about once a week
+NEW_TRIES = 8             # models with no MPB page on file that still get a guess once most pages are known
 RETRY_DAYS = 42           # when every guess for a model has failed, start over after this long: MPB may list it by then
 WINDOW = 7                # a price read within a week of the latest check counts as current
 MAX_USED_MOVE = 0.40      # a used midpoint may move this far between checks
@@ -146,6 +149,10 @@ def plan():
             q = urllib.parse.quote('%s %s body' % (cams[cid]['brand'], re.sub(r'\s*\([^)]*\)', '', cams[cid]['name'])))
             lines.append(('new', cid, 'https://www.focuscamera.com/search/suggest.json?q=%s&resources[type]=product&resources[limit]=10' % q,
                           '%s %s, camera only, new' % (cams[cid]['brand'], cams[cid]['name'])))
+            if cid in state.get('focusMiss', {}):     # Focus had no camera-only listing last time: ask Pictureline too
+                q2 = urllib.parse.quote('%s %s' % (cams[cid]['brand'], re.sub(r'\s*\([^)]*\)', '', cams[cid]['name'])))
+                lines.append(('new2', cid, 'https://www.pictureline.com/search/suggest.json?q=%s&resources[type]=product&resources[limit]=10' % q2,
+                              '%s %s, camera only, new' % (cams[cid]['brand'], cams[cid]['name'])))
     known, unknown = [], []
     for cid, cam in cams.items():
         m = state['mpb'].get(cid, {})
@@ -164,8 +171,9 @@ def plan():
         lines.append(('used', cid, 'https://www.mpb.com/en-us/product/' + slug, '%s %s' % (cams[cid]['brand'], cams[cid]['name'])))
     for line in lines:
         print('\t'.join(line))
-    sys.stderr.write('%d pages: %d new, %d used; %d models have a confirmed MPB page, %d still need one\n'
-                     % (len(lines), sum(1 for x in lines if x[0] == 'new'), sum(1 for x in lines if x[0] == 'used'), len(known), len(unknown)))
+    sys.stderr.write('%d pages: %d new, %d new from the second store, %d used; %d models have a confirmed MPB page, %d still need one\n'
+                     % (len(lines), sum(1 for x in lines if x[0] == 'new'), sum(1 for x in lines if x[0] == 'new2'),
+                        sum(1 for x in lines if x[0] == 'used'), len(known), len(unknown)))
 
 
 def money(text):
@@ -182,9 +190,13 @@ def apply(path, date, dry):
     down = len(used) >= 20 and len(failed) * 2 > len(used)
     if down:
         review.append('MPB looks unreachable (%d of %d pages did not open): no page guess was written off' % (len(failed), len(used)))
-    for raw in open(path, encoding='utf-8'):
+    raws = open(path, encoding='utf-8').read().split('\n')
+    # the second store's readings come last, so a Focus price read in the same run wins
+    raws = [r for r in raws if not r.startswith('new2\t')] + [r for r in raws if r.startswith('new2\t')]
+    miss, took = state.setdefault('focusMiss', {}), set()
+    for raw in raws:
         cols = [c.strip() for c in raw.rstrip('\n').split('\t')]
-        if len(cols) < 3 or cols[0] not in ('new', 'used') or cols[1] not in cams:
+        if len(cols) < 3 or cols[0] not in ('new', 'new2', 'used') or cols[1] not in cams:
             if raw.strip():
                 review.append('unreadable line: ' + raw.strip()[:80])
             continue
@@ -229,9 +241,17 @@ def apply(path, date, dry):
                 done.append('%s: used %s -> %d to %d' % (label, ('%d to %d' % tuple(old)) if old else 'none', lo, hi))
                 price['u'] = [lo, hi]
         else:
-            if len(cols) < 4 or cols[2].upper() == 'MISSING':
-                missing.append(label + ': no camera-only listing found')
+            second = kind == 'new2'
+            if second and cid in took:
                 continue
+            if len(cols) < 4 or cols[2].upper() == 'MISSING':
+                if second:
+                    missing.append(label + ': no camera-only listing at either store')
+                else:
+                    miss[cid] = date
+                continue
+            if second:
+                label += ' (Pictureline)'
             title, amount = cols[2], money(cols[3])
             fixed = cam.get('sys') == 'fixed'
             if not names_model(cam, title, cams):
@@ -248,6 +268,9 @@ def apply(path, date, dry):
                 review.append('%s: new %d is a long way from %d, left as it was' % (label, amount, old))
                 continue
             state['checked'].setdefault(cid, {})['n'] = date
+            took.add(cid)
+            if not second:
+                miss.pop(cid, None)
             if old and abs(old - amount) <= 1:      # 1,799.95 against 1,799 on file is the same price
                 same += 1
             else:
