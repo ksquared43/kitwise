@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-05T08:42Z",
- "message": "Page-reading helper could not read any page (28 tried, all four sites). WebFetch error PROVENANCE_REQUIRED: \"The user did not answer an earlier permission request in time, so the request for this URL was not sent to them. Do not retry.\"",
+ "checked": "2026-12-06T08:43Z",
+ "message": "Page-reading helper could not read any page (24 tried, all four sites: MPB, Focus Camera, Pictureline, Adorama). WebFetch error PROVENANCE_REQUIRED: \"The user did not answer an earlier permission request in time, so the request for this URL was not sent to them. Do not retry. Continue without this p",
  "result": "stopped",
  "step": "3"
 }
