@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-06T11:23Z",
- "message": "Helper agent (no WebFetch tool in session) could not read any of the first 8 MPB pages. WebFetch error: {\"error_type\":\"PROVENANCE_REQUIRED\",\"source\":\"target\",\"message\":\"The user did not answer an earlier permission request in time, so the request for this URL was not sent to them. Do not retry. Cont",
+ "checked": "2026-12-06T11:24Z",
+ "message": "No WebFetch tool; helper agent could not read any of the first 8 Focus Camera pages. WebFetch error: {\"error_type\":\"PROVENANCE_REQUIRED\",\"source\":\"target\",\"message\":\"The user did not answer an earlier permission request in time, so the request for this URL was not sent to them. Do not retry. Continu",
  "result": "stopped",
  "step": "3"
 }
